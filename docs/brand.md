@@ -31,6 +31,18 @@ A flame inside an arched hearth with a base, in amber on a near-black rounded sq
 * The favicon leaves out the flame's dark core and draws the mark larger, so it stays clear at 16–32 px.
 * Keep clear space around the mark of at least the width of the arch's stroke. Don't recolour the flame on its own, add effects, or put the mark on a busy background.
 
+## Social preview
+
+The card shown when the repository or the app is shared: on GitHub, in chat apps and on social sites.
+
+<img src="social-preview.png" alt="The Hearth social preview: the flame-in-hearth mark in a soft amber glow on the left; on the right HEARTH, Private AI chat that lives in your browser, No server. No account. Works offline, and the site address with Powered by WebLLM" width="640">
+
+* [`docs/social-preview.png`](social-preview.png), 1280×640 (2:1, GitHub's recommended size), about 200 KB. Drawn by [`icons/build-social.cjs`](../icons/build-social.cjs) from the same mark as the icons, with the app's own fonts; `npm run icons` redraws it with the icons.
+* **Layout:** the mark on the left in a soft amber glow (firelight from the hearth), then the name (DM Mono, uppercase), a short amber rule, the promise, the proof line, and the site address with the credit. Everything stays well inside the edges, so sites that crop to about 1.91:1 (LinkedIn, Facebook) cut nothing, and the name and promise stay readable at 400 px wide.
+* **Always the dark background,** like the icon's tile: it matches the mark and stands out in both light and dark feeds.
+* **On GitHub:** there is no API for it. Upload the PNG in the repository's **Settings → General → Social preview**.
+* **For the app's page:** `index.html` links it as `og:image` (with `twitter:card` set to `summary_large_image`), so links to the live app show the card.
+
 ## Colours
 
 | Token | Dark theme | Light theme | Use |

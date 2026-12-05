@@ -1,23 +1,13 @@
 // Draws the Hearth icons: a flame inside an arched hearth, amber on the
-// app's dark background. Run `npm run icons` after changing the geometry;
-// it rewrites hearth.svg and the PNGs in this folder. The same mark is
-// drawn inline in the app header (app.js, .header-mark).
+// app's dark background. Run `npm run icons` after changing the geometry
+// (in mark.cjs); it rewrites hearth.svg and the PNGs in this folder, and
+// the social preview image (build-social.cjs). The same mark is drawn
+// inline in the app header (app.js, .header-mark).
 const path = require("path");
 const fs = require("fs");
 const { chromium } = require("@playwright/test");
 
-const AMBER = "#ffab1a", BG = "#0f0f0f";
-
-// The mark in a 512×512 box. `inner` adds the dark core of the flame,
-// which is too fine for the favicon.
-function mark({ inner = true, stroke = 34 } = {}) {
-  return `<g transform="translate(0 -16)">
-  <path d="M150 400 V252 A106 106 0 0 1 362 252 V400" fill="none" stroke="${AMBER}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="104" y1="400" x2="408" y2="400" stroke="${AMBER}" stroke-width="${stroke}" stroke-linecap="round"/>
-  <g transform="translate(256 380) scale(1.1) translate(-256 -380)">
-  <path d="M256 204 C272 238 314 262 314 316 C314 350 289 372 256 372 C223 372 198 350 198 316 C198 289 212 270 225 257 C227 278 235 291 246 296 C239 265 240 234 256 204 Z" fill="${AMBER}"/>
-  ${inner ? `<path d="M256 294 C267 311 279 322 279 338 C279 351 269 359 256 359 C243 359 233 351 233 338 C233 322 245 311 256 294 Z" fill="${BG}"/>` : ""}</g></g>`;
-}
+const { BG, mark } = require("./mark.cjs");
 
 // maskable: full-bleed background with the mark inside the 80% safe circle
 // (Android masks; iOS rounds the corners of apple-touch-icon itself).

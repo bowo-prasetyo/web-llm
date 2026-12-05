@@ -10,6 +10,7 @@ What changed in each version of Hearth. The version is shown in
 - **Bahasa Indonesia**: the whole app in Indonesian. Browsers set to Indonesian get it automatically.
 - **日本語 (Japanese)**: the whole app in Japanese. Browsers set to Japanese get it automatically.
 - The README and the user manual in Indonesian ([README.id.md](README.id.md), [docs/user-manual/id/](docs/user-manual/id/README.md)) and Japanese ([README.ja.md](README.ja.md), [docs/user-manual/ja/](docs/user-manual/ja/README.md)).
+- Links to Hearth show a preview card (the mark, the name and what Hearth is) in chat apps and on social sites.
 
 ### Changed
 - On computers, Hearth fills the window: the header, status line and message bar span the whole width instead of a narrow strip in the middle, while messages stay in a comfortable reading column (Settings too). The chat list now sits beside the chat from 1024px wide, so it also does on laptops with display scaling (such as 1366px at 125%).

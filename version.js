@@ -5,6 +5,11 @@ export const APP_VERSION = "1.0.0";
 export const REPO_URL = "https://github.com/bowo-prasetyo/web-llm";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
+// Instruments, the page that lists all of Bowo Prasetyo's apps. Settings
+// links to it at the bottom. A plain link, with no tracking or language
+// parameters (the page is in English only).
+export const INSTRUMENTS_URL = "https://bowo-prasetyo.github.io/projects/";
+
 // A link to a new GitHub issue with the problem form filled in from this
 // device (field ids match .github/ISSUE_TEMPLATE/problem.yml). Opening it
 // sends nothing: the person reviews the form on GitHub and submits it.

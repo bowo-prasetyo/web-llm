@@ -19,7 +19,7 @@ import {
   estimateRemaining,
 } from "./picker.js";
 import { blendSpeed, formatSpeed, isSlow, fasterModel, isSmallModel } from "./pace.js";
-import { APP_VERSION, REPO_URL, problemReportUrl } from "./version.js";
+import { APP_VERSION, REPO_URL, INSTRUMENTS_URL, problemReportUrl } from "./version.js";
 import { storageEstimate, spaceShortfall, requestPersistence, friendlyError } from "./storage.js";
 import { STATUS, statusText, fatalText, isEngineReady } from "./status.js";
 import {
@@ -3872,6 +3872,9 @@ const Settings = {
             <a :href="repoUrl" target="_blank" rel="noopener">{{ $t("about.open-source") }}</a> ·
             <i18n-t path="about.powered-by"><template #webllm><a href="https://github.com/mlc-ai/web-llm" target="_blank" rel="noopener">WebLLM</a></template></i18n-t>
           </span>
+          <span>
+            <a class="instruments" :href="instrumentsUrl" target="_blank" rel="noopener"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ $t("about.instruments", { name: "Instruments" }) }}</a>
+          </span>
         </footer>
 
       </div>
@@ -3979,6 +3982,7 @@ const Settings = {
       diagnostics: sharedDiagnostics,
       appVersion: APP_VERSION,
       repoUrl: REPO_URL,
+      instrumentsUrl: INSTRUMENTS_URL,
       reportUrl: Vue.computed(() => {
         const d = sharedDiagnostics.value || {};
         return problemReportUrl({

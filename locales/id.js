@@ -517,6 +517,7 @@ export default {
     "tagline":     "Chat AI pribadi yang tinggal di browser Anda.",
     "open-source": "Sumber terbuka",
     "powered-by":  "Didukung oleh {webllm}",
+    "instruments": "{name}, semua aplikasi Bowo Prasetyo",
   },
 
   dates: {

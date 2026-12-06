@@ -165,6 +165,10 @@ test("Settings ends with the name, version and credit", async ({ page }) => {
   await expect(credit).toContainText(/Hearth \d+\.\d+\.\d+/);
   await expect(credit.getByRole("link", { name: "WebLLM" })).toHaveAttribute("href", "https://github.com/mlc-ai/web-llm");
   await expect(credit.getByRole("link", { name: "Open source" })).toHaveAttribute("href", "https://github.com/bowo-prasetyo/web-llm");
+  // Instruments, the page of all Bowo Prasetyo's apps: a plain link, its dial hidden from screen readers
+  const instruments = credit.getByRole("link", { name: "Instruments, all apps by Bowo Prasetyo" });
+  await expect(instruments).toHaveAttribute("href", "https://bowo-prasetyo.github.io/projects/");
+  await expect(instruments.locator("svg")).toHaveAttribute("aria-hidden", "true");
 });
 
 // Every visible piece of text on the page, with its size

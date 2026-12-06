@@ -555,6 +555,7 @@ export default {
     "open-source": "Open source",
     // {webllm} is a link
     "powered-by":  "Powered by {webllm}",
+    "instruments": "{name}, all apps by Bowo Prasetyo",
   },
 
   dates: {

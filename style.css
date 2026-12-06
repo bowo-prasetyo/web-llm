@@ -2385,3 +2385,5 @@ a.action-btn { text-decoration: none; display: inline-block; }
 }
 .about-credit a { color: inherit; text-decoration: underline; }
 .about-credit a:hover { color: var(--amber-text); }
+.about-credit .instruments { white-space: nowrap; }
+.instruments-mark { display: inline-block; vertical-align: -0.15em; margin-right: 0.3em; }

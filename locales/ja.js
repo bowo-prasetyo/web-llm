@@ -517,6 +517,7 @@ export default {
     "tagline":     "ブラウザの中で動くプライベートAIチャット。",
     "open-source": "オープンソース",
     "powered-by":  "{webllm}で動作",
+    "instruments": "{name}：Bowo Prasetyo のアプリ一覧",
   },
 
   dates: {

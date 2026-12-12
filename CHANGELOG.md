@@ -6,6 +6,7 @@ What changed in each version of Hearth. The version is shown in
 ## [Unreleased]
 
 ### Added
+- **Instruments in your language**: the link at the bottom of Settings opens Instruments, the page of all Bowo Prasetyo's apps, in Indonesian or Japanese when the app is in that language, and in English otherwise.
 - **Settings → Language**: choose the language of the app, or keep **Automatic** to follow the browser. More languages can be added (see [docs/translating.md](docs/translating.md)).
 - **Bahasa Indonesia**: the whole app in Indonesian. Browsers set to Indonesian get it automatically.
 - **日本語 (Japanese)**: the whole app in Japanese. Browsers set to Japanese get it automatically.

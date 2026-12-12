@@ -19,7 +19,7 @@ import {
   estimateRemaining,
 } from "./picker.js";
 import { blendSpeed, formatSpeed, isSlow, fasterModel, isSmallModel } from "./pace.js";
-import { APP_VERSION, REPO_URL, INSTRUMENTS_URL, problemReportUrl } from "./version.js";
+import { APP_VERSION, REPO_URL, instrumentsUrl, problemReportUrl } from "./version.js";
 import { storageEstimate, spaceShortfall, requestPersistence, friendlyError } from "./storage.js";
 import { STATUS, statusText, fatalText, isEngineReady } from "./status.js";
 import {
@@ -3982,7 +3982,7 @@ const Settings = {
       diagnostics: sharedDiagnostics,
       appVersion: APP_VERSION,
       repoUrl: REPO_URL,
-      instrumentsUrl: INSTRUMENTS_URL,
+      instrumentsUrl: Vue.computed(() => instrumentsUrl(i18n.locale)),
       reportUrl: Vue.computed(() => {
         const d = sharedDiagnostics.value || {};
         return problemReportUrl({

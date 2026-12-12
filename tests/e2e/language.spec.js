@@ -107,6 +107,19 @@ test("a saved language the app no longer ships falls back to Automatic", async (
   await expect(page.locator(".language-select")).toHaveValue("auto");
 });
 
+test("the link to Instruments opens it in the app's language", async ({ page }) => {
+  await openSettings(page);
+  const instruments = page.locator(".about-credit a.instruments");
+  await expect(instruments).toHaveAttribute("href", "https://bowo-prasetyo.github.io/projects/");
+  await page.locator(".language-select").selectOption("id");
+  await expect(instruments).toHaveAttribute("href", "https://bowo-prasetyo.github.io/projects/id/");
+  await page.locator(".language-select").selectOption("ja");
+  await expect(instruments).toHaveAttribute("href", "https://bowo-prasetyo.github.io/projects/ja/");
+  // A language Instruments isn't written in gets its English page
+  await page.locator(".language-select").selectOption("de");
+  await expect(instruments).toHaveAttribute("href", "https://bowo-prasetyo.github.io/projects/");
+});
+
 // ── The Indonesian translation ────────────────────────────────────────────
 
 test.describe("in an Indonesian browser", () => {

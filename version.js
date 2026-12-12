@@ -6,9 +6,15 @@ export const REPO_URL = "https://github.com/bowo-prasetyo/web-llm";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 
 // Instruments, the page that lists all of Bowo Prasetyo's apps. Settings
-// links to it at the bottom. A plain link, with no tracking or language
-// parameters (the page is in English only).
+// links to it at the bottom. A plain link, with no tracking or query
+// parameters. The page has an Indonesian and a Japanese version, so the link
+// opens it in the app's language; any other language gets the English page.
 export const INSTRUMENTS_URL = "https://bowo-prasetyo.github.io/projects/";
+const INSTRUMENTS_FOLDER = { id: "id/", ja: "ja/" };
+
+export function instrumentsUrl(locale) {
+  return INSTRUMENTS_URL + (INSTRUMENTS_FOLDER[locale] ?? "");
+}
 
 // A link to a new GitHub issue with the problem form filled in from this
 // device (field ids match .github/ISSUE_TEMPLATE/problem.yml). Opening it

@@ -16,6 +16,12 @@ export default {
     "share-description": "A private AI chat that lives in your browser. No server. No account. Works offline.",
     // Describes the preview image, which shows the mark, the name and the tagline
     "share-image-alt":   "Hearth: private AI chat that lives in your browser. No server. No account. Works offline.",
+    // The link-preview card (docs/social-preview*.png, drawn by
+    // icons/build-social.cjs: run `npm run icons` after changing these).
+    // Big words beside the name; \n is where the line breaks.
+    "card-promise":      "Private AI chat that\nlives in your browser.",
+    // The line below it; \n breaks it too, if it's too long for one line
+    "card-proof":        "No server. No account. Works offline.",
   },
 
   // Used in many places

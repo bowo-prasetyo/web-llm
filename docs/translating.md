@@ -72,11 +72,13 @@ In Vue templates use `$t("key", params)`, `$n(number)` and `$d(date, options)`. 
 
 For a sentence with markup inside, keep it one message and give each piece a slot:
 
+<!-- {% raw %} -->
 ```html
 <i18n-t path="health.suggested">
   <template #model><strong>{{ modelShortName(id) }}</strong></template>
 </i18n-t>
 ```
+<!-- {% endraw %} -->
 
 `<i18n-t>` renders no wrapper element unless you pass `tag="span"`; other `{params}` go in `:params`.
 

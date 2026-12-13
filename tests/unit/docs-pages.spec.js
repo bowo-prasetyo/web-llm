@@ -129,3 +129,31 @@ test("helpers: plain text, shortening, summaries and published addresses", () =>
   expect(publishedPath("README.ja.md", exists, ".")).toBe("README.ja.html");
   expect(publishedPath("docs/user-manual/ja/07-settings.md", exists, ".")).toBe("docs/user-manual/ja/07-settings.html");
 });
+
+// GitHub Pages runs every Markdown file through Liquid before Markdown, so
+// `{{ x }}` or `{% x %}` in a page — say, a Vue template in a code sample — is
+// taken as a Liquid command and vanishes from the site (it still looks right
+// on GitHub). Wrap such a sample in raw tags hidden in HTML comments, which
+// GitHub doesn't show:
+//   <!-- {% raw %} -->
+//   ```html … ```
+//   <!-- {% endraw %} -->
+function publishedMarkdown(dir = ROOT) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    // Jekyll skips dot- and underscore-folders and node_modules
+    if (/^[._]/.test(e.name) || e.name === "node_modules") return [];
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) return publishedMarkdown(full);
+    return e.name.endsWith(".md") ? [path.relative(ROOT, full)] : [];
+  });
+}
+
+test("no page has Liquid braces outside raw tags", () => {
+  const files = publishedMarkdown();
+  expect(files).toContain("docs/translating.md");
+  for (const file of files) {
+    const outside = read(file).replace(/<!-- \{% raw %\} -->[\s\S]*?<!-- \{% endraw %\} -->/g, "");
+    const lines = outside.split("\n").filter(l => /\{\{|\{%/.test(l));
+    expect(lines, `${file}: wrap in <!-- {% raw %} --> … <!-- {% endraw %} -->`).toEqual([]);
+  }
+});

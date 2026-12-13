@@ -16,6 +16,10 @@ const KNOWN_CACHES = [SHELL_CACHE, LIB_CACHE];
 const SHELL_FILES = [
   "./",
   "./index.html",
+  // Each language's own page (tools/build-pages.js); one per language
+  // other than English in i18n.js's SUPPORTED_LOCALES
+  "./id/index.html",
+  "./ja/index.html",
   "./app.js",
   "./worker.js",
   "./style.css",
@@ -128,6 +132,15 @@ async function networkFirst(request, cacheKey) {
   return network; // nothing saved: wait for the network (or fail)
 }
 
+// "./ja/index.html" for /web-llm/ja/ (or /web-llm/ja/index.html), if that
+// page is one of the saved files; "./index.html" for any other page
+function savedPageFor(url) {
+  const rest = url.pathname.slice(new URL(self.registration.scope).pathname.length);
+  const folder = rest.split("/")[0];
+  const page = `./${folder}/index.html`;
+  return rest.startsWith(folder + "/") && SHELL_FILES.includes(page) ? page : "./index.html";
+}
+
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request.url);
@@ -144,9 +157,10 @@ self.addEventListener("fetch", event => {
 
   if (url.origin === self.location.origin) {
     if (!url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-    // Page loads (any path in scope) use the saved index.html offline
+    // Page loads (any path in scope) use the saved index.html offline:
+    // the language's own page for /<code>/, the main page otherwise
     const key = request.mode === "navigate"
-      ? new URL("./index.html", self.registration.scope).href
+      ? new URL(savedPageFor(url), self.registration.scope).href
       : url.origin + url.pathname;
     event.respondWith(networkFirst(request, key));
     return;

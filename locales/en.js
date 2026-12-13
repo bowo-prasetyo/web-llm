@@ -9,6 +9,13 @@ export default {
   app: {
     // The browser tab's title
     "title": "Hearth · Private AI chat",
+    // The page's description and link preview, for search engines and
+    // chat apps (index.html and <code>/index.html, written by
+    // tools/build-pages.js: run `npm run pages` after changing these)
+    "description":       "Hearth is a private AI chat that lives in your browser. No server. No account. Works offline.",
+    "share-description": "A private AI chat that lives in your browser. No server. No account. Works offline.",
+    // Describes the preview image, which shows the mark, the name and the tagline
+    "share-image-alt":   "Hearth: private AI chat that lives in your browser. No server. No account. Works offline.",
   },
 
   // Used in many places

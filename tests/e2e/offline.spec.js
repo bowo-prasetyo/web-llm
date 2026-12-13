@@ -80,6 +80,22 @@ test("updated app files arrive on the next online visit", async ({ page, context
   await expect(page.locator('.persona-card:has-text("Friendly")')).toContainText("(updated)");
 });
 
+test("offline, each language's address still opens in its language", async ({ page, context }) => {
+  await visitOnline(page);
+  await page.click("button[title=Settings]");
+  await expect(page.locator(".device-info")).toContainText("Yes, the app is saved on this device", { timeout: 15_000 });
+
+  await context.unrouteAll({ behavior: "ignoreErrors" });
+  await context.setOffline(true);
+  await page.goto("/ja/");
+  await expect(page.locator(".status-bar")).toContainText("モデルを読み込みました");
+  check(await page.evaluate(() => document.documentElement.lang) === "ja", "the saved Japanese page");
+  await page.goto("/id/#/settings");
+  await expect(page.locator(".settings-title")).toHaveText("Setelan");
+  await page.goto("/");
+  await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
+});
+
 test("the app is installable: manifest and icons", async ({ page }) => {
   await page.goto("/style.css");
   const result = await page.evaluate(async () => {

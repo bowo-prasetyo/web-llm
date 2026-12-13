@@ -494,7 +494,7 @@ The tests check that the three version numbers match.
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository
-2. Upload all project files (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`) and the `icons/`, `fonts/` and `locales/` folders
+2. Upload all project files (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `locales/`, `id/` and `ja/` folders
 3. Push to the `main` branch
 4. Go to **Settings → Pages**
 5. Set **Source** to `Deploy from branch`, branch `main`, folder `/root`
@@ -505,6 +505,8 @@ Your live URL will be:
 ```
 https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 ```
+
+Put that address in `SITE_URL` in `version.js` and run `npm run pages`, so the pages' links for search engines and link previews (and `sitemap.xml`) point to your copy.
 
 ## Attaching Documents
 

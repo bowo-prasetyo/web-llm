@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Written by tools/build-pages.js from index.html and locales/ja.js: do not edit, run `npm run pages`. -->
+<html lang="ja" data-page-language="ja">
+<head>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-title" content="Hearth" />
+  <!-- What search engines and link previews (chat apps, social sites) see,
+       in this page's language: title, description, this page's address
+       (canonical), the same page in the other languages (hreflang), and the
+       card from docs/social-preview.png, drawn by icons/build-social.cjs.
+       Written by tools/build-pages.js from locales/*.js, which also writes
+       <code>/index.html for the other languages and sitemap.xml: edit
+       outside this block, then run `npm run pages`. -->
+  <!-- page:start -->
+  <title>Hearth · プライベートAIチャット</title>
+  <meta name="description" content="Hearthは、ブラウザの中で動くプライベートAIチャットです。サーバーなし。アカウントなし。オフラインで動作。" />
+  <link rel="canonical" href="https://bowo-prasetyo.github.io/web-llm/ja/" />
+  <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/" />
+  <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/id/" />
+  <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/" />
+  <meta property="og:title" content="Hearth · プライベートAIチャット" />
+  <meta property="og:description" content="ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bowo-prasetyo.github.io/web-llm/ja/" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:image" content="https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- page:end -->
+  <meta name="theme-color" content="#0f0f0f" />
+
+  <!-- Theme: runs before the page is drawn, so a light device never sees a
+       dark flash. The choice (Settings → Appearance) is "system" (default:
+       follow the device), "light" or "dark"; <html data-theme> always holds
+       the theme in use, which style.css reads. app.js uses window.appTheme. -->
+  <script>
+    (function () {
+      var KEY = "webllm-theme";
+      var BG = { dark: "#0f0f0f", light: "#f6f4ef" }; // --bg of each theme
+      var query = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+      function pref() {
+        try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "system"; }
+        catch (e) { return "system"; }
+      }
+      function resolved(p) {
+        return p === "system" ? (query && query.matches ? "light" : "dark") : p;
+      }
+      function apply() {
+        var theme = resolved(pref());
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", BG[theme]);
+        return theme;
+      }
+      window.appTheme = {
+        pref: pref,
+        current: function () { return resolved(pref()); },
+        set: function (p) {
+          try {
+            if (p === "light" || p === "dark") localStorage.setItem(KEY, p);
+            else localStorage.removeItem(KEY);
+          } catch (e) {}
+          return apply();
+        },
+      };
+      if (query) {
+        var onChange = function () { if (pref() === "system") apply(); };
+        if (query.addEventListener) query.addEventListener("change", onChange);
+        else if (query.addListener) query.addListener(onChange);
+      }
+      apply();
+    })();
+  </script>
+
+  <!-- Installable app (PWA); sw.js keeps it working offline -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/hearth.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <script src="https://unpkg.com/vue@3.5.44/dist/vue.global.prod.js"></script>
+  <script src="https://unpkg.com/vue-router@4.6.4/dist/vue-router.global.prod.js"></script>
+
+  <!-- Markdown rendering for replies: parser, sanitizer, syntax highlighting.
+       Pinned versions with integrity hashes. If they fail to load, replies
+       are shown as plain text. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js"
+    integrity="sha384-rATToyt6602Jnq8c7w8HZwmyOUgPL7mzxX01FBWoV48ns/EgkakGozpES+PnaYOI"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js"
+    integrity="sha384-P0JNneQf81HOl9VwNXK76cQ9VMD6Nfsnepxb0cCOg8+UzEdzgPHAPV4wVQrvYQSx"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js"
+    integrity="sha384-wjfDDhOPPdjtva8vWBhWeVprSpmxisEu5aYT3q1JyACqXpdKpo3PWZTMVq24MBix"
+    crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script type="module">
+  
+  import * as pdfjsLib from
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs";
+  
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs";
+  
+  window.pdfjsLib = pdfjsLib;
+  
+  </script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

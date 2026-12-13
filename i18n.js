@@ -83,6 +83,22 @@ export function regionalLocale(locale, preferred = []) {
   return same || locale;
 }
 
+// Each language has its own address, so search engines can find it: the
+// app's folder for English (which also follows the browser, see
+// pageLanguage), and <code>/ for the others: /web-llm/ja/. The pages are
+// index.html and <code>/index.html, written by tools/build-pages.js.
+export function pagePath(locale) {
+  return locale === DEFAULT_LOCALE ? "" : `${locale}/`;
+}
+
+// The language a page's address fixes, from <html data-page-language>
+// (set on <code>/index.html), or null on the app's main page, where the
+// saved choice or the browser decides.
+export function pageLanguage(doc = globalThis.document, supported = SUPPORTED_LOCALES) {
+  const code = doc?.documentElement?.dataset?.pageLanguage;
+  return code && supported.includes(code) ? code : null;
+}
+
 // "rtl" or "ltr"
 export function textDirection(locale) {
   return RTL_LANGUAGES.has(String(locale || "").toLowerCase().split("-")[0]) ? "rtl" : "ltr";

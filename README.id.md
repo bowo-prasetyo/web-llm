@@ -499,7 +499,7 @@ Pengujian memeriksa bahwa ketiga nomor versi itu sama.
 ## Deploy ke GitHub Pages
 
 1. Buat repositori GitHub
-2. Unggah semua file proyek (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`) serta folder `icons/`, `fonts/`, dan `locales/`
+2. Unggah semua file proyek (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `locales/`, `id/`, dan `ja/`
 3. Push ke branch `main`
 4. Buka **Settings → Pages**
 5. Atur **Source** ke `Deploy from branch`, branch `main`, folder `/root`
@@ -510,6 +510,8 @@ URL aktif Anda akan menjadi:
 ```
 https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 ```
+
+Isikan alamat itu ke `SITE_URL` di `version.js` lalu jalankan `npm run pages`, agar tautan halaman untuk mesin pencari dan pratinjau tautan (serta `sitemap.xml`) mengarah ke salinan Anda.
 
 ## Melampirkan dokumen
 

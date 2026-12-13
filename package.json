@@ -10,6 +10,7 @@
     "test:e2e": "playwright test --project=e2e",
     "serve": "node tests/support/server.js",
     "icons": "node icons/build-icons.cjs && node icons/build-social.cjs",
+    "pages": "node tools/build-pages.js",
     "screenshots": "SCREENSHOTS=1 playwright test --project=screenshots"
   },
   "devDependencies": {

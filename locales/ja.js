@@ -11,6 +11,9 @@
 export default {
   app: {
     "title": "Hearth · プライベートAIチャット",
+    "description":       "Hearthは、ブラウザの中で動くプライベートAIチャットです。サーバーなし。アカウントなし。オフラインで動作。",
+    "share-description": "ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。",
+    "share-image-alt":   "Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。",
   },
 
   common: {

@@ -2,6 +2,10 @@
 // reports. Bump it with each release, and add the changes to CHANGELOG.md.
 export const APP_VERSION = "1.0.0";
 
+// Where GitHub Pages publishes the app. The pages' links for search engines
+// and link previews need it in full (tools/build-pages.js).
+export const SITE_URL = "https://bowo-prasetyo.github.io/web-llm/";
+
 export const REPO_URL = "https://github.com/bowo-prasetyo/web-llm";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 

@@ -82,6 +82,37 @@ test("Automatic goes back to the browser's language and forgets the choice", asy
   expect(await html(page)).toMatchObject({ lang: "en" });
 });
 
+test("the status line switches language with the rest of the page", async ({ page }) => {
+  await openSettings(page);
+  // "Model loaded successfully" came from the worker (a status code)
+  await page.locator(".language-select").selectOption("de");
+  await expect(page.locator(".settings-title")).toHaveText("DE·Settings");
+  await page.click(".back-btn");
+  await expect(page.locator(".status-text")).toHaveText("DE·Model loaded successfully");
+  // …and back, with no new status in between
+  await page.click(".header-actions .icon-btn:last-child");
+  await page.locator(".language-select").selectOption("en");
+  await page.click(".back-btn");
+  await expect(page.locator(".status-text")).toHaveText("Model loaded successfully");
+});
+
+test.describe("with no model downloaded, in an Indonesian browser", () => {
+  test.use({ downloaded: null, locale: "id-ID" });
+
+  test("“choose a model” follows a switch to English", async ({ page }) => {
+    await page.goto("/");
+    // The first-run model picker opens; closing it leaves the hint
+    await page.locator(".modal-overlay").click({ position: { x: 5, y: 5 } });
+    await expect(page.locator(".modal-overlay")).toHaveCount(0);
+    await expect(page.locator(".status-text")).toHaveText("Pilih model untuk memulai");
+    await page.click(".header-actions .icon-btn:last-child");
+    await page.locator(".language-select").selectOption("en");
+    await page.click(".back-btn");
+    await expect(page.locator(".choose-model-btn")).toHaveText("Choose a model to start");
+    await expect(page.locator(".status-text")).toHaveText("Choose a model to start");
+  });
+});
+
 test.describe("in a German browser", () => {
   test.use({ locale: "de-DE" });
 

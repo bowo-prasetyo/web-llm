@@ -83,3 +83,8 @@ For a sentence with markup inside, keep it one message and give each piece a slo
 - Code that runs in the worker (`worker.js`, `context.js`) doesn't know the page's language: send a code and let the page translate (see `status.js`, and the `code` on errors from `context.js`).
 - `tests/unit/i18n.spec.js` fails if the code uses a key that isn't in `locales/en.js`, or if a template has words outside the catalog.
 - Keep code, model IDs and persona prompts for the model out of the catalog. The model prompts stay in English on purpose: small models follow English instructions best, and they already reply in the user's language.
+
+
+## Translation quality
+
+Before changing a locale, consult the shared [localization glossary](./localization/GLOSSARY.md) and [quality guidelines](./localization/QUALITY_GUIDELINES.md). These cover terminology, tone, token estimates, destructive actions, and the review checklist.

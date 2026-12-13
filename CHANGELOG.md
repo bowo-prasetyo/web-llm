@@ -25,6 +25,7 @@ What changed in each version of Hearth. The version is shown in
 - On phones, a header tagline too long for the screen ends with "…" instead of pushing the Settings button off screen.
 
 ### Fixed
+- On the website, a code sample in [docs/translating.md](docs/translating.md) (a sentence with markup inside) was missing the model name it shows; it now appears in full.
 - In Japanese, the confirmation for resetting reply settings now calls the context setting コンテキスト長, as Settings does.
 - Writing speed and the "~N words" counter count words correctly in Japanese, Chinese and Thai (written without spaces). Before, a whole sentence counted as one word, so speed was rarely measured and, when it was, a smaller model could be suggested for no reason.
 

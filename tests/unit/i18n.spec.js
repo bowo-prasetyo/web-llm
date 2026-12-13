@@ -7,6 +7,8 @@ import {
   resolveLanguage, browserLanguages, languageName, regionalLocale,
 } from "../../i18n.js";
 import en from "../../locales/en.js";
+import id from "../../locales/id.js";
+import ja from "../../locales/ja.js";
 
 const MESSAGES = {
   en: {
@@ -292,4 +294,13 @@ test("dates and numbers use the browser's variant of the same language", () => {
   expect(us.formatDate(day, { month: "short", day: "numeric" })).toBe("Nov 7");
   // The words stay English either way
   expect(gb.t("dates.yesterday")).toBe("Yesterday");
+});
+
+test("Indonesian and Japanese token estimates are explicitly English-word equivalents", () => {
+  expect(id.settings["max-tokens-desc"]).toContain("kata bahasa Inggris");
+  expect(id.settings["max-tokens-value"]).toContain("kata bahasa Inggris");
+  expect(id.settings["approx-words"].other).toContain("kata bahasa Inggris");
+  expect(ja.settings["max-tokens-desc"]).toContain("英語");
+  expect(ja.settings["max-tokens-value"]).toContain("英語");
+  expect(ja.settings["approx-words"].other).toContain("英語");
 });

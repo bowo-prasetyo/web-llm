@@ -59,7 +59,7 @@ Bahasa Anda belum ada? **Bantu terjemahkan Hearth** menautkan ke panduan untuk m
 
 ### Token Maksimum
 
-**Panjang maksimum satu balasan.** Rentang 16–2048 *token*. Token adalah potongan kata; 100 token kira-kira 75 kata bahasa Inggris (untuk bahasa Indonesia biasanya lebih sedikit kata). Aplikasi menampilkan perkiraan jumlah kata di samping penggeser.
+**Panjang maksimum satu balasan.** Rentang 16–2048 *token*. Token adalah potongan kata; 100 token kira-kira 75 kata bahasa Inggris (untuk bahasa Indonesia biasanya lebih sedikit kata). Aplikasi menampilkan perkiraan jumlah kata bahasa Inggris di samping penggeser.
 
 * Terlalu rendah: balasan terpotong. Anda akan melihat tombol **Lanjutkan** untuk mendapat sisanya.
 * Lebih tinggi: memungkinkan balasan yang lebih panjang, tetapi balasan panjang lebih lama ditulis.
@@ -141,7 +141,7 @@ Lihat [Mencadangkan dan memindahkan data Anda](08-offline-and-backup.md#mencadan
 
 ## Chat saat ini
 
-* **Hapus Percakapan**: menghapus chat yang sedang terbuka, beserta pesan dan dokumen terlampirnya. Anda akan ditanya dulu.
+* **Hapus percakapan**: menghapus chat yang sedang terbuka, beserta pesan dan dokumen terlampirnya. Anda akan ditanya dulu.
 
 Di bagian paling bawah Setelan, Anda akan menemukan nama dan versi aplikasi, dengan tautan ke kode sumbernya dan ke WebLLM, mesin yang menjadi dasarnya.
 

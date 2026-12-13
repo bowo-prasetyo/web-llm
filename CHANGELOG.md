@@ -6,6 +6,7 @@ What changed in each version of Hearth. The version is shown in
 ## [Unreleased]
 
 ### Added
+- **The user manual in your language in search results**: each page of the Indonesian and Japanese manual (and the translated READMEs) now tells search engines and link previews its language, with a title and description in that language and links to the same page in the other languages. All manual pages are in `sitemap.xml`.
 - **Link previews in your language**: a link to the Indonesian or Japanese page shows a preview card in that language, with its own address.
 - **Hearth in your language in search results**: each language has its own address, [/id/](https://bowo-prasetyo.github.io/web-llm/id/) and [/ja/](https://bowo-prasetyo.github.io/web-llm/ja/), whose title, description and link preview are in that language, so search engines can list it and a shared link opens in it. The pages point to each other, and `sitemap.xml` lists them all. The main address still follows your choice or your browser.
 - **Instruments in your language**: the link at the bottom of Settings opens Instruments, the page of all Bowo Prasetyo's apps, in Indonesian or Japanese when the app is in that language, and in English otherwise.

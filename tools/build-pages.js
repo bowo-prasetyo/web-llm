@@ -5,7 +5,10 @@
 //                     choice or the browser picks the language (x-default)
 //   <code>/index.html  the same page in that language (id/, ja/): its
 //                     address fixes the language
-//   sitemap.xml       every page, with the other languages of each
+//   sitemap.xml       every page, with the other languages of each:
+//                     these, and the user manual and READMEs
+//   _data/docs.json   the tags of each user-manual and README page, in its
+//                     language, for GitHub Pages (tools/docs-meta.js)
 //
 // Each page gets, in its own language, the title, description, link-preview
 // tags and card, its own address (canonical), and links to the others
@@ -22,6 +25,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SUPPORTED_LOCALES, DEFAULT_LOCALE, pagePath, textDirection } from "../i18n.js";
 import { SITE_URL } from "../version.js";
+import { docsMeta } from "./docs-meta.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const START = "<!-- page:start -->";
@@ -112,14 +116,15 @@ function languagePage(main, locale, messages) {
     `<!DOCTYPE html>\n<!-- Written by tools/build-pages.js from index.html and locales/${locale}.js: do not edit, run \`npm run pages\`. -->\n`);
 }
 
-function sitemap() {
-  const alternates = SUPPORTED_LOCALES
-    .map(c => `    <xhtml:link rel="alternate" hreflang="${c}" href="${pageUrl(c)}" />`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LOCALE)}" />`)
-    .join("\n");
-  const urls = SUPPORTED_LOCALES
-    .map(c => `  <url>\n    <loc>${pageUrl(c)}</loc>\n${alternates}\n  </url>`)
-    .join("\n");
+// Every page with its other languages: [{ url, alternates: [{ lang, url }] }]
+function sitemap(entries) {
+  const urls = entries.map(({ url, alternates }) => {
+    const english = alternates.find(a => a.lang === DEFAULT_LOCALE);
+    const links = alternates.length < 2 ? [] : alternates
+      .map(a => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.url}" />`)
+      .concat(english ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${english.url}" />`] : []);
+    return [`  <url>`, `    <loc>${url}</loc>`, ...links, `  </url>`].join("\n");
+  }).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Written by tools/build-pages.js: do not edit, run \`npm run pages\`. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -136,7 +141,13 @@ export async function buildPages(mainHtml = fs.readFileSync(path.join(ROOT, "ind
   for (const code of SUPPORTED_LOCALES) {
     if (code !== DEFAULT_LOCALE) files[`${code}/index.html`] = languagePage(files["index.html"], code, messages);
   }
-  files["sitemap.xml"] = sitemap();
+  const appPages = SUPPORTED_LOCALES.map(c => ({ lang: c, url: pageUrl(c) }));
+  const docs = await docsMeta(ROOT);
+  files["sitemap.xml"] = sitemap([
+    ...appPages.map(p => ({ url: p.url, alternates: appPages })),
+    ...Object.values(docs),
+  ]);
+  files["_data/docs.json"] = JSON.stringify(docs, null, 2) + "\n";
   return files;
 }
 

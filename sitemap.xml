@@ -23,4 +23,266 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/ja/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/" />
   </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/README.id.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/README.id.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/README.ja.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/README.ja.html</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/README.id.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/README.ja.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/" />
+  </url>
+  <url>
+    <loc>https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html" />
+  </url>
 </urlset>

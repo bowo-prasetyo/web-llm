@@ -88,14 +88,15 @@ test("Open Graph locales are language_TERRITORY", () => {
   expect(ogLocale("pt-BR")).toBe("pt_BR");
 });
 
-test("the sitemap lists every page with its other languages", () => {
+test("the sitemap lists the app's pages first, each with its other languages", () => {
   const xml = read("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  expect(locs).toEqual(SUPPORTED_LOCALES.map(pageUrl));
-  for (const block of xml.split("<url>").slice(1)) {
+  expect(locs.slice(0, SUPPORTED_LOCALES.length)).toEqual(SUPPORTED_LOCALES.map(pageUrl));
+  for (const block of xml.split("<url>").slice(1, SUPPORTED_LOCALES.length + 1)) {
     for (const c of SUPPORTED_LOCALES) expect(block).toContain(`hreflang="${c}" href="${pageUrl(c)}"`);
     expect(block).toContain(`hreflang="x-default" href="${pageUrl(DEFAULT_LOCALE)}"`);
   }
+  // Then the docs (tests/unit/docs-pages.spec.js)
 });
 
 test("every language's page works offline and is checked for updates", () => {

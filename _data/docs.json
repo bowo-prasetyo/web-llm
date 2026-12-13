@@ -1,0 +1,792 @@
+{
+  "docs/user-manual/01-getting-started.md": {
+    "lang": "en",
+    "title": "Getting started · Hearth — User Manual",
+    "description": "What you need, and your first chat in three steps.",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html"
+      }
+    ],
+    "head": "<title>Getting started · Hearth — User Manual</title>\n<meta name=\"description\" content=\"What you need, and your first chat in three steps.\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<meta property=\"og:title\" content=\"Getting started · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"What you need, and your first chat in three steps.\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/02-chatting.md": {
+    "lang": "en",
+    "title": "Chatting with the assistant · Hearth — User Manual",
+    "description": "Sending messages, stopping, copying, and redoing replies.",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html"
+      }
+    ],
+    "head": "<title>Chatting with the assistant · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Sending messages, stopping, copying, and redoing replies.\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<meta property=\"og:title\" content=\"Chatting with the assistant · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Sending messages, stopping, copying, and redoing replies.\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/03-managing-chats.md": {
+    "lang": "en",
+    "title": "Managing your chats · Hearth — User Manual",
+    "description": "Start new chats, find old ones, search, or delete them",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html"
+      }
+    ],
+    "head": "<title>Managing your chats · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Start new chats, find old ones, search, or delete them\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<meta property=\"og:title\" content=\"Managing your chats · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Start new chats, find old ones, search, or delete them\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/04-personas.md": {
+    "lang": "en",
+    "title": "Personas · Hearth — User Manual",
+    "description": "Change how the assistant talks: friendly, precise, writer, coder, brainstorm, or your own",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html"
+      }
+    ],
+    "head": "<title>Personas · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Change how the assistant talks: friendly, precise, writer, coder, brainstorm, or your own\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<meta property=\"og:title\" content=\"Personas · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Change how the assistant talks: friendly, precise, writer, coder, brainstorm, or your own\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/05-documents.md": {
+    "lang": "en",
+    "title": "Asking about your documents · Hearth — User Manual",
+    "description": "Attach a PDF, text or Markdown file and ask questions about it",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html"
+      }
+    ],
+    "head": "<title>Asking about your documents · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Attach a PDF, text or Markdown file and ask questions about it\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<meta property=\"og:title\" content=\"Asking about your documents · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Attach a PDF, text or Markdown file and ask questions about it\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/06-models.md": {
+    "lang": "en",
+    "title": "Choosing a model · Hearth — User Manual",
+    "description": "Pick a faster or smarter AI model, or understand the model list",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html"
+      }
+    ],
+    "head": "<title>Choosing a model · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Pick a faster or smarter AI model, or understand the model list\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<meta property=\"og:title\" content=\"Choosing a model · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Pick a faster or smarter AI model, or understand the model list\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/07-settings.md": {
+    "lang": "en",
+    "title": "Settings · Hearth — User Manual",
+    "description": "Adjust reply length, creativity, and other options",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html"
+      }
+    ],
+    "head": "<title>Settings · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Adjust reply length, creativity, and other options\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<meta property=\"og:title\" content=\"Settings · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Adjust reply length, creativity, and other options\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/08-offline-and-backup.md": {
+    "lang": "en",
+    "title": "Offline use, installing, and moving your data · Hearth — User Manual",
+    "description": "Use the app without internet, add it to your home screen, or back up your chats",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html"
+      }
+    ],
+    "head": "<title>Offline use, installing, and moving your data · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Use the app without internet, add it to your home screen, or back up your chats\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<meta property=\"og:title\" content=\"Offline use, installing, and moving your data · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Use the app without internet, add it to your home screen, or back up your chats\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/09-troubleshooting.md": {
+    "lang": "en",
+    "title": "Troubleshooting · Hearth — User Manual",
+    "description": "Fix a problem: the app won't start, replies are slow or garbled, a download failed",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html"
+      }
+    ],
+    "head": "<title>Troubleshooting · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Fix a problem: the app won't start, replies are slow or garbled, a download failed\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<meta property=\"og:title\" content=\"Troubleshooting · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Fix a problem: the app won't start, replies are slow or garbled, a download failed\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/10-faq-and-glossary.md": {
+    "lang": "en",
+    "title": "FAQ and glossary · Hearth — User Manual",
+    "description": "Get quick answers and look up unfamiliar terms",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html"
+      }
+    ],
+    "head": "<title>FAQ and glossary · Hearth — User Manual</title>\n<meta name=\"description\" content=\"Get quick answers and look up unfamiliar terms\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<meta property=\"og:title\" content=\"FAQ and glossary · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Get quick answers and look up unfamiliar terms\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/README.md": {
+    "lang": "en",
+    "title": "Hearth — User Manual",
+    "description": "Welcome! This manual explains how to use Hearth, a private AI chat that lives in your web browser. You don't need an account, you don't need to install…",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/"
+      }
+    ],
+    "head": "<title>Hearth — User Manual</title>\n<meta name=\"description\" content=\"Welcome! This manual explains how to use Hearth, a private AI chat that lives in your web browser. You don't need an account, you don't need to install…\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<meta property=\"og:title\" content=\"Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"Welcome! This manual explains how to use Hearth, a private AI chat that lives in your web browser. You don't need an account, you don't need to install…\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/quick-reference.md": {
+    "lang": "en",
+    "title": "Quick reference card · Hearth — User Manual",
+    "description": "See every button and keyboard shortcut on one page",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html"
+      }
+    ],
+    "head": "<title>Quick reference card · Hearth — User Manual</title>\n<meta name=\"description\" content=\"See every button and keyboard shortcut on one page\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<meta property=\"og:title\" content=\"Quick reference card · Hearth — User Manual\" />\n<meta property=\"og:description\" content=\"See every button and keyboard shortcut on one page\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: private AI chat that lives in your browser. No server. No account. Works offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "README.id.md": {
+    "lang": "id",
+    "title": "Hearth · Chat AI pribadi · README",
+    "description": "Hearth adalah chat AI pribadi yang berjalan di browser Anda. Tanpa server. Tanpa akun. Bisa offline.",
+    "url": "https://bowo-prasetyo.github.io/web-llm/README.id.html",
+    "alternates": [
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/README.id.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/README.ja.html"
+      }
+    ],
+    "head": "<title>Hearth · Chat AI pribadi · README</title>\n<meta name=\"description\" content=\"Hearth adalah chat AI pribadi yang berjalan di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/README.id.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/README.id.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/README.ja.html\" />\n<meta property=\"og:title\" content=\"Hearth · Chat AI pribadi · README\" />\n<meta property=\"og:description\" content=\"Hearth adalah chat AI pribadi yang berjalan di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/README.id.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/01-getting-started.md": {
+    "lang": "id",
+    "title": "Memulai · Hearth — Panduan Pengguna",
+    "description": "Apa yang Anda perlukan, dan chat pertama Anda dalam tiga langkah.",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html"
+      }
+    ],
+    "head": "<title>Memulai · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Apa yang Anda perlukan, dan chat pertama Anda dalam tiga langkah.\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<meta property=\"og:title\" content=\"Memulai · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Apa yang Anda perlukan, dan chat pertama Anda dalam tiga langkah.\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/02-chatting.md": {
+    "lang": "id",
+    "title": "Mengobrol dengan asisten · Hearth — Panduan Pengguna",
+    "description": "Mengirim pesan, menghentikan, menyalin, dan mengulang balasan.",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html"
+      }
+    ],
+    "head": "<title>Mengobrol dengan asisten · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Mengirim pesan, menghentikan, menyalin, dan mengulang balasan.\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<meta property=\"og:title\" content=\"Mengobrol dengan asisten · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Mengirim pesan, menghentikan, menyalin, dan mengulang balasan.\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/03-managing-chats.md": {
+    "lang": "id",
+    "title": "Mengelola chat · Hearth — Panduan Pengguna",
+    "description": "Memulai chat baru, menemukan chat lama, mencari, atau menghapusnya",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html"
+      }
+    ],
+    "head": "<title>Mengelola chat · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Memulai chat baru, menemukan chat lama, mencari, atau menghapusnya\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<meta property=\"og:title\" content=\"Mengelola chat · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Memulai chat baru, menemukan chat lama, mencari, atau menghapusnya\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/04-personas.md": {
+    "lang": "id",
+    "title": "Persona · Hearth — Panduan Pengguna",
+    "description": "Mengubah cara asisten berbicara: ramah, presisi, penulis, pemrogram, curah gagasan, atau milik Anda sendiri",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html"
+      }
+    ],
+    "head": "<title>Persona · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Mengubah cara asisten berbicara: ramah, presisi, penulis, pemrogram, curah gagasan, atau milik Anda sendiri\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<meta property=\"og:title\" content=\"Persona · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Mengubah cara asisten berbicara: ramah, presisi, penulis, pemrogram, curah gagasan, atau milik Anda sendiri\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/05-documents.md": {
+    "lang": "id",
+    "title": "Bertanya tentang dokumen Anda · Hearth — Panduan Pengguna",
+    "description": "Melampirkan file PDF, teks, atau Markdown dan bertanya tentang isinya",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html"
+      }
+    ],
+    "head": "<title>Bertanya tentang dokumen Anda · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Melampirkan file PDF, teks, atau Markdown dan bertanya tentang isinya\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<meta property=\"og:title\" content=\"Bertanya tentang dokumen Anda · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Melampirkan file PDF, teks, atau Markdown dan bertanya tentang isinya\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/06-models.md": {
+    "lang": "id",
+    "title": "Memilih model · Hearth — Panduan Pengguna",
+    "description": "Memilih model AI yang lebih cepat atau lebih pintar, atau memahami daftar model",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html"
+      }
+    ],
+    "head": "<title>Memilih model · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Memilih model AI yang lebih cepat atau lebih pintar, atau memahami daftar model\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<meta property=\"og:title\" content=\"Memilih model · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Memilih model AI yang lebih cepat atau lebih pintar, atau memahami daftar model\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/07-settings.md": {
+    "lang": "id",
+    "title": "Setelan · Hearth — Panduan Pengguna",
+    "description": "Mengatur panjang balasan, kreativitas, bahasa, dan pilihan lainnya",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html"
+      }
+    ],
+    "head": "<title>Setelan · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Mengatur panjang balasan, kreativitas, bahasa, dan pilihan lainnya\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<meta property=\"og:title\" content=\"Setelan · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Mengatur panjang balasan, kreativitas, bahasa, dan pilihan lainnya\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/08-offline-and-backup.md": {
+    "lang": "id",
+    "title": "Memakai secara offline, memasang aplikasi, dan memindahkan data · Hearth — Panduan Pengguna",
+    "description": "Memakai aplikasi tanpa internet, menambahkannya ke layar utama, atau mencadangkan chat",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html"
+      }
+    ],
+    "head": "<title>Memakai secara offline, memasang aplikasi, dan memindahkan data · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Memakai aplikasi tanpa internet, menambahkannya ke layar utama, atau mencadangkan chat\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<meta property=\"og:title\" content=\"Memakai secara offline, memasang aplikasi, dan memindahkan data · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Memakai aplikasi tanpa internet, menambahkannya ke layar utama, atau mencadangkan chat\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/09-troubleshooting.md": {
+    "lang": "id",
+    "title": "Pemecahan masalah · Hearth — Panduan Pengguna",
+    "description": "Mengatasi masalah: aplikasi tidak mau mulai, balasan lambat atau kacau, unduhan gagal",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html"
+      }
+    ],
+    "head": "<title>Pemecahan masalah · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Mengatasi masalah: aplikasi tidak mau mulai, balasan lambat atau kacau, unduhan gagal\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<meta property=\"og:title\" content=\"Pemecahan masalah · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Mengatasi masalah: aplikasi tidak mau mulai, balasan lambat atau kacau, unduhan gagal\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/10-faq-and-glossary.md": {
+    "lang": "id",
+    "title": "Tanya jawab dan glosarium · Hearth — Panduan Pengguna",
+    "description": "Mendapat jawaban cepat dan mencari arti istilah yang asing",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html"
+      }
+    ],
+    "head": "<title>Tanya jawab dan glosarium · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Mendapat jawaban cepat dan mencari arti istilah yang asing\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<meta property=\"og:title\" content=\"Tanya jawab dan glosarium · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Mendapat jawaban cepat dan mencari arti istilah yang asing\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/README.md": {
+    "lang": "id",
+    "title": "Hearth — Panduan Pengguna",
+    "description": "Selamat datang! Panduan ini menjelaskan cara memakai Hearth, chat AI pribadi yang tinggal di browser web Anda. Anda tidak perlu akun, tidak perlu memasang apa…",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/"
+      }
+    ],
+    "head": "<title>Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Selamat datang! Panduan ini menjelaskan cara memakai Hearth, chat AI pribadi yang tinggal di browser web Anda. Anda tidak perlu akun, tidak perlu memasang apa…\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<meta property=\"og:title\" content=\"Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Selamat datang! Panduan ini menjelaskan cara memakai Hearth, chat AI pribadi yang tinggal di browser web Anda. Anda tidak perlu akun, tidak perlu memasang apa…\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/id/quick-reference.md": {
+    "lang": "id",
+    "title": "Kartu referensi cepat · Hearth — Panduan Pengguna",
+    "description": "Melihat semua tombol dan pintasan keyboard dalam satu halaman",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html"
+      }
+    ],
+    "head": "<title>Kartu referensi cepat · Hearth — Panduan Pengguna</title>\n<meta name=\"description\" content=\"Melihat semua tombol dan pintasan keyboard dalam satu halaman\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<meta property=\"og:title\" content=\"Kartu referensi cepat · Hearth — Panduan Pengguna\" />\n<meta property=\"og:description\" content=\"Melihat semua tombol dan pintasan keyboard dalam satu halaman\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"id_ID\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"ja_JP\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-id.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "README.ja.md": {
+    "lang": "ja",
+    "title": "Hearth · プライベートAIチャット · README",
+    "description": "Hearthは、ブラウザの中で動くプライベートAIチャットです。サーバーなし。アカウントなし。オフラインで動作。",
+    "url": "https://bowo-prasetyo.github.io/web-llm/README.ja.html",
+    "alternates": [
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/README.id.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/README.ja.html"
+      }
+    ],
+    "head": "<title>Hearth · プライベートAIチャット · README</title>\n<meta name=\"description\" content=\"Hearthは、ブラウザの中で動くプライベートAIチャットです。サーバーなし。アカウントなし。オフラインで動作。\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/README.ja.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/README.id.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/README.ja.html\" />\n<meta property=\"og:title\" content=\"Hearth · プライベートAIチャット · README\" />\n<meta property=\"og:description\" content=\"Hearthは、ブラウザの中で動くプライベートAIチャットです。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/README.ja.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/01-getting-started.md": {
+    "lang": "ja",
+    "title": "はじめに · Hearth — ユーザーマニュアル",
+    "description": "必要なものと、3ステップで始める最初のチャット。",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html"
+      }
+    ],
+    "head": "<title>はじめに · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"必要なものと、3ステップで始める最初のチャット。\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/01-getting-started.html\" />\n<meta property=\"og:title\" content=\"はじめに · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"必要なものと、3ステップで始める最初のチャット。\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/01-getting-started.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/02-chatting.md": {
+    "lang": "ja",
+    "title": "アシスタントとチャットする · Hearth — ユーザーマニュアル",
+    "description": "メッセージの送信、停止、コピー、返信のやり直し。",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html"
+      }
+    ],
+    "head": "<title>アシスタントとチャットする · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"メッセージの送信、停止、コピー、返信のやり直し。\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/02-chatting.html\" />\n<meta property=\"og:title\" content=\"アシスタントとチャットする · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"メッセージの送信、停止、コピー、返信のやり直し。\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/02-chatting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/03-managing-chats.md": {
+    "lang": "ja",
+    "title": "チャットの管理 · Hearth — ユーザーマニュアル",
+    "description": "新しいチャットを始める、過去のチャットを探す、検索する、削除する",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html"
+      }
+    ],
+    "head": "<title>チャットの管理 · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"新しいチャットを始める、過去のチャットを探す、検索する、削除する\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/03-managing-chats.html\" />\n<meta property=\"og:title\" content=\"チャットの管理 · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"新しいチャットを始める、過去のチャットを探す、検索する、削除する\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/03-managing-chats.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/04-personas.md": {
+    "lang": "ja",
+    "title": "ペルソナ · Hearth — ユーザーマニュアル",
+    "description": "アシスタントの話し方を変える: フレンドリー、的確、ライター、コーダー、アイデア出し、または自分だけの指示",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html"
+      }
+    ],
+    "head": "<title>ペルソナ · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"アシスタントの話し方を変える: フレンドリー、的確、ライター、コーダー、アイデア出し、または自分だけの指示\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/04-personas.html\" />\n<meta property=\"og:title\" content=\"ペルソナ · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"アシスタントの話し方を変える: フレンドリー、的確、ライター、コーダー、アイデア出し、または自分だけの指示\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/04-personas.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/05-documents.md": {
+    "lang": "ja",
+    "title": "ドキュメントについて質問する · Hearth — ユーザーマニュアル",
+    "description": "PDF、テキスト、Markdownファイルを添付して内容について質問する",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html"
+      }
+    ],
+    "head": "<title>ドキュメントについて質問する · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"PDF、テキスト、Markdownファイルを添付して内容について質問する\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/05-documents.html\" />\n<meta property=\"og:title\" content=\"ドキュメントについて質問する · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"PDF、テキスト、Markdownファイルを添付して内容について質問する\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/05-documents.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/06-models.md": {
+    "lang": "ja",
+    "title": "モデルを選ぶ · Hearth — ユーザーマニュアル",
+    "description": "より速い、またはより賢いAIモデルを選ぶ、モデル一覧の見方を知る",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html"
+      }
+    ],
+    "head": "<title>モデルを選ぶ · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"より速い、またはより賢いAIモデルを選ぶ、モデル一覧の見方を知る\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/06-models.html\" />\n<meta property=\"og:title\" content=\"モデルを選ぶ · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"より速い、またはより賢いAIモデルを選ぶ、モデル一覧の見方を知る\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/06-models.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/07-settings.md": {
+    "lang": "ja",
+    "title": "設定 · Hearth — ユーザーマニュアル",
+    "description": "返信の長さ、創造性、言語などを調整する",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html"
+      }
+    ],
+    "head": "<title>設定 · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"返信の長さ、創造性、言語などを調整する\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/07-settings.html\" />\n<meta property=\"og:title\" content=\"設定 · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"返信の長さ、創造性、言語などを調整する\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/07-settings.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/08-offline-and-backup.md": {
+    "lang": "ja",
+    "title": "オフラインでの利用、インストール、データの移行 · Hearth — ユーザーマニュアル",
+    "description": "インターネットなしで使う、ホーム画面に追加する、チャットをバックアップする",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html"
+      }
+    ],
+    "head": "<title>オフラインでの利用、インストール、データの移行 · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"インターネットなしで使う、ホーム画面に追加する、チャットをバックアップする\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/08-offline-and-backup.html\" />\n<meta property=\"og:title\" content=\"オフラインでの利用、インストール、データの移行 · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"インターネットなしで使う、ホーム画面に追加する、チャットをバックアップする\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/08-offline-and-backup.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/09-troubleshooting.md": {
+    "lang": "ja",
+    "title": "トラブルシューティング · Hearth — ユーザーマニュアル",
+    "description": "問題を解決する: アプリが起動しない、返信が遅い・文字化けする、ダウンロードに失敗した",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html"
+      }
+    ],
+    "head": "<title>トラブルシューティング · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"問題を解決する: アプリが起動しない、返信が遅い・文字化けする、ダウンロードに失敗した\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/09-troubleshooting.html\" />\n<meta property=\"og:title\" content=\"トラブルシューティング · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"問題を解決する: アプリが起動しない、返信が遅い・文字化けする、ダウンロードに失敗した\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/09-troubleshooting.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/10-faq-and-glossary.md": {
+    "lang": "ja",
+    "title": "よくある質問と用語集 · Hearth — ユーザーマニュアル",
+    "description": "すぐに答えを知りたい、知らない用語を調べたい",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html"
+      }
+    ],
+    "head": "<title>よくある質問と用語集 · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"すぐに答えを知りたい、知らない用語を調べたい\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/10-faq-and-glossary.html\" />\n<meta property=\"og:title\" content=\"よくある質問と用語集 · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"すぐに答えを知りたい、知らない用語を調べたい\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/10-faq-and-glossary.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/README.md": {
+    "lang": "ja",
+    "title": "Hearth — ユーザーマニュアル",
+    "description": "ようこそ！このマニュアルでは、Webブラウザの中で動くプライベートAIチャット Hearth の使い方を説明します。アカウントは不要で、何もインストールする必要はなく、入力した内容がサーバーに送られ…",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/"
+      }
+    ],
+    "head": "<title>Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"ようこそ！このマニュアルでは、Webブラウザの中で動くプライベートAIチャット Hearth の使い方を説明します。アカウントは不要で、何もインストールする必要はなく、入力した内容がサーバーに送られ…\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/\" />\n<meta property=\"og:title\" content=\"Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"ようこそ！このマニュアルでは、Webブラウザの中で動くプライベートAIチャット Hearth の使い方を説明します。アカウントは不要で、何もインストールする必要はなく、入力した内容がサーバーに送られ…\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  },
+  "docs/user-manual/ja/quick-reference.md": {
+    "lang": "ja",
+    "title": "クイックリファレンス · Hearth — ユーザーマニュアル",
+    "description": "すべてのボタンとキーボードショートカットを1ページで確認する",
+    "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html",
+    "alternates": [
+      {
+        "lang": "en",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html"
+      },
+      {
+        "lang": "id",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html"
+      },
+      {
+        "lang": "ja",
+        "url": "https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html"
+      }
+    ],
+    "head": "<title>クイックリファレンス · Hearth — ユーザーマニュアル</title>\n<meta name=\"description\" content=\"すべてのボタンとキーボードショートカットを1ページで確認する\" />\n<link rel=\"canonical\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"id\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/id/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/quick-reference.html\" />\n<meta property=\"og:title\" content=\"クイックリファレンス · Hearth — ユーザーマニュアル\" />\n<meta property=\"og:description\" content=\"すべてのボタンとキーボードショートカットを1ページで確認する\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:url\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/user-manual/ja/quick-reference.html\" />\n<meta property=\"og:site_name\" content=\"Hearth\" />\n<meta property=\"og:locale\" content=\"ja_JP\" />\n<meta property=\"og:locale:alternate\" content=\"en_US\" />\n<meta property=\"og:locale:alternate\" content=\"id_ID\" />\n<meta property=\"og:image\" content=\"https://bowo-prasetyo.github.io/web-llm/docs/social-preview-ja.png\" />\n<meta property=\"og:image:width\" content=\"1280\" />\n<meta property=\"og:image:height\" content=\"640\" />\n<meta property=\"og:image:alt\" content=\"Hearth: ブラウザの中で動くプライベートAIチャット。サーバーなし。アカウントなし。オフラインで動作。\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />"
+  }
+}

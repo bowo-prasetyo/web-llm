@@ -51,7 +51,8 @@ The README and the user manual can be translated too (Indonesian and Japanese ar
 
 * `README.<code>.md` next to `README.md`, and `docs/user-manual/<code>/` with **every** page of the English manual, same file names.
 * Translate the headings too. Links to a heading (`#…`) follow the translated text, GitHub style: lower case, punctuation dropped, spaces become `-`. Update the links to match.
-* Use the app's own words for anything on screen (`locales/<code>.js`), so readers find what the manual describes.
+* Use the app's own words for anything on screen (`locales/<code>.js`), so readers find what the manual describes. Quote a label in bold exactly as the app shows it, letter case included, and write menu paths as **Settings → Replies**: `npm run test:unit` checks that each step of a path through the app's Settings is a label in that language, and that a bold phrase matching a label has the same letter case.
+* When a label changes, add its old wording to [Retired terms](localization/GLOSSARY.md#retired-terms) in the glossary. The unit tests then fail wherever it is still used: in that language's catalog, README or manual.
 * Keep code, commands, file names and model names as they are. Say at the top that the English version wins if they differ.
 * Add a link to your language at the top of `README.md` and of `docs/user-manual/README.md`.
 * Screenshots of the app in your language: add a scene to `tests/screenshots/docs.spec.js` (`npm run screenshots`). Only show model replies that a model really wrote.

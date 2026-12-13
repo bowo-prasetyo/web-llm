@@ -1332,7 +1332,16 @@ const Home = {
     // Use module-level shared refs so Settings page can read/write the same state
     const loading = sharedLoading;
     const modelLoading = sharedModelLoading;
-    const status = ref(t("statusbar.loading"));
+    // The status bar's message. What's kept is a function that writes the
+    // words, not the words: status re-runs it, and t() follows the app's
+    // language, so the message switches language with the rest of the page
+    // (Settings → Language) instead of staying in the one it was shown in.
+    // Set it with setStatus(() => t("key", params)).
+    const statusMessage = Vue.shallowRef(() => t("statusbar.loading"));
+    const status = Vue.computed(() => statusMessage.value());
+    function setStatus(message) {
+      statusMessage.value = message;
+    }
     const messages = sharedMessages;
     const messagesContainer = ref(null);
     const streamingText = ref("");
@@ -1489,7 +1498,7 @@ const Home = {
         ? estimateRemaining({ startPct: loadPhaseStart.pct, startTime: loadPhaseStart.time, pct: info.percent, now })
         : null;
       loadInfo.value = { ...info, eta };
-      status.value = loadTitle.value + (info.percent !== null ? ` · ${info.percent}%` : "");
+      setStatus(() => loadTitle.value + (info.percent !== null ? ` · ${info.percent}%` : ""));
     }
 
     Vue.watch(modelLoading, loadingNow => {
@@ -1636,7 +1645,7 @@ const Home = {
       currentPersonaId.value = persona.id;
       if (messages.value.length > 0) {
         saveConversation();
-        status.value = t("persona.applies-next", { icon: persona.icon, name: persona.name });
+        setStatus(() => t("persona.applies-next", { icon: persona.icon, name: persona.name }));
       }
     }
 
@@ -1940,11 +1949,11 @@ const Home = {
 
       const maxMB = settings.value.maxFileSizeMB || 50;
       if (file.size > maxMB * 1024 * 1024) {
-        status.value = t("attachments.too-large", {
+        setStatus(() => t("attachments.too-large", {
           name: file.name,
           size: formatNumber(file.size / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
           max: maxMB,
-        });
+        }));
         return;
       }
 
@@ -1953,36 +1962,36 @@ const Home = {
       attachments.value = [...attachments.value, { id, name: file.name, chars: 0, status: "reading" }];
       const drop = message => {
         attachments.value = attachments.value.filter(a => a.id !== id);
-        status.value = message;
+        setStatus(message);
       };
 
       let text;
       try {
         text = (await readDocumentText(file)).trim();
       } catch (err) {
-        drop(t("attachments.couldnt-read", { name: file.name, error: err.message }));
+        drop(() => t("attachments.couldnt-read", { name: file.name, error: err.message }));
         return;
       }
       if (!text) {
-        drop(t("attachments.no-text", { name: file.name }));
+        drop(() => t("attachments.no-text", { name: file.name }));
         return;
       }
       if (text.length > MAX_ATTACHMENT_CHARS) {
-        drop(t("attachments.too-long", { name: file.name, size: Math.round(text.length / 1000), max: MAX_ATTACHMENT_CHARS / 1000 }));
+        drop(() => t("attachments.too-long", { name: file.name, size: Math.round(text.length / 1000), max: MAX_ATTACHMENT_CHARS / 1000 }));
         return;
       }
 
       const record = { id, chatId, name: file.name, text, chars: text.length, ts: Date.now(), chunks: null };
       writeQueue = writeQueue
         .then(async () => (await chatStoreReady).saveAttachment(record))
-        .catch(err => { status.value = t("attachments.couldnt-save", { name: file.name, error: err.message }); });
+        .catch(err => { setStatus(() => t("attachments.couldnt-save", { name: file.name, error: err.message })); });
       if (chatId !== currentSessionId.value) return; // chat changed while reading
 
       attachmentRecords = [...attachmentRecords, record];
       attachments.value = attachments.value.map(a => a.id === id ? attachmentView(record) : a);
       saveConversation(); // keeps a chat that so far only has a document
       sendAttachments();
-      status.value = t("attachments.attached", { name: file.name });
+      setStatus(() => t("attachments.attached", { name: file.name }));
     }
 
     function removeAttachment(id) {
@@ -2033,12 +2042,12 @@ const Home = {
           worker = replaceWorker(onWorkerMessage);
           getWorker().onerror = onWorkerError;
           sharedLoadedKey.value = "";
-          status.value = t("statusbar.gpu-crashed-twice");
+          setStatus(() => t("statusbar.gpu-crashed-twice"));
           webgpuError.value = true;
           return;
         }
 
-        status.value = fatalText(data.reason, phase);
+        setStatus(() => fatalText(data.reason, phase));
 
         if (gpuCrash) {
           // Usually out of memory, like a page crash: remember it, and let
@@ -2070,12 +2079,12 @@ const Home = {
         case "download-cancelled":
           isDownloading.value = false;
           modelLoading.value = false;
-          status.value = t("statusbar.download-cancelled");
+          setStatus(() => t("statusbar.download-cancelled"));
           break;
 
         case "status":
           // The worker sends a code; the words are chosen here (status.js)
-          status.value = statusText(data.code, data.params);
+          setStatus(() => statusText(data.code, data.params));
           // Any non-download status means the download phase is over
           isDownloading.value = false;
           if (isEngineReady(data.code)) {
@@ -2106,7 +2115,7 @@ const Home = {
         
         case "thinking":
         
-          status.value = t("statusbar.thinking");
+          setStatus(() => t("statusbar.thinking"));
         
           streamingText.value = "";
         
@@ -2114,7 +2123,7 @@ const Home = {
         
         case "stream":
         
-          status.value = t("statusbar.generating");
+          setStatus(() => t("statusbar.generating"));
         
           streamingText.value = data.text;
         
@@ -2144,7 +2153,7 @@ const Home = {
                   
         case "token":
           // The worker counts whitespace-separated words, not model tokens.
-          status.value = t("statusbar.generating-words", { count: data.count });
+          setStatus(() => t("statusbar.generating-words", { count: data.count }));
           break;
                     
         case "response":
@@ -2182,7 +2191,7 @@ const Home = {
             reply.notice = data.notice || null;   // "loop" | "continue-failed" | "gpu-lost" | null
           }
         
-          status.value = t("status.ready");
+          setStatus(() => t("status.ready"));
         
           loading.value = false;
 
@@ -2222,7 +2231,7 @@ const Home = {
                 settings.value.model = "";
                 refreshSessions();
                 if (!currentSessionId.value) currentSessionId.value = genId();
-                status.value = t("welcome.choose-model");
+                setStatus(() => t("welcome.choose-model"));
                 openPicker({ firstRun: true });
               }
             }
@@ -2267,7 +2276,7 @@ const Home = {
           webgpuError.value = true;
           modelLoading.value = false;
           loading.value = false;
-          status.value = t("statusbar.webgpu-unavailable");
+          setStatus(() => t("statusbar.webgpu-unavailable"));
           break;
 
         case "error": {
@@ -2284,7 +2293,7 @@ const Home = {
           }), isError: true });
           scrollBottom();
           loading.value = false;
-          status.value = t("statusbar.something-wrong");
+          setStatus(() => t("statusbar.something-wrong"));
           // A failed model load also reports here; don't leave the UI locked.
           modelLoading.value = false;
           isDownloading.value = false;
@@ -2379,7 +2388,7 @@ const Home = {
           modelLoading.value = false;
           isDownloading.value = false;
           sharedLoadedKey.value = "";
-          status.value = t("statusbar.needs-f16-browser");
+          setStatus(() => t("statusbar.needs-f16-browser"));
         }
         offerReplacement(data.model, data.reason, data.sample);
       }
@@ -2462,12 +2471,12 @@ const Home = {
       const last = list[list.length - 1];
       const hasBubble = last && last.role === "assistant-stream";
       loading.value = false;
-      status.value = t("status.ready");
+      setStatus(() => t("status.ready"));
 
       if (data.outcome === "stopped") {
         // Stopped before any text: just drop the empty bubble
         if (hasBubble) list.splice(list.length - 1, 1);
-        status.value = t("statusbar.stopped");
+        setStatus(() => t("statusbar.stopped"));
         saveConversation();
         return;
       }
@@ -2499,9 +2508,9 @@ const Home = {
         phase,
         lighter: lighterModel(model, modelSizes.value, allModels(), sharedModelCrashes.value),
       };
-      status.value = kind === "gpu"
+      setStatus(() => kind === "gpu"
         ? t("crash.status-gpu", { model: modelShortName(model) })
-        : t("crash.status-page", { model: modelShortName(model) });
+        : t("crash.status-page", { model: modelShortName(model) }));
       refreshSessions();
       if (!currentSessionId.value) currentSessionId.value = genId();
     }
@@ -2605,7 +2614,7 @@ const Home = {
     function closePicker() {
       picker.value.show = false;
       if (!lastAppliedModel.value && !modelLoading.value) {
-        status.value = t("welcome.choose-model");
+        setStatus(() => t("welcome.choose-model"));
       }
     }
 
@@ -2647,7 +2656,7 @@ const Home = {
 
       // Offline: only models that are already downloaded can load.
       if (!sharedOnline.value && !isModelCached(settings.value.model)) {
-        status.value = t("statusbar.offline-not-downloaded");
+        setStatus(() => t("statusbar.offline-not-downloaded"));
         settings.value.model = lastAppliedModel.value;
         return;
       }
@@ -2717,7 +2726,7 @@ const Home = {
           type: "update-config",
           config: liveConfig(),
         });
-        status.value = t("statusbar.settings-applied");
+        setStatus(() => t("statusbar.settings-applied"));
         return;
       }
 
@@ -2727,7 +2736,8 @@ const Home = {
       loadInfo.value = { phase: "other", percent: null, doneMb: null, eta: null };
       loadPhaseStart = null;
 
-      status.value = t("statusbar.loading-model", { model: modelShortName(settings.value.model) });
+      const loadingName = modelShortName(settings.value.model);
+      setStatus(() => t("statusbar.loading-model", { model: loadingName }));
       setPendingWork(settings.value.model, "loading");
     
       getWorker().postMessage({
@@ -2777,7 +2787,7 @@ const Home = {
       worker = replaceWorker(onWorkerMessage);
       getWorker().onerror = onWorkerError;
       sharedLoadedKey.value = "";
-      status.value = t("statusbar.download-cancelled");
+      setStatus(() => t("statusbar.download-cancelled"));
 
       // Send init so the worker reports its models list and stays ready
       getWorker().postMessage({ type: "init" });
@@ -2845,9 +2855,9 @@ const Home = {
           }
         });
         saveSettings();
-        status.value = t("backup.settings-imported");
+        setStatus(() => t("backup.settings-imported"));
       } catch (err) {
-        status.value = t("backup.import-failed", { error: err.message });
+        setStatus(() => t("backup.import-failed", { error: err.message }));
       }
     }
 
@@ -2883,7 +2893,7 @@ const Home = {
         { version: 1, type: "webllm-sessions", exportedAt: new Date().toISOString(), sessions: allSessions },
         `hearth-chats-${ts}.json`
       );
-      status.value = t("backup.exported", { count: allSessions.length });
+      setStatus(() => t("backup.exported", { count: allSessions.length }));
     }
 
     async function importSessions(event) {
@@ -2960,17 +2970,17 @@ const Home = {
         const added = toAdd.length;
 
         if (added === 0 && skipped > 0) {
-          status.value = t("backup.all-exist", { count: skipped });
+          setStatus(() => t("backup.all-exist", { count: skipped }));
         } else if (skipped > 0) {
-          status.value = t("backup.imported-skipped", {
+          setStatus(() => t("backup.imported-skipped", {
             added: t("backup.new-sessions", { count: added }),
             skipped: t("backup.duplicates", { count: skipped }),
-          });
+          }));
         } else {
-          status.value = t("backup.imported", { count: added });
+          setStatus(() => t("backup.imported", { count: added }));
         }
       } catch (err) {
-        status.value = t("backup.import-failed", { error: err.message });
+        setStatus(() => t("backup.import-failed", { error: err.message }));
       }
     }
     function loadSettings() {
@@ -3081,7 +3091,7 @@ const Home = {
         .then(async () => (await chatStoreReady).save(meta, toSave))
         .catch(err => {
           console.warn("Failed saving chat", err);
-          status.value = t("chats.couldnt-save", { error: err.message });
+          setStatus(() => t("chats.couldnt-save", { error: err.message }));
         });
       return writeQueue;
     }
@@ -3268,7 +3278,7 @@ const Home = {
         ? `${err.message || t("common.unknown")} (${err.filename || "?"}:${err.lineno || "?"})`
         : t("statusbar.worker-load-failed");
       console.error("Worker error:", msg, err);
-      status.value = t("statusbar.worker-error", { error: msg });
+      setStatus(() => t("statusbar.worker-error", { error: msg }));
       loading.value = false;
       modelLoading.value = false;
     }

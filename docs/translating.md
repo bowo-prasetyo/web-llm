@@ -10,7 +10,7 @@ Everything the interface shows is in the catalog: about 400 messages. What stays
 2. Translate the **values**. Keep the keys and the `{placeholders}` exactly as they are; you may move a placeholder within the sentence.
 3. Add the code to `SUPPORTED_LOCALES` in `i18n.js`.
 4. Add `"./locales/<code>.js"` and `"./<code>/index.html"` to `SHELL_FILES` in `sw.js`, so the language works offline, and `"./locales/<code>.js"` and `"./<code>/index.html"` to `APP_FILES` in `app.js`, so updates reach it.
-5. Run `npm run pages`. It writes `<code>/index.html`, the language's own page for search engines, and adds it to the other pages and `sitemap.xml` (see [Search engines](#search-engines)).
+5. Run `npm run pages`. It writes `<code>/index.html`, the language's own page for search engines, and adds it to the other pages and `sitemap.xml` (see [Search engines](#search-engines)). Then run `npm run icons` to draw the language's link-preview card. If your language's script isn't in DM Sans (as Japanese isn't), the card needs a font for it: see `icons/build-social.cjs`.
 6. Run `npm run test:unit`. It checks that your file has every English key, no extra ones, the same placeholders, and every plural form your language needs, and that the pages are up to date.
 
 People choose the language in **Settings → Language**. Your language appears there under its own name (from the browser, e.g. "Deutsch") as soon as it is in `SUPPORTED_LOCALES`. With **Automatic**, the default, the app picks the first language in the browser's list that it ships, so a browser set to `pt-PT` gets `pt-BR` if that is the closest, and English when nothing matches. A missing message falls back to English, so a half-finished translation never shows a blank.
@@ -23,6 +23,7 @@ Search engines don't run the app, so each language has its own address whose HTM
 * `<code>/index.html` is a copy of `index.html` with `<html lang="<code>" data-page-language="<code>">` and `<base href="../">`, so it loads the same files. Edit `index.html` (outside the block) and run `npm run pages`; never edit the copies. A unit test fails if they're out of date.
 * On a language's own page, the address decides: `/ja/` is always Japanese, whatever is saved, and visiting it saves nothing. Choosing another language there in Settings moves to that language's page (English and **Automatic** to the main page). The main page works as before: the saved choice, or the browser's languages.
 * Write `app.description` for people searching in your language: what Hearth is, in the words they would search with, in about 150 characters.
+* The link-preview card (`docs/social-preview-<code>.png`) shows `app.card-promise` and `app.card-proof` beside the name, with `\n` where each line breaks, and `about.powered-by` with the page's address. Run `npm run icons` to draw it: it fails, saying what to change, if the words don't fit. See [brand.md](brand.md#social-preview).
 
 ## Messages
 

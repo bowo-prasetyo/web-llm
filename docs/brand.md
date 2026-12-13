@@ -33,15 +33,19 @@ A flame inside an arched hearth with a base, in amber on a near-black rounded sq
 
 ## Social preview
 
-The card shown when the repository or the app is shared: on GitHub, in chat apps and on social sites.
+The card shown when the repository or the app is shared: on GitHub, in chat apps and on social sites. Each language has its own, in its own words.
 
 <img src="social-preview.png" alt="The Hearth social preview: the flame-in-hearth mark in a soft amber glow on the left; on the right HEARTH, Private AI chat that lives in your browser, No server. No account. Works offline, and the site address with Powered by WebLLM" width="640">
 
-* [`docs/social-preview.png`](social-preview.png), 1280×640 (2:1, GitHub's recommended size), about 200 KB. Drawn by [`icons/build-social.cjs`](../icons/build-social.cjs) from the same mark as the icons, with the app's own fonts; `npm run icons` redraws it with the icons.
+<img src="social-preview-ja.png" alt="The Japanese card: the same layout, with ブラウザの中で動くプライベートAIチャット。, サーバーなし。アカウントなし。オフラインで動作。, and the Japanese page's address with WebLLMで動作" width="320"> <img src="social-preview-id.png" alt="The Indonesian card: the same layout, with Chat AI pribadi yang tinggal di browser Anda., Tanpa server. Tanpa akun. Bisa offline., and the Indonesian page's address with Didukung oleh WebLLM" width="320">
+
+* [`docs/social-preview.png`](social-preview.png) (English, and the repository's card on GitHub), [`social-preview-id.png`](social-preview-id.png) and [`social-preview-ja.png`](social-preview-ja.png): 1280×640 (2:1, GitHub's recommended size), about 200 KB each. Drawn by [`icons/build-social.cjs`](../icons/build-social.cjs) from the same mark as the icons, with the app's own fonts; `npm run icons` redraws them with the icons.
+* **Words:** from each language's catalog: `app.card-promise`, `app.card-proof` (`\n` is where a line breaks) and `about.powered-by`, with that language's own address. The script fails if the words wrap where the catalog doesn't break them, or run into the credit line; a unit test fails if a card is older than its words (they're written into the PNG as its Description).
+* **Japanese** uses Noto Sans JP (from `@fontsource-variable/noto-sans-jp`, embedded so the card looks the same on any machine; only the parts holding the card's characters), slightly smaller and more open than DM Sans, with Latin letters still in DM Sans.
 * **Layout:** the mark on the left in a soft amber glow (firelight from the hearth), then the name (DM Mono, uppercase), a short amber rule, the promise, the proof line, and the site address with the credit. Everything stays well inside the edges, so sites that crop to about 1.91:1 (LinkedIn, Facebook) cut nothing, and the name and promise stay readable at 400 px wide.
 * **Always the dark background,** like the icon's tile: it matches the mark and stands out in both light and dark feeds.
 * **On GitHub:** there is no API for it. Upload the PNG in the repository's **Settings → General → Social preview**.
-* **For the app's page:** `index.html` links it as `og:image` (with `twitter:card` set to `summary_large_image`), so links to the live app show the card.
+* **For the app's pages:** each language's page (`index.html`, `id/index.html`, `ja/index.html`) links its own card as `og:image` (with `twitter:card` set to `summary_large_image`), so a link to the Japanese page shows the Japanese card.
 
 ## Colours
 

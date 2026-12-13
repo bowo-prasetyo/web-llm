@@ -8,7 +8,8 @@
 //   sitemap.xml       every page, with the other languages of each
 //
 // Each page gets, in its own language, the title, description, link-preview
-// tags, its own address (canonical), and links to the others (hreflang).
+// tags and card, its own address (canonical), and links to the others
+// (hreflang).
 // Only the block between <!-- page:start --> and <!-- page:end --> differs
 // in index.html; <code>/index.html is a copy with <base href="../">, so the
 // app's files load from the main folder as they do on the main page.
@@ -31,6 +32,28 @@ const escape = s => String(s)
   .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export const pageUrl = locale => SITE_URL + pagePath(locale);
+
+// Each language's link-preview card, drawn by icons/build-social.cjs:
+// docs/social-preview.png for English (also the repository's card on
+// GitHub), docs/social-preview-<code>.png for the others
+export const socialImage = locale =>
+  `docs/social-preview${locale === DEFAULT_LOCALE ? "" : `-${locale}`}.png`;
+
+// The words on a language's card (\n marks a line break), and the same as
+// plain text: build-social.cjs writes that into the PNG as its Description,
+// so tests/unit/social-preview.spec.js can tell when a card is out of date
+export async function cardWords(locale) {
+  const catalog = (await import(`../locales/${locale}.js`)).default;
+  const words = {
+    promise: catalog.app["card-promise"],
+    proof: catalog.app["card-proof"],
+    // The language's own address, as people would type it
+    address: pageUrl(locale).replace(/^https:\/\//, "").replace(/\/$/, ""),
+    poweredBy: catalog.about["powered-by"],
+  };
+  const credit = `${words.address} · ${words.poweredBy.replace("{webllm}", "WebLLM")}`;
+  return { ...words, description: `Hearth\n${words.promise}\n${words.proof}\n${credit}` };
+}
 
 // Open Graph writes a locale as language_TERRITORY: ja → ja_JP
 export function ogLocale(code) {
@@ -59,7 +82,7 @@ function headBlock(locale, messages) {
     `<meta property="og:url" content="${pageUrl(locale)}" />`,
     `<meta property="og:locale" content="${ogLocale(locale)}" />`,
     ...others.map(c => `<meta property="og:locale:alternate" content="${ogLocale(c)}" />`),
-    `<meta property="og:image" content="${SITE_URL}docs/social-preview.png" />`,
+    `<meta property="og:image" content="${SITE_URL}${socialImage(locale)}" />`,
     `<meta property="og:image:width" content="1280" />`,
     `<meta property="og:image:height" content="640" />`,
     `<meta property="og:image:alt" content="${escape(m["share-image-alt"])}" />`,

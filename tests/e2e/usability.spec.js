@@ -187,7 +187,7 @@ test.describe("Settings", () => {
     await page.click("summary:has-text('Advanced sampling')");
     await expect(page.locator('input[aria-label="Top P"]')).toBeVisible();
     await expect(page.locator('input[aria-label="Repetition Penalty"]')).toBeVisible();
-    await expect(page.locator(".setting-sub")).toHaveText(/≈ \d+ words/);
+    await expect(page.locator(".setting-sub")).toHaveText(/≈ \d+ (?:English )?words/);
     check(await page.locator("text=Apply Settings").count() === 0, "no Apply button");
   });
 

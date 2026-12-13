@@ -3,20 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hearth · Private AI chat</title>
   <meta name="apple-mobile-web-app-title" content="Hearth" />
+  <!-- What search engines and link previews (chat apps, social sites) see,
+       in this page's language: title, description, this page's address
+       (canonical), the same page in the other languages (hreflang), and the
+       card from docs/social-preview.png, drawn by icons/build-social.cjs.
+       Written by tools/build-pages.js from locales/*.js, which also writes
+       <code>/index.html for the other languages and sitemap.xml: edit
+       outside this block, then run `npm run pages`. -->
+  <!-- page:start -->
+  <title>Hearth · Private AI chat</title>
   <meta name="description" content="Hearth is a private AI chat that lives in your browser. No server. No account. Works offline." />
+  <link rel="canonical" href="https://bowo-prasetyo.github.io/web-llm/" />
+  <link rel="alternate" hreflang="en" href="https://bowo-prasetyo.github.io/web-llm/" />
+  <link rel="alternate" hreflang="id" href="https://bowo-prasetyo.github.io/web-llm/id/" />
+  <link rel="alternate" hreflang="ja" href="https://bowo-prasetyo.github.io/web-llm/ja/" />
+  <link rel="alternate" hreflang="x-default" href="https://bowo-prasetyo.github.io/web-llm/" />
   <meta property="og:title" content="Hearth · Private AI chat" />
   <meta property="og:description" content="A private AI chat that lives in your browser. No server. No account. Works offline." />
-  <!-- Link previews (chat apps, social sites): the card from docs/social-preview.png,
-       drawn by icons/build-social.cjs. Needs an absolute URL. -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://bowo-prasetyo.github.io/web-llm/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="id_ID" />
+  <meta property="og:locale:alternate" content="ja_JP" />
   <meta property="og:image" content="https://bowo-prasetyo.github.io/web-llm/docs/social-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta property="og:image:alt" content="Hearth: private AI chat that lives in your browser. No server. No account. Works offline." />
   <meta name="twitter:card" content="summary_large_image" />
+  <!-- page:end -->
   <meta name="theme-color" content="#0f0f0f" />
 
   <!-- Theme: runs before the page is drawn, so a light device never sees a

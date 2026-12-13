@@ -11,6 +11,9 @@
 export default {
   app: {
     "title": "Hearth · Chat AI pribadi",
+    "description":       "Hearth adalah chat AI pribadi yang berjalan di browser Anda. Tanpa server. Tanpa akun. Bisa offline.",
+    "share-description": "Chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.",
+    "share-image-alt":   "Hearth: chat AI pribadi yang tinggal di browser Anda. Tanpa server. Tanpa akun. Bisa offline.",
   },
 
   common: {

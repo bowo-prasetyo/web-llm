@@ -25,6 +25,7 @@ import { STATUS, statusText, fatalText, isEngineReady } from "./status.js";
 import {
   useReactive, t, formatNumber, formatDate as localDate,
   resolveLanguage, browserLanguages, languageName, SUPPORTED_LOCALES,
+  DEFAULT_LOCALE, pageLanguage, pagePath,
 } from "./i18n.js";
 import { markPending, clearPending, detectCrash, loadCrashes, forgetCrash, recordCrash, lighterModel } from "./crash.js";
 
@@ -45,6 +46,14 @@ const {
 // the browser's languages, among those the app ships) or a language code.
 // It is read before the first render, so the page never shows another
 // language first.
+//
+// Each language also has its own address, for search engines and shared
+// links: the main page (English, or the saved choice / browser) and
+// <code>/ (id/, ja/), whose index.html sets <html data-page-language>. On
+// those the address wins over the saved choice, so a link to the Japanese
+// page opens in Japanese, and visiting one saves nothing. Choosing another
+// language there in Settings moves to that language's page.
+const PAGE_LANGUAGE = pageLanguage();
 const LANGUAGE_KEY = "webllm-language";
 function loadLanguagePref() {
   let saved = null;
@@ -56,7 +65,7 @@ const i18n = useReactive(Vue.reactive);
 const sharedLanguagePref = Vue.ref(loadLanguagePref());
 
 async function applyLanguage() {
-  await i18n.setLocale(resolveLanguage(sharedLanguagePref.value));
+  await i18n.setLocale(PAGE_LANGUAGE ?? resolveLanguage(sharedLanguagePref.value));
   i18n.applyToDocument();
   document.title = t("app.title");
 }
@@ -67,8 +76,25 @@ async function setLanguage(pref) {
     if (sharedLanguagePref.value === "auto") localStorage.removeItem(LANGUAGE_KEY);
     else localStorage.setItem(LANGUAGE_KEY, sharedLanguagePref.value);
   } catch {}
+  if (PAGE_LANGUAGE) {
+    // Automatic and English live on the main page; the others on their own
+    const wanted = sharedLanguagePref.value === "auto" ? DEFAULT_LOCALE : sharedLanguagePref.value;
+    if (wanted !== PAGE_LANGUAGE) location.assign(languagePageUrl(wanted));
+    return;
+  }
   await applyLanguage();
 }
+
+// The address of a language's page, on the same screen (#/settings). On a
+// language page, <base href="../"> makes document.baseURI the main folder.
+function languagePageUrl(code) {
+  const main = new URL("./", document.baseURI);
+  return new URL(pagePath(code), main).href + location.hash;
+}
+
+// What Settings → Language shows: the page's own language on a language
+// page, where the address decides, otherwise the saved choice
+const sharedLanguageChoice = Vue.computed(() => PAGE_LANGUAGE ?? sharedLanguagePref.value);
 await applyLanguage();
 
 let worker = null;
@@ -632,7 +658,7 @@ setupOffline();
 // the offline copies, so the reload gets the new version even when slow.
 const sharedUpdateAvailable = vRef(false);
 const APP_FILES = [
-  "./index.html", "./app.js", "./worker.js", "./sw.js", "./style.css",
+  "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./worker.js", "./sw.js", "./style.css",
   "./personas.js", "./markdown.js", "./quality.js", "./context.js",
   "./picker.js", "./chatstore.js", "./attachments.js", "./pace.js",
   "./version.js", "./crash.js", "./storage.js", "./status.js", "./i18n.js",
@@ -3966,7 +3992,7 @@ const Settings = {
       themeOptions,
       themePref,
       themeHint,
-      languagePref: sharedLanguagePref,
+      languagePref: sharedLanguageChoice,
       languages: SUPPORTED_LOCALES,
       // The language "Automatic" picks right now
       browserLanguage: Vue.computed(() => resolveLanguage("auto", browserLanguages())),

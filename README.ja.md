@@ -495,7 +495,7 @@ npm run test:e2e      # the app in Chromium
 ## GitHub Pagesへのデプロイ
 
 1. GitHubリポジトリを作成します
-2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`）と、`icons/`、`fonts/`、`locales/` フォルダーをアップロードします
+2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
 3. `main` ブランチにpushします
 4. **Settings → Pages** を開きます
 5. **Source** を `Deploy from branch`、ブランチ `main`、フォルダー `/root` にします
@@ -506,6 +506,8 @@ npm run test:e2e      # the app in Chromium
 ```
 https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 ```
+
+このアドレスを `version.js` の `SITE_URL` に設定して `npm run pages` を実行すると、検索エンジンやリンクプレビュー向けのページ内リンク（と `sitemap.xml`）があなたのコピーを指すようになります。
 
 ## ドキュメントの添付
 

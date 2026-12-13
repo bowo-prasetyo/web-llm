@@ -429,7 +429,7 @@ Recommended hardware:
 
 If the app shows a "WebGPU Not Available" error screen:
 
-1. Enable **Hardware Acceleration** in your browser settings
+1. Enable **Hardware acceleration** in your browser settings
 2. On Chrome Android: visit `chrome://flags` and enable **WebGPU** or **Unsafe WebGPU**
 3. Use **Chrome 113+** or **Edge** on desktop for the most reliable WebGPU support
 4. Check your GPU compatibility at [webgpureport.org](https://webgpureport.org)

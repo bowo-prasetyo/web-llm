@@ -22,3 +22,16 @@ This glossary is the shared terminology reference for Hearth. English is the sou
 - Product names, model names, WebGPU, WebLLM, and quantization identifiers such as q4f16/q4f32 remain unchanged.
 
 When a term has no natural one-to-one equivalent, prioritize a clear explanation over literal consistency. Update this file when a deliberate terminology decision changes.
+
+## Retired terms
+
+Words the app no longer shows. When a label or term changes, add its old wording here: `tests/unit/docs.spec.js` then fails if it comes back in that language's app text (`locales/<code>.js`), README or user manual. Matching is case-sensitive, and whole words only, except in Japanese.
+
+| Language | Retired | Use instead |
+|---|---|---|
+| en | Hardware Acceleration | Hardware acceleration |
+| id | Akselerasi Hardware | Akselerasi perangkat keras |
+| id | Hapus Percakapan | Hapus percakapan |
+| id | penyematan | model embedding |
+| id | Pintar | Cerdas |
+| ja | コンテキストウィンドウ | コンテキスト長 |

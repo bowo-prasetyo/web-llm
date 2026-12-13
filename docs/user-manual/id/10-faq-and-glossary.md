@@ -67,7 +67,7 @@ Ya, dalam dua hal. Tampilan aplikasi tersedia dalam bahasa Indonesia (**Setelan 
 | **Model AI** (atau **model**) | "Otak" yang menulis balasan. Model berbeda-beda dalam ukuran, kecepatan, dan kualitas. |
 | **Lampiran** (*attachment*) | Dokumen (PDF, TXT, Markdown) yang ditambahkan ke chat agar Anda bisa bertanya tentang isinya. |
 | **Chat** (atau **sesi**) | Satu percakapan. Setiap chat disimpan terpisah di daftar chat. |
-| **Jendela konteks** (*context window*) | Seberapa banyak teks yang bisa "dilihat" model sekaligus: percakapan Anda, ditambah potongan dokumen. Pesan lama di luar batas ini tidak lagi dibaca. |
+| **Jendela Konteks** (*context window*) | Seberapa banyak teks yang bisa "dilihat" model sekaligus: percakapan Anda, ditambah potongan dokumen. Pesan lama di luar batas ini tidak lagi dibaca. |
 | **Ekspor / Impor** | Menyimpan chat atau setelan Anda ke file, dan memuatnya kembali, untuk cadangan atau pindah ke perangkat lain. |
 | **GPU** | *Graphics processing unit*, chip di perangkat Anda yang menggambar grafis. Aplikasi memakainya untuk menjalankan AI dengan cepat. |
 | **Token Maksimum** (*Max Tokens*) | Panjang maksimum satu balasan. |

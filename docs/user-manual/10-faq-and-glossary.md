@@ -67,7 +67,7 @@ Many models do. Qwen3.5 models are a good choice for other languages.
 | **AI model** (or **model**) | The "brain" that writes the replies. Different models vary in size, speed and quality. |
 | **Attachment** | A document (PDF, TXT, Markdown) added to a chat so you can ask about it. |
 | **Chat** (or **session**) | One conversation. Each chat is saved separately in the chat list. |
-| **Context window** | How much text the model can "see" at once: your conversation, plus any document passages. Older messages beyond this limit are left out. |
+| **Context Window** | How much text the model can "see" at once: your conversation, plus any document passages. Older messages beyond this limit are left out. |
 | **Export / Import** | Saving your chats or settings to a file, and loading them back, for backup or moving to another device. |
 | **GPU** | Graphics processing unit, the chip in your device that draws graphics. The app uses it to run the AI quickly. |
 | **Max Tokens** | The longest a single reply is allowed to be. |

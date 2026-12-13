@@ -48,7 +48,7 @@ Pilihan Anda juga menentukan *persona* awal (gaya bicara asisten). Anda bisa men
 |---|---|
 | **Cepat** | Balasan cepat dan unduhan terkecil, tetapi lebih sering salah soal fakta. Di ponsel ini adalah Llama 3.2 1B (unduhan sekitar 0,7 GB). |
 | **Seimbang** | Jawaban yang jelas lebih baik. Paling cocok untuk kebanyakan laptop. |
-| **Pintar** | Jawaban terbaik, unduhan besar. Perlu kartu grafis yang kuat. |
+| **Cerdas** | Jawaban terbaik, unduhan besar. Perlu kartu grafis yang kuat. |
 
 Satu pilihan diberi label **Disarankan** untuk perangkat Anda. Jika ragu, pilih yang itu. Setiap pilihan menampilkan nama model dan ukuran unduhannya.
 

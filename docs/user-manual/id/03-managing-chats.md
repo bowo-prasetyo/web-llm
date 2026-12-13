@@ -50,7 +50,7 @@ Ada tiga cara. Setiap cara **meminta konfirmasi** dulu, jadi tidak ada yang terh
 |---|---|
 | Daftar chat | Arahkan penunjuk ke (atau, di layar sentuh, cari) ikon tempat sampah 🗑 pada sebuah chat, lalu ketuk. |
 | Bilah alat | Ketuk **Hapus** untuk menghapus chat yang sedang terbuka. |
-| Setelan | **Setelan → Chat saat ini → Hapus Percakapan** menghapus chat yang sedang terbuka. |
+| Setelan | **Setelan → Chat saat ini → Hapus percakapan** menghapus chat yang sedang terbuka. |
 
 Muncul dialog berjudul **Hapus chat ini?**. Ketuk **Hapus chat** untuk mengonfirmasi atau **Batal** untuk menyimpannya.
 

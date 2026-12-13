@@ -31,7 +31,7 @@ Model AI berjalan di perangkat Anda sendiri, jadi tidak ada yang Anda ketik yang
 ## Memulai
 
 1. Buka **https://bowo-prasetyo.github.io/web-llm/** di Chrome atau Edge di komputer (disarankan), atau Safari terbaru (macOS 14+ / iOS 17+). Browser memerlukan [WebGPU](#persyaratan). Ponsel juga bisa, tetapi banyak ponsel hanya mampu menjalankan model terkecil (lihat [Keterbatasan yang diketahui](#keterbatasan-yang-diketahui)).
-2. Pilih paling sering Anda pakai untuk apa (chat sehari-hari, pemrograman, atau menulis) dan ukurannya (Cepat, Seimbang, atau Pintar).
+2. Pilih paling sering Anda pakai untuk apa (chat sehari-hari, pemrograman, atau menulis) dan ukurannya (Cepat, Seimbang, atau Cerdas).
 3. Tunggu unduhan sekali saja (dari sekitar 0,4 GB untuk pilihan terkecil sampai 4,8 GB untuk yang terbesar), lalu mulailah mengobrol. Lain kali model dimuat dari perangkat Anda.
 
 Baru memakai aplikasi ini? **[Panduan Pengguna](docs/user-manual/id/README.md)** menjelaskan semuanya langkah demi langkah dengan bahasa sederhana: mengobrol, persona, dokumen, memilih model, setelan, pemakaian offline dan pencadangan, serta pemecahan masalah.
@@ -77,7 +77,7 @@ Menemukan masalah? Gunakan **Setelan → Perangkat ini → Laporkan masalah**: t
 * Mencegah pengiriman ganda saat mengirim ulang secara manual setelah tab aktif kembali
 * 55 model LLM yang bisa dipilih dari 15 keluarga model (termasuk Qwen3.5, Phi-4-mini, Gemma 3, Ministral 3, dan OLMo 2), dikelompokkan menurut ukuran
 * Berganti model di tengah percakapan tanpa menghapus riwayat chat
-* Pemilih model saat pertama kali dibuka: pilih untuk apa (chat, pemrograman, menulis) dan ukuran (Cepat / Seimbang / Pintar); pilihan disesuaikan dengan perangkat dan menghindari model 16-bit jika tidak berfungsi
+* Pemilih model saat pertama kali dibuka: pilih untuk apa (chat, pemrograman, menulis) dan ukuran (Cepat / Seimbang / Cerdas); pilihan disesuaikan dengan perangkat dan menghindari model 16-bit jika tidak berfungsi
 * Konfirmasi unduhan dengan perkiraan ukuran saat sebuah model pertama kali dipakai (dari bilah alat chat dan dari Setelan)
 * Menghapus atau mengosongkan chat selalu bertanya dulu; tidak ada yang terhapus dengan sekali ketuk
 * Ramah keyboard dan pembaca layar: dialog dan daftar chat menjaga fokus dan tertutup dengan Escape, setiap kontrol punya nama, dan perubahan status diumumkan
@@ -230,7 +230,7 @@ Saat pertama kali dibuka, aplikasi mengajukan dua pertanyaan alih-alih langsung 
 1. **Paling sering Anda pakai untuk apa?** Chat sehari-hari, Pemrograman, atau Menulis (ini juga menentukan persona bawaan)
 2. **Ukuran apa?**
 
-| Kegunaan | Cepat | Seimbang | Pintar |
+| Kegunaan | Cepat | Seimbang | Cerdas |
 |---|---|---|---|
 | Chat sehari-hari | Qwen3.5 0.8B | Qwen3.5 2B | Qwen3.5 4B |
 | Pemrograman | Qwen3.5 2B | Qwen3.5 4B | Qwen3.5 9B |
@@ -238,7 +238,7 @@ Saat pertama kali dibuka, aplikasi mengajukan dua pertanyaan alih-alih langsung 
 
 * Qwen3.5 adalah generasi model terbaru yang didukung WebLLM 0.2.84; pemrograman dan menulis dimulai dari 2B, karena model yang lebih kecil sering mencampuradukkan kode dan kehilangan alur pada teks yang lebih panjang
 
-* Cepat disarankan untuk ponsel dan perangkat yang melaporkan memori 4 GB atau kurang, Seimbang untuk yang lain; Pintar memerlukan GPU yang kuat. Di ponsel dan tablet, Cepat adalah **Llama 3.2 1B** untuk semua kegunaan (sekitar 1 GB memori GPU; Qwen3.5 0.8B memerlukan 1,6–1,9 GB, yang menutup halaman di banyak ponsel). Cepat paling kencang tetapi lebih sering salah soal fakta: model kecil menulis dengan lancar bahkan saat salah
+* Cepat disarankan untuk ponsel dan perangkat yang melaporkan memori 4 GB atau kurang, Seimbang untuk yang lain; Cerdas memerlukan GPU yang kuat. Di ponsel dan tablet, Cepat adalah **Llama 3.2 1B** untuk semua kegunaan (sekitar 1 GB memori GPU; Qwen3.5 0.8B memerlukan 1,6–1,9 GB, yang menutup halaman di banyak ponsel). Cepat paling kencang tetapi lebih sering salah soal fakta: model kecil menulis dengan lancar bahkan saat salah
 * Perangkat yang tidak mendukung matematika GPU 16-bit, atau yang salah menghitungnya, otomatis mendapat versi q4f32 dari setiap pilihan
 * Model yang sudah diunduh ditandai, dan model yang sedang dipakai diberi label
 * **Lewati** menyerahkan pilihan kepada Anda (menu model); tidak ada yang diunduh sampai sebuah model dipilih, dan mengirim pesan lebih dulu akan membuka pemilih model
@@ -271,7 +271,7 @@ Bisa dibuka dari halaman ⚙ Setelan (ketuk ikon roda gigi di kepala halaman):
 ### Balasan
 
 * **Temperatur** — tingkat keacakan keluaran (0,0–2,0); rendah = fokus, tinggi = kreatif
-* **Token Maksimum** — panjang maksimum satu balasan (16–2048, paling banyak separuh jendela konteks), ditampilkan dengan perkiraan jumlah kata. Nilai bawaan (`modelDefaults()` di `app.js`) adalah 256 untuk model 135M dan 360M; 512 untuk 0,5–0,8B, 1–1,1B, dan 1,7B; 768 untuk 1,5–1,6B dan 2B; dan 1024 untuk 3B ke atas (termasuk model Phi mini). Balasan yang mencapainya ditandai "Terpotong" dengan tombol **Lanjutkan**
+* **Token Maksimum** — panjang maksimum satu balasan (16–2048, paling banyak separuh jendela konteks), ditampilkan dengan perkiraan jumlah kata bahasa Inggris. Nilai bawaan (`modelDefaults()` di `app.js`) adalah 256 untuk model 135M dan 360M; 512 untuk 0,5–0,8B, 1–1,1B, dan 1,7B; 768 untuk 1,5–1,6B dan 2B; dan 1024 untuk 3B ke atas (termasuk model Phi mini). Balasan yang mencapainya ditandai "Terpotong" dengan tombol **Lanjutkan**
 * **Jendela Konteks** — berapa banyak token percakapan yang bisa dilihat model (512–8192). Hanya setelan ini yang membuat model perlu dimuat ulang: setelah diubah, Setelan menawarkan **Muat ulang model sekarang** (jika tidak, setelan ini berlaku saat aplikasi dibuka berikutnya). Jika sebuah chat melampauinya, giliran paling lama (lalu konteks dokumen) tidak lagi dilihat model
 * **Biarkan model penalaran berpikir dulu** — nonaktif secara bawaan. Qwen3 dan Qwen3.5 bisa bernalar langkah demi langkah sebelum menjawab; kadang membantu untuk pertanyaan sulit tetapi lebih lambat dan menghabiskan panjang balasan, jadi nonaktif kecuali Anda mengaktifkannya (penalarannya lalu muncul sebagai "Proses berpikir" yang bisa dilipat). DeepSeek-R1 selalu bernalar
 * **Sampling lanjutan** (terlipat secara bawaan):
@@ -339,7 +339,7 @@ Semua setelan disimpan otomatis di `localStorage` saat Anda mengubahnya dan teta
 
 ### Chat saat ini
 
-* **Hapus Percakapan** — menghapus chat yang sedang terbuka (bertanya dulu)
+* **Hapus percakapan** — menghapus chat yang sedang terbuka (bertanya dulu)
 
 ## Banyak sesi chat
 
@@ -376,7 +376,7 @@ Semua setelan disimpan otomatis di `localStorage` saat Anda mengubahnya dan teta
 * **Kontras**: setiap teks yang terlihat memenuhi kontras WCAG AA (4,5:1, 3:1 untuk teks besar) di kedua tema; sebuah uji browser memeriksa chat, daftar chat, pencarian, Setelan, dialog hapus, dan pemilih model terhadap latar belakang sebenarnya (yang tercampur) di balik setiap teks
 * **Cincin fokus**: setiap kontrol menampilkan garis tepi amber yang terlihat saat dicapai dengan keyboard, termasuk **Lampirkan** dan tombol Impor (input file-nya disembunyikan secara visual, bukan dihapus)
 * **Bahasa**: `<html lang>` mengikuti bahasa yang dipilih, dan setiap bahasa di daftar Setelan → Bahasa diberi atribut `lang`, sehingga pembaca layar mengucapkannya dengan benar
-* **Konfirmasi** sebelum apa pun dihapus: **Hapus** (bilah alat), **Hapus Percakapan** (Setelan), dan ikon tempat sampah di daftar chat
+* **Konfirmasi** sebelum apa pun dihapus: **Hapus** (bilah alat), **Hapus percakapan** (Setelan), dan ikon tempat sampah di daftar chat
 
 ## Pencarian sesi
 
@@ -434,7 +434,7 @@ Perangkat keras yang disarankan:
 
 Jika aplikasi menampilkan layar kesalahan "WebGPU Tidak Tersedia":
 
-1. Aktifkan **Akselerasi Hardware** di setelan browser Anda
+1. Aktifkan **Akselerasi perangkat keras** di setelan browser Anda
 2. Di Chrome Android: buka `chrome://flags` dan aktifkan **WebGPU** atau **Unsafe WebGPU**
 3. Gunakan **Chrome 113+** atau **Edge** di desktop untuk dukungan WebGPU yang paling andal
 4. Periksa kompatibilitas GPU Anda di [webgpureport.org](https://webgpureport.org)

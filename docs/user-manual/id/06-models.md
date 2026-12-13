@@ -48,7 +48,7 @@ Seberapa jauh Anda perlu turun tergantung ponselnya. Di satu ponsel Android yang
 
 1. Buka pemilih dari **Setelan → Bantu saya memilih model**, atau dari layar pembuka.
 2. Pilih paling sering Anda pakai untuk apa: **Chat sehari-hari**, **Pemrograman**, atau **Menulis**.
-3. Pilih ukuran: **Cepat**, **Seimbang**, atau **Pintar**.
+3. Pilih ukuran: **Cepat**, **Seimbang**, atau **Cerdas**.
    * **Disarankan** menandai yang paling cocok untuk perangkat Anda.
    * **Sedang dipakai** menandai model yang Anda pakai sekarang.
    * **Sudah diunduh** berarti tidak perlu mengunduh lagi.

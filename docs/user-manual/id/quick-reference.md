@@ -48,7 +48,7 @@ Di ponsel, **Hapus** dan **Lampirkan** hanya menampilkan ikonnya.
 | Mendapat bantuan menulis | Menu persona → **✍️ Penulis** |
 | Bertanya tentang file | **Lampirkan** → pilih file → ajukan pertanyaan |
 | Mendapat balasan lebih cepat | Pilih model yang lebih kecil, atau ketuk saran di petunjuk kecepatan |
-| Mendapat jawaban lebih baik | Pilih model yang lebih besar (**Setelan → Bantu saya memilih model** → Pintar) |
+| Mendapat jawaban lebih baik | Pilih model yang lebih besar (**Setelan → Bantu saya memilih model** → Cerdas) |
 | Mengizinkan balasan lebih panjang | **Setelan → Balasan → Token Maksimum** |
 | Mengatasi balasan kacau | Ketuk **Ganti model** di peringatan, atau pilih model **32-bit** |
 | Mengganti bahasa aplikasi | **Setelan → Bahasa** |

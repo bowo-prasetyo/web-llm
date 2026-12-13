@@ -79,7 +79,7 @@ Aplikasi juga menghentikan balasan yang rusak menjadi kata berulang atau teks ya
 
 Model di perangkat jauh lebih kecil daripada layanan AI online yang besar, jadi pengetahuannya lebih sedikit dan lebih sering keliru.
 
-1. **Coba model yang lebih besar** jika perangkat Anda sanggup (Seimbang atau Pintar di pemilih model).
+1. **Coba model yang lebih besar** jika perangkat Anda sanggup (Seimbang atau Cerdas di pemilih model).
 2. **Pakai persona Presisi** untuk pertanyaan faktual. Persona ini diminta berkata "Saya tidak yakin" alih-alih menebak.
 3. **Turunkan Temperatur** (misalnya ke 0,3) agar jawabannya lebih fokus.
 4. **Beri detail lebih banyak** dalam pertanyaan Anda, dan sebutkan format yang Anda inginkan.

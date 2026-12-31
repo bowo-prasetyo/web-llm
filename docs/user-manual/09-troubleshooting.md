@@ -95,7 +95,7 @@ Every model can only "see" a limited amount of conversation at once (its *contex
 ## A document won't attach, or the answers ignore it
 
 1. **Check the file type:** only PDF, TXT and Markdown (`.md`) are supported.
-2. **Check the size:** the default limit is 50 MB. Raise it in **Settings → Documents → Max Upload Size** (up to 200 MB).
+2. **Check the size:** the default limit is 50 MB. Raise it in **Settings → Documents → Max Upload Size** (up to 200 MB). On phones, tablets and computers with little memory, the limit is always at most 50 MB.
 3. **Scanned PDFs can't be read.** If you can't select the text with your mouse, the PDF is a picture. Use a PDF tool with text recognition (OCR) first, or copy the text into a `.txt` file.
 4. **Very long documents** (over about 200 pages) are cut at the limit.
 5. **First large document offline?** The app needs to download a small search helper once. Connect to the internet and try again.

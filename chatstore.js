@@ -36,7 +36,7 @@ const promisify = request => new Promise((resolve, reject) => {
 
 const committed = tx => new Promise((resolve, reject) => {
   tx.oncomplete = () => resolve();
-  tx.onerror = () => reject(tx.error);
+  // Any failed request aborts the transaction, which then knows the reason
   tx.onabort = () => reject(tx.error || new Error("Transaction aborted"));
 });
 
@@ -102,15 +102,26 @@ class IndexedDbStore {
     return Array.isArray(record?.messages) ? record.messages : [];
   }
 
-  // Save several chats ({ ...meta, messages }) in one transaction.
-  async putMany(chats) {
-    if (!chats.length) return;
-    const tx = this.db.transaction(["chats", "messages"], "readwrite");
-    for (const chat of chats) {
-      tx.objectStore("chats").put(metaOf(chat));
-      tx.objectStore("messages").put({ id: chat.id, messages: plain(chat.messages || []) });
+  // Save several chats ({ ...meta, messages }), and documents attached to
+  // them, in one transaction: either everything is saved or nothing is.
+  async putMany(chats, attachments = []) {
+    if (!chats.length && !attachments.length) return;
+    const stores = ["chats", "messages", ...(attachments.length ? ["attachments"] : [])];
+    const tx = this.db.transaction(stores, "readwrite");
+    const done = committed(tx);
+    try {
+      for (const chat of chats) {
+        tx.objectStore("chats").put(metaOf(chat));
+        tx.objectStore("messages").put({ id: chat.id, messages: plain(chat.messages || []) });
+      }
+      for (const a of attachments) tx.objectStore("attachments").put(plain(a));
+    } catch (err) {
+      // A put that throws doesn't undo the ones before it by itself
+      done.catch(() => {});
+      try { tx.abort(); } catch {} // already aborted
+      throw err;
     }
-    await committed(tx);
+    await done;
   }
 
   save(meta, messages) {
@@ -165,10 +176,9 @@ class LocalStorageStore {
   writeIndex(index) {
     index.sort(byNewest);
     // Over the limit: drop the oldest chats and their messages
-    for (const old of index.splice(FALLBACK_MAX_CHATS)) {
-      localStorage.removeItem(LEGACY_PREFIX + old.id);
-    }
+    const dropped = index.splice(FALLBACK_MAX_CHATS);
     localStorage.setItem(LEGACY_INDEX, JSON.stringify(index));
+    for (const old of dropped) localStorage.removeItem(LEGACY_PREFIX + old.id);
   }
 
   async list() {
@@ -182,16 +192,28 @@ class LocalStorageStore {
     } catch { return []; }
   }
 
-  async putMany(chats) {
+  // Everything or nothing, as in IndexedDB: if it doesn't all fit, the
+  // chats written so far are put back as they were.
+  async putMany(chats, attachments = []) {
     const index = this.readIndex();
-    for (const chat of chats) {
-      localStorage.setItem(LEGACY_PREFIX + chat.id,
-        JSON.stringify(plain(chat.messages || []).slice(-FALLBACK_MAX_MESSAGES)));
-      const meta = metaOf(chat);
-      const i = index.findIndex(c => c.id === chat.id);
-      if (i >= 0) index[i] = meta; else index.push(meta);
+    const before = new Map(); // key -> text, or null if it wasn't there
+    try {
+      for (const chat of chats) {
+        const key = LEGACY_PREFIX + chat.id;
+        if (!before.has(key)) before.set(key, localStorage.getItem(key));
+        localStorage.setItem(key,
+          JSON.stringify(plain(chat.messages || []).slice(-FALLBACK_MAX_MESSAGES)));
+        const meta = metaOf(chat);
+        const i = index.findIndex(c => c.id === chat.id);
+        if (i >= 0) index[i] = meta; else index.push(meta);
+      }
+      this.writeIndex(index);
+    } catch (err) {
+      for (const key of before.keys()) localStorage.removeItem(key); // makes room first
+      for (const [key, text] of before) if (text !== null) localStorage.setItem(key, text);
+      throw err;
     }
-    this.writeIndex(index);
+    for (const a of attachments) this.attachments.set(a.id, plain(a));
   }
 
   save(meta, messages) {

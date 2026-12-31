@@ -14,7 +14,7 @@ You can attach a document to a chat and ask questions about it, such as *"Summar
 
 **Limits:**
 
-* File size: up to **50 MB** by default. You can raise it to 200 MB in **Settings → Documents → Max Upload Size**.
+* File size: up to **50 MB** by default. You can raise it to 200 MB in **Settings → Documents → Max Upload Size**. On phones, tablets and computers with little memory, the limit is always at most 50 MB.
 * Text length: up to about **500,000 characters (roughly 200 pages)** per document.
 
 > **Note:** Scanned PDFs (photos of pages) have no text layer, so the app can't read them. If you can't select text in the PDF with your mouse, it's probably a scan.

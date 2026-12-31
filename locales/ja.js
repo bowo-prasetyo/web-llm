@@ -99,6 +99,7 @@ export default {
   errors: {
     "storage-full":     "このモデルをダウンロードするための空き容量が足りません。プライベート（シークレット）ウィンドウは容量がとても少ないため、通常のウィンドウを使ってください。そうでない場合は、ディスクの空き容量を増やすか、より小さいモデルを選んでください。",
     "context-too-long": "メッセージがこのモデルのコンテキスト長（{tokens}トークン）を超えています。短くするか、設定でコンテキスト長を大きくしてください。",
+    "persona-too-long": "ペルソナの指示が長く、このモデルのコンテキスト長（{tokens}トークン）にメッセージが入りません。設定でコンテキスト長を大きくするか、最大トークン数を小さくしてください。カスタムペルソナを使っている場合は、指示を短くすることもできます。",
   },
 
   update: {
@@ -390,6 +391,7 @@ export default {
     "chars":               { other: "{count}文字" },
     "chars-thousands":     "{count}千文字",
     "attached":            "📎 {name}をこのチャットに添付しました",
+    "attached-temporary":  "⚠ {name}を添付しました。このブラウザはドキュメントを保存できないため、ページを閉じるか再読み込みすると消えます",
     "too-large":           "⚠ {name}は大きすぎます（{size} MB）。上限は{max} MBです。",
     "too-large-device":    "⚠ {name}はこのデバイスには大きすぎます（{size} MB）。スマートフォンやメモリの少ないデバイスでは、上限は{max} MBです。",
     "too-long":            "⚠ {name}は長すぎます。上限は{max}千文字（約200ページ）です。",
@@ -413,6 +415,7 @@ export default {
     "export-chats":      "チャットをエクスポート",
     "import-chats":      "チャットをインポート",
     "settings-imported": "✓ 設定をインポートしました",
+    "settings-imported-no-prompt": "✓ 設定をインポートしました。ただし、カスタムペルソナの指示は{max}文字を超えているため除きました",
     "import-failed":     "⚠ インポートに失敗しました: {error}",
     "exported":          { other: "✓ {count}件のセッションをエクスポートしました" },
     "imported":          { other: "✓ {count}件のセッションをインポートしました — サイドバーを開いて確認できます" },
@@ -422,6 +425,10 @@ export default {
     "duplicates":        { other: "重複{count}件" },
     "bad-chats":         { other: "破損したチャット{count}件" },
     "bad-documents":     { other: "破損または長すぎるドキュメント{count}件" },
+    "no-room":           { other: "入りきらないチャット{count}件（ここでは最大{max}件）" },
+    // Added after the result, without IndexedDB (private windows)
+    "shortened":         { other: "{count}件のチャットは最後の{max}件のメッセージだけを残しました" },
+    "documents-temporary": "ドキュメントは、このページを閉じるか再読み込みするまでの間だけ残ります",
     // {error} in backup.import-failed
     "file-too-large":    "ファイルが大きすぎます（上限は{max} MB）",
   },
@@ -477,12 +484,13 @@ export default {
     "default-persona-label":   "新しいチャットの既定のペルソナ",
     "show-instructions":       "{name}の指示を表示",
     "custom-persona":          "🛠 カスタムペルソナ",
-    "custom-persona-hint":     "自分で指示を書き、チャットで「カスタム」ペルソナを選んでください。変更は次のメッセージから反映されます。",
+    "custom-persona-hint":     "自分で指示を書き、チャットで「カスタム」ペルソナを選んでください。変更は次のメッセージから反映されます。{max}文字までです。",
     "custom-placeholder":      "カスタムペルソナへの指示を入力…",
     "reset-custom":            "「フレンドリー」の指示に戻す",
     "documents":               "ドキュメント",
     "max-upload":              "アップロードの最大サイズ",
     "max-upload-desc":         "チャットに添付できるファイルの最大サイズ（PDF、TXT、Markdown）。いずれの場合も、テキストは約200ページまでです。スマートフォンやメモリの少ないデバイスでは、上限は50 MBです。",
+    "max-upload-warning":      "⚠ このブラウザからは、このデバイスのメモリの量がわかりません。メモリが少ない場合、50 MBを超えるPDFでページが閉じることがあります。",
     "current-chat-hint":       "開いているチャットを、メッセージと添付ドキュメントごと削除します。削除の前に確認します。",
     "clear-conversation":      "会話を削除",
   },

@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import { cleanSettings, SETTING_RANGES } from "../../settings.js";
-import { maxDocumentMB } from "../../documents.js";
+import { maxDocumentMB, mayExhaustMemory } from "../../documents.js";
 
 const GOOD = {
   model: "M", temperature: 0.7, max_tokens: 256, contextWindowSize: 4096, top_p: 1, frequency_penalty: 0,
@@ -43,4 +43,11 @@ test("phones, tablets and computers with little memory read files up to 50 MB", 
   expect(maxDocumentMB(200, { tablet: true, memoryGB: 8 })).toBe(50);
   expect(maxDocumentMB(200, { memoryGB: 4 })).toBe(50);
   expect(maxDocumentMB(10, { mobile: true })).toBe(10);
+});
+
+test("a size over 50 MB gets a warning when the browser doesn't tell the memory", () => {
+  expect(mayExhaustMemory(51, {})).toBe(true);
+  expect(mayExhaustMemory(50, {})).toBe(false);
+  expect(mayExhaustMemory(200, { memoryGB: 8 })).toBe(false); // known
+  expect(mayExhaustMemory(200, { mobile: true })).toBe(false); // capped instead
 });

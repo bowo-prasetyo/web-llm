@@ -44,7 +44,7 @@ To see exactly what a persona is told to do, open **Show the … instructions** 
 The **Custom** persona follows instructions you write yourself.
 
 1. Open **Settings → Personas**.
-2. Under **🛠 Custom persona**, type your instructions in the text box.
+2. Under **🛠 Custom persona**, type your instructions in the text box. They can be up to 8,000 characters long; shorter ones leave more room for the chat.
 3. Go back to a chat and choose **🛠 Custom** in the persona menu.
 
 Changes apply from your next message. There's no need to reload anything.

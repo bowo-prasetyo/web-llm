@@ -348,7 +348,7 @@ All settings are saved automatically in `localStorage` as you change them and su
 * Close the list with **×**, Escape, or by tapping beside it
 * Chats are saved in the browser's database (IndexedDB), with no limit on the number of chats or messages beyond the browser's storage quota; nothing is deleted automatically
 * Chats saved by earlier versions in `localStorage` are moved to IndexedDB on first start (the old copies are removed only after the move succeeds)
-* If IndexedDB can't be used (for example in some private-browsing modes), chats fall back to `localStorage`, limited to 50 chats of 40 messages; **Settings → This device** shows where chats are saved
+* If IndexedDB can't be used (for example in some private-browsing modes), chats fall back to `localStorage`, limited to 50 chats of 40 messages, with documents kept only until the page is closed or reloaded. An import there never removes existing chats, and says what it couldn't keep; **Settings → This device** shows where chats are saved
 * Sessions survive page reloads, tab closures, and mobile screen-off events
 * Unanswered questions (tab closed mid-generation) are automatically re-sent on next open
 

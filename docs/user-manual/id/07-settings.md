@@ -104,7 +104,7 @@ Lihat [Persona](04-personas.md) untuk detail dan tips.
 
 ## Dokumen
 
-* **Ukuran Unggahan Maksimum**: file terbesar yang bisa Anda lampirkan, dari 1 sampai 200 MB (bawaan 50 MB). Teks di dalamnya selalu dibatasi sekitar 200 halaman. Di ponsel, tablet, dan komputer dengan memori kecil, batasnya selalu paling besar 50 MB.
+* **Ukuran Unggahan Maksimum**: file terbesar yang bisa Anda lampirkan, dari 1 sampai 200 MB (bawaan 50 MB). Teks di dalamnya selalu dibatasi sekitar 200 halaman. Di ponsel, tablet, dan komputer dengan memori kecil, batasnya selalu paling besar 50 MB. Jika browser tidak memberi tahu berapa memori komputernya (Safari, Firefox), peringatan muncul di atas 50 MB.
 
 Lihat [Bertanya tentang dokumen Anda](05-documents.md).
 

@@ -89,6 +89,7 @@ Under **⚙ Settings**, tap **Export Settings**. A file named like `hearth-setti
 * Chats that are already there are recognized and skipped, so importing the same file twice won't create duplicates.
 * Damaged chats in the file are skipped, and the message tells you how many. The others are still imported.
 * If an import fails, for example because storage is full, none of its chats are added. Make room and import the same file again.
+* In a private window, or another browser that can't use its full storage, only 50 chats of 40 messages fit, and documents are lost when you close or reload the page. The message after importing says what wasn't kept. Use a normal window to restore a backup.
 * A question that had no answer yet isn't asked by itself. Open the chat and tap **Retry** to ask it.
 * Importing settings keeps the model that's already selected on the new device, so it never triggers an unexpected download. Choose a model afterwards as usual.
 

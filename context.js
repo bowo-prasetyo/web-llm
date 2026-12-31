@@ -9,6 +9,9 @@ export function estimateTokens(messages) {
   return messages.reduce((n, m) => n + Math.ceil((m.content || "").length / 3) + 6, 0);
 }
 
+// Characters in a short question, to tell what doesn't fit
+const SHORT_QUESTION = 60;
+
 // history: [system?, ...turns, lastUser] with the bare question last.
 // Returns { history, augmentedPrompt, droppedContext } where history fits
 // with the (possibly augmented) question and room for maxTokens of reply.
@@ -35,6 +38,14 @@ export function fitToContext({ history, prompt, augmentedPrompt, contextWindow, 
   }
 
   if (!fits(finalPrompt === prompt ? 0 : ragExtra)) {
+    // Would even a short question not fit? Then the system prompt (the
+    // persona's instructions) is what takes the room, not the message.
+    if (estimateTokens([...sys, { content: "x".repeat(SHORT_QUESTION) }]) > budget) {
+      const err = new Error(`The system prompt is too long for this model's context window (${contextWindow} tokens).`);
+      err.code = "persona-too-long";
+      err.params = { tokens: String(contextWindow) };
+      throw err;
+    }
     // English for logs. The page shows errors["context-too-long"]: this
     // runs in the worker, which doesn't know the page's language.
     const err = new Error(

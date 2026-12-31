@@ -190,3 +190,68 @@ test("imported settings are checked, and bad saved ones repaired", async ({ page
   const loaded = (await sent(page, "set-config")).at(-1).config;
   expect(loaded).toMatchObject({ model: M, temperature: 0.7, max_tokens: 16, contextWindowSize: 4096 });
 });
+
+test("without IndexedDB, an import says what isn't kept and never removes a chat", async ({ page, context }) => {
+  await context.addInitScript(() => {
+    Object.defineProperty(window, "indexedDB", { get: () => undefined, configurable: true });
+  });
+  // 48 chats here already: room for 2 more
+  const mine = Array.from({ length: 48 }, (_, i) => ({ id: `mine${i}`, title: `Mine ${i}`, preview: "", model: M, persona: "friendly", ts: 1000 + i }));
+  await seedStorage(page, {
+    "webllm-settings": { model: M, defaultPersona: "friendly", settingsVersion: 2 },
+    "webllm-cached-models": [M],
+    "webllm-model-health": { [M]: { ok: true } },
+    "webllm-sessions-index": mine,
+    ...Object.fromEntries(mine.map(c => [`webllm-session:${c.id}`, [user(`mine ${c.id}`), reply("a")]])),
+  });
+  await page.goto("/");
+  await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
+
+  const long = Array.from({ length: 30 }, (_, i) => [user(`q${i}`), reply("a")]).flat();
+  await importChats(page, [
+    { id: "old", ts: 1e12, title: "Old", messages: [user("old"), reply("a")] },
+    { id: "long", ts: 1.2e12, title: "Long", messages: long },
+    { id: "doc", ts: 1.1e12, title: "Doc", messages: [user("doc"), reply("a")], attachments: [{ name: "d.txt", text: "x" }] },
+  ], "⚠ Imported 2 new sessions, skipped 1 chat that didn't fit (at most 50 here)");
+  await expect(page.locator(".status-bar")).toContainText("Only the last 40 messages of 1 chat were kept");
+  await expect(page.locator(".status-bar")).toContainText("Documents are kept only until you close or reload this page");
+  const ids = await page.evaluate(() => JSON.parse(localStorage.getItem("webllm-sessions-index")).map(c => c.id));
+  expect(ids).toHaveLength(50);
+  expect(ids).toEqual(expect.arrayContaining([...mine.map(c => c.id), "long", "doc"]));
+
+  await attachText(page, "note.txt", "A note.");
+  await expect(page.locator(".status-bar")).toContainText("this browser can't save documents");
+});
+
+test("a persona prompt that is too long isn't imported, and one that doesn't fit is named", async ({ page }) => {
+  await seedStorage(page, {
+    "webllm-settings": { model: M, defaultPersona: "custom", settingsVersion: 2, system_prompt: "Be brief." },
+    "webllm-cached-models": [M],
+    "webllm-model-health": { [M]: { ok: true } },
+  });
+  await page.goto("/");
+  await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
+  await page.click("button[title=Settings]");
+  await page.locator('input[type=file][accept=".json"]').first().setInputFiles({
+    name: "settings.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ type: "webllm-settings", settings: { settingsVersion: 2, defaultPersona: "custom", top_p: 0.5, system_prompt: "x".repeat(8001) } })),
+  });
+  await expect(page.locator(".system-prompt-editor")).toHaveAttribute("maxlength", "8000");
+  await page.click("text=Back");
+  await expect(page.locator(".status-bar")).toContainText("except the Custom persona's instructions: they are longer than 8,000 characters");
+  await send(page, "hi");
+  expect((await sent(page, "generate")).at(-1).config).toMatchObject({ top_p: 0.5, system_prompt: "Be brief." });
+});
+
+test("the upload size warns when the browser doesn't tell the memory", async ({ page, context }) => {
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, "deviceMemory", { get: () => undefined });
+  });
+  await start(page);
+  await page.click("button[title=Settings]");
+  const slider = page.locator('input[type=range][max="200"]');
+  await slider.fill("50");
+  await expect(page.locator(".upload-warning")).toHaveCount(0);
+  await slider.fill("120");
+  await expect(page.locator(".upload-warning")).toContainText("a PDF over 50 MB can close the page");
+});

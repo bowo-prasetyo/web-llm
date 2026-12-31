@@ -352,7 +352,7 @@ Semua setelan disimpan otomatis di `localStorage` saat Anda mengubahnya dan teta
 * Tutup daftar dengan **×**, Escape, atau dengan mengetuk di sampingnya
 * Chat disimpan di database browser (IndexedDB), tanpa batas jumlah chat atau pesan selain kuota penyimpanan browser; tidak ada yang dihapus otomatis
 * Chat yang disimpan versi sebelumnya di `localStorage` dipindahkan ke IndexedDB saat pertama kali dibuka (salinan lama hanya dihapus setelah pemindahan berhasil)
-* Jika IndexedDB tidak bisa dipakai (misalnya di beberapa mode penjelajahan pribadi), chat disimpan di `localStorage`, terbatas 50 chat berisi 40 pesan; **Setelan → Perangkat ini** menunjukkan tempat chat disimpan
+* Jika IndexedDB tidak bisa dipakai (misalnya di beberapa mode penjelajahan pribadi), chat disimpan di `localStorage`, terbatas 50 chat berisi 40 pesan, dan dokumen hanya bertahan sampai halaman ditutup atau dimuat ulang. Impor di sana tidak pernah menghapus chat yang sudah ada, dan memberi tahu apa yang tidak bisa disimpan; **Setelan → Perangkat ini** menunjukkan tempat chat disimpan
 * Sesi tetap ada setelah halaman dimuat ulang, tab ditutup, dan layar ponsel mati
 * Pertanyaan yang belum terjawab (tab ditutup saat balasan sedang dibuat) dikirim ulang otomatis saat aplikasi dibuka berikutnya
 

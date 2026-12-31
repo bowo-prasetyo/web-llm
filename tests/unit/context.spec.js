@@ -45,3 +45,15 @@ test("explains when a single message is too long", () => {
   expect(() => fitToContext({ history: [sys, { role: "user", content: long }], prompt: long, augmentedPrompt: long, contextWindow: 2048, maxTokens: 128 }))
     .toThrow(/too long/);
 });
+
+test("says whether the message or the persona's instructions are too long", () => {
+  const code = (system, question) => {
+    try {
+      fitToContext({ history: [{ role: "system", content: system }, { role: "user", content: question }], prompt: question, augmentedPrompt: question, contextWindow: 2048, maxTokens: 512 });
+    } catch (err) { return err.code; }
+  };
+  expect(code("s".repeat(900), "hi")).toBeUndefined();
+  expect(code("s".repeat(900), "q".repeat(8000))).toBe("context-too-long");
+  expect(code("s".repeat(8000), "hi")).toBe("persona-too-long");
+  expect(code("s".repeat(8000), "q".repeat(8000))).toBe("persona-too-long");
+});

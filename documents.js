@@ -35,6 +35,12 @@ export function maxDocumentMB(chosenMB, { mobile = false, tablet = false, memory
   return small ? Math.min(chosenMB, SMALL_DEVICE_MAX_MB) : chosenMB;
 }
 
+// Whether to warn about the chosen size: it is above what is safe on a small
+// device, and the browser (Safari, Firefox) doesn't say if this is one.
+export function mayExhaustMemory(chosenMB, device = {}) {
+  return typeof device.memoryGB !== "number" && maxDocumentMB(chosenMB, device) > SMALL_DEVICE_MAX_MB;
+}
+
 let pdfjs = null;
 async function loadPdfjs() {
   pdfjs ??= import(`${PDFJS}pdf.min.mjs`).then(lib => {

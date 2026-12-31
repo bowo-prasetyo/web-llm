@@ -283,7 +283,7 @@ Bisa dibuka dari halaman ⚙ Setelan (ketuk ikon roda gigi di kepala halaman):
 
 ### Dokumen
 
-* **Ukuran Unggahan Maksimum** — ukuran file maksimum untuk unggahan dokumen (1–200 MB, bawaan 50 MB); teks yang diekstrak juga dibatasi 500.000 karakter (~200 halaman)
+* **Ukuran Unggahan Maksimum** — ukuran file maksimum untuk unggahan dokumen (1–200 MB, bawaan 50 MB; paling besar 50 MB di ponsel, tablet, dan komputer dengan memori kecil); teks yang diekstrak juga dibatasi 500.000 karakter (~200 halaman)
 
 ### Persona
 
@@ -480,7 +480,7 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **Uji unit** (`tests/unit/`) mencakup `quality.js`, `context.js`, `markdown.js`, `picker.js` (termasuk nama model dan kemajuan pemuatan), `attachments.js`, `chatimport.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (termasuk pemeriksaan bahwa setiap terjemahan punya semua kunci, placeholder, dan bentuk jamak yang diperlukan), dan tautan di dokumentasi (`docs.spec.js`: setiap tautan dan jangkar di README dan panduan, termasuk terjemahannya, mengarah ke file dan judul yang ada)
+* **Uji unit** (`tests/unit/`) mencakup `quality.js`, `context.js`, `markdown.js`, `picker.js` (termasuk nama model dan kemajuan pemuatan), `attachments.js`, `chatimport.js`, `settings.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (termasuk pemeriksaan bahwa setiap terjemahan punya semua kunci, placeholder, dan bentuk jamak yang diperlukan), dan tautan di dokumentasi (`docs.spec.js`: setiap tautan dan jangkar di README dan panduan, termasuk terjemahannya, mengarah ke file dan judul yang ada)
 * **Uji browser** (`tests/e2e/`) menjalankan aplikasi sungguhan di Chromium: tema terang dan gelap beserta kontrasnya, daftar chat yang menempel dan ukuran teks, setelan, kemajuan dan pembatalan unduhan, nama model yang mudah dibaca, menggulir selama balasan mengalir, kotak pesan di desktop dan ponsel, konfirmasi unduhan dan penghapusan, fokus keyboard dan nama yang bisa dibaca aplikasi bantu, penyimpanan chat (IndexedDB, migrasi, ekspor/impor, cadangan), dokumen yang dilampirkan ke chat, persona, tampilan dan keamanan balasan, kesehatan model pada GPU 16-bit yang rusak, Lanjutkan dan penjaga pengulangan (dengan `worker.js` sungguhan), batas waktu berbasis kemajuan dan catatan kecepatan menulis, pemilih model, mode offline, spanduk "versi baru tersedia", dan pilihan bahasa (termasuk bahasa Indonesia dan bahasa Jepang)
 * Pengujian tidak memerlukan jaringan, GPU, atau unduhan model: pustakanya adalah salinan milik aplikasi (`lib/`), dan WebLLM diganti dengan tiruan berskrip (`tests/support/mock-webllm.js`). Pengujian gagal jika halaman menghubungi alamat lain; sebagian uji antarmuka memakai worker palsu (`tests/support/fake-worker.js`) yang membaca daftar modelnya dari `worker.js`
 * **Tangkapan layar dokumentasi** (`docs/screenshot.png`, `docs/screenshot-phone.png`, versi bahasa Indonesianya `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, dan versi bahasa Jepangnya `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) digambar oleh `npm run screenshots` (`tests/screenshots/docs.spec.js`) dengan tiruan yang sama, jadi bisa digambar ulang setelah perubahan antarmuka apa pun tanpa GPU. Chat yang ditampilkan di tangkapan layar bahasa Inggris adalah percakapan sungguhan dengan Qwen3.5 2B yang disimpan sebagai chat, jadi balasannya adalah kata-kata model itu sendiri; tangkapan layar bahasa Indonesia dan bahasa Jepang menampilkan layar pembuka dan pemilih model, yang tidak berisi balasan model. `npm test` tidak menyentuh gambar-gambar ini
@@ -499,7 +499,7 @@ Pengujian memeriksa bahwa ketiga nomor versi itu sama.
 ## Deploy ke GitHub Pages
 
 1. Buat repositori GitHub
-2. Unggah semua file proyek (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `lib/`, `locales/`, `id/`, dan `ja/`
+2. Unggah semua file proyek (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `lib/`, `locales/`, `id/`, dan `ja/`
 3. Push ke branch `main`
 4. Buka **Settings → Pages**
 5. Atur **Source** ke `Deploy from branch`, branch `main`, folder `/root`
@@ -522,7 +522,7 @@ Ketuk **Lampirkan** di bilah alat untuk menambahkan file PDF, TXT, atau Markdown
 * **Dokumen besar dicari.** Dokumen di atas 2.000 karakter dipecah menjadi potongan yang saling tumpang tindih dan memperhatikan batas kalimat (~800 karakter), lalu di-embed di latar belakang saat dilampirkan (Transformers.js `all-MiniLM-L6-v2`, ~23 MB, diunduh sekali). Setiap pertanyaan lalu mendapat potongan yang cocok dengannya (kemiripan minimal 0,2 dan minimal separuh kecocokan terbaik), yang terbaik lebih dulu, sampai batas anggaran. Model pencarian ini paling kuat untuk teks bahasa Inggris
 * **Permintaan umum** seperti "rangkum ini", yang tidak cocok dengan bagian tertentu, mendapat bagian awal setiap dokumen
 * Teks dokumen hanya masuk ke permintaan saat ini; tidak pernah disimpan di riwayat percakapan atau diputar ulang pada giliran berikutnya
-* Batas: ukuran file yang diatur di Setelan (bawaan 50 MB, sampai 200 MB) dan 500.000 karakter teks (~200 halaman). PDF hasil pindaian tanpa lapisan teks tidak bisa dibaca
+* Batas: ukuran file yang diatur di Setelan (bawaan 50 MB, sampai 200 MB; paling besar 50 MB di ponsel, tablet, dan komputer dengan memori kecil) dan 500.000 karakter teks (~200 halaman). PDF hasil pindaian tanpa lapisan teks tidak bisa dibaca
 
 Tidak ada file lampiran yang pernah meninggalkan browser.
 
@@ -551,6 +551,7 @@ Data yang di-cache bisa mencakup bobot model AI (bisa beberapa GB), dokumen terl
 | `attachments.js` | Memecah dokumen terlampir menjadi potongan dan memilih apa yang diberikan kepada model |
 | `documents.js` | Membaca teks file lampiran (PDF.js), berhenti di batas panjang |
 | `chatimport.js` | Memeriksa file chat hasil ekspor sebelum isinya disimpan |
+| `settings.js` | Memeriksa tipe dan rentang setelan dari file atau penyimpanan |
 | `index.html` | Titik masuk HTML, dan kebijakan tentang apa yang boleh dimuat dan dihubungi halaman |
 | `chatstore.js` | Penyimpanan chat di IndexedDB, migrasi dari localStorage, dan cadangan localStorage |
 | `picker.js` | Katalog pemilih model, rekomendasi berdasarkan perangkat, nama model yang mudah dibaca, dan penguraian kemajuan pemuatan |
@@ -649,7 +650,7 @@ Balasan yang mengalir → antarmuka
 | Dependensi dengan versi tetap | WebLLM (0.2.84; 0.2.86 menghasilkan keluaran sampah), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168), dan Transformers.js (2.17.2) disimpan dengan versi tetap di `lib/`, tanpa perubahan dari paket npm-nya, dan disajikan bersama aplikasi. Tidak ada kode yang berasal dari CDN, sehingga server pihak lain tidak bisa mengubah apa yang berjalan di samping chat Anda |
 | Program model yang diverifikasi | Program (WebAssembly) yang menjalankan setiap model diunduh dari GitHub dan dicocokkan dengan hash di `model-libraries.js`; file yang tidak cocok ditolak |
 | Tidak ada permintaan ke luar dari halaman | Content Security Policy di `index.html` hanya mengizinkan halaman memuat dan menghubungi alamatnya sendiri. Kebijakan ini tidak mencakup `worker.js`, yang mengunduh model: worker mengikuti header HTTP-nya sendiri, yang tidak bisa diatur di GitHub Pages |
-| Impor yang diperiksa | Hanya kolom yang dikenal dengan tipe yang benar yang diambil dari file chat yang diimpor (`chatimport.js`); chat yang rusak dilewati, dan pertanyaan yang belum terjawab tidak pernah ditanyakan dengan sendirinya |
+| Impor yang diperiksa | Hanya kolom yang dikenal dengan tipe yang benar yang diambil dari file chat yang diimpor (`chatimport.js`); chat yang rusak dilewati, dan pertanyaan yang belum terjawab tidak pernah ditanyakan dengan sendirinya. Chat dan dokumennya disimpan bersama atau tidak sama sekali, sehingga impor yang gagal bisa dicoba lagi. Setelan yang diimpor diberi tipe dan rentang yang benar (`settings.js`) |
 | Tampilan balasan yang aman | Keluaran model ditampilkan sebagai Markdown dengan HTML mentah di-escape, gambar diubah menjadi tautan, dan hasilnya dibersihkan oleh DOMPurify |
 | Migrasi data lama | Data sesi tunggal yang sudah ada dimigrasikan ke format banyak sesi saat pertama kali dijalankan |
 | Ekspor / impor setelan | Memindahkan semua setelan ke browser lain lewat file JSON |

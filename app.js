@@ -7,7 +7,8 @@ import {
 import { renderMarkdown, splitThinking, stripThinking } from "./markdown.js";
 import { openChatStore, FALLBACK_MAX_MESSAGES, FALLBACK_MAX_CHATS } from "./chatstore.js";
 import { INDEX_MIN_CHARS, MAX_ATTACHMENT_CHARS } from "./attachments.js";
-import { readDocumentText, DocumentTooLongError } from "./documents.js";
+import { readDocumentText, maxDocumentMB, DocumentTooLongError, NotPdfError } from "./documents.js";
+import { cleanSettings } from "./settings.js";
 import { cleanChats, MAX_CHATS_FILE_MB, MAX_SETTINGS_FILE_MB } from "./chatimport.js";
 import {
   USES,
@@ -662,7 +663,7 @@ const sharedUpdateAvailable = vRef(false);
 const APP_FILES = [
   "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./theme.js", "./worker.js", "./sw.js", "./style.css",
   "./personas.js", "./markdown.js", "./quality.js", "./context.js",
-  "./picker.js", "./chatstore.js", "./attachments.js", "./documents.js", "./chatimport.js",
+  "./picker.js", "./chatstore.js", "./attachments.js", "./documents.js", "./chatimport.js", "./settings.js",
   "./model-libraries.js", "./pace.js",
   "./version.js", "./crash.js", "./storage.js", "./status.js", "./i18n.js",
   "./locales/en.js", "./locales/id.js",
@@ -1938,9 +1939,10 @@ const Home = {
       event.target.value = ""; // so the same file can be attached again
       if (!file) return;
 
-      const maxMB = settings.value.maxFileSizeMB || 50;
+      const chosenMB = settings.value.maxFileSizeMB;
+      const maxMB = maxDocumentMB(chosenMB, deviceInfo());
       if (file.size > maxMB * 1024 * 1024) {
-        setStatus(() => t("attachments.too-large", {
+        setStatus(() => t(maxMB < chosenMB ? "attachments.too-large-device" : "attachments.too-large", {
           name: file.name,
           size: formatNumber(file.size / 1048576, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
           max: maxMB,
@@ -1962,6 +1964,8 @@ const Home = {
       } catch (err) {
         drop(() => err instanceof DocumentTooLongError
           ? t("attachments.too-long", { name: file.name, max: MAX_ATTACHMENT_CHARS / 1000 })
+          : err instanceof NotPdfError
+          ? t("attachments.not-pdf", { name: file.name })
           : t("attachments.couldnt-read", { name: file.name, error: err.message }));
         return;
       }
@@ -2538,7 +2542,11 @@ const Home = {
         ? uaMobile
         : /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
       const memoryGB = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : undefined;
-      return { mobile, memoryGB };
+      // Tablets can say they are computers: Android ones aren't "mobile",
+      // and iPads say Macintosh (no Mac has a touch screen)
+      const ua = navigator.userAgent || "";
+      const tablet = !mobile && (/Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+      return { mobile, tablet, memoryGB };
     }
 
     // q4f16 models only where 16-bit GPU math is known not to be a problem
@@ -2840,7 +2848,7 @@ const Home = {
           throw new Error("Not a valid WebLLM settings file");
         }
         // Merge imported settings into current, skip model to avoid auto-load
-        const { model: _skip, ...rest } = migrateSettings({ ...data.settings });
+        const { model: _skip, ...rest } = migrateSettings(cleanSettings(data.settings));
         Object.keys(rest).forEach(key => {
           if (key in settings.value || key === "system_prompt") {
             settings.value[key] = rest[key];
@@ -2948,22 +2956,18 @@ const Home = {
           if (fp) existingFingerprints.add(fp);
         }
 
-        const saving = writeQueue.then(async () => {
-          await store.putMany(toAdd);
-          for (const chat of toAdd) {
-            for (const d of chat.attachments) {
-              // Always a new ID: one from the file could belong to a document
-              // of another chat, which would be replaced
-              await store.saveAttachment({ id: genId() + genId(), chatId: chat.id, name: d.name, text: d.text, chars: d.text.length, ts: d.ts, chunks: null });
-            }
-          }
-        });
+        // Always a new ID: one from the file could belong to a document of
+        // another chat, which would be replaced
+        const documents = toAdd.flatMap(chat => chat.attachments.map(d => ({
+          id: genId() + genId(), chatId: chat.id, name: d.name, text: d.text, chars: d.text.length, ts: d.ts, chunks: null,
+        })));
+
+        // All or nothing: a chat saved without its documents would count as
+        // already there when the same file is imported again
+        const saving = writeQueue.then(() => store.putMany(toAdd, documents));
         writeQueue = saving.catch(() => {}); // a failed import must not stop later saves
-        try {
-          await saving;
-        } finally {
-          await refreshSessions(); // chats may be saved even if a document wasn't
-        }
+        await saving;
+        await refreshSessions();
         const added = toAdd.length;
 
         if (added === 0 && skipped > 0 && !badChats && !badDocuments) {
@@ -2991,7 +2995,7 @@ const Home = {
       if (!saved) return;
 
       try {
-        const parsed = migrateSettings(JSON.parse(saved));
+        const parsed = migrateSettings(cleanSettings(JSON.parse(saved)));
         hasSavedSettings = true;
         // Merge individual keys rather than replacing the whole object.
         // Replacing settings.value would swap out the reactive object and break

@@ -108,3 +108,85 @@ test("an imported document can't replace one of another chat", async ({ page }) 
   expect(all.map(a => a.text).sort()).toEqual(["My own notes.", "Not yours."]);
   expect(all.find(a => a.id === mine.id).text).toBe("My own notes.");
 });
+
+const threeChats = [1, 2, 3].map(i => ({
+  id: `c${i}`, title: `Chat ${i}`, messages: [user(`q${i}`), reply("a")], attachments: [{ name: `d${i}.txt`, text: `document ${i}` }],
+}));
+
+test("an import that fails partway saves nothing, so trying again works", async ({ page }) => {
+  await start(page);
+  // The second document doesn't fit: once as a request that fails later,
+  // as a full disk does, and once as an error straight away
+  for (const how of ["later", "now"]) {
+    await page.evaluate(how => {
+      const put = IDBObjectStore.prototype.put;
+      let n = 0;
+      window.__restorePut = () => { IDBObjectStore.prototype.put = put; };
+      IDBObjectStore.prototype.put = function (value) {
+        if (this.name !== "attachments" || ++n !== 2) return put.call(this, value);
+        if (how === "now") throw new DOMException("Storage is full", "QuotaExceededError");
+        put.call(this, value);
+        return this.add(value); // the ID exists now: fails, and aborts the transaction
+      };
+    }, how);
+    await importChats(page, threeChats, "Import failed");
+    await page.evaluate(() => window.__restorePut());
+    expect(await readChats(page), how).toEqual([]);
+    expect(await readAttachments(page), how).toEqual([]);
+  }
+
+  await importChats(page, threeChats, "Imported 3 sessions");
+  expect((await readChats(page)).map(c => c.id).sort()).toEqual(["c1", "c2", "c3"]);
+  expect((await readAttachments(page)).map(a => `${a.chatId} ${a.text}`).sort())
+    .toEqual(["c1 document 1", "c2 document 2", "c3 document 3"]);
+});
+
+test("without IndexedDB, a failed import saves nothing either", async ({ page, context }) => {
+  await context.addInitScript(() => {
+    Object.defineProperty(window, "indexedDB", { get: () => undefined, configurable: true });
+  });
+  await start(page);
+  const chatKeys = () => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith("webllm-session")));
+  const before = await chatKeys();
+  await page.evaluate(() => {
+    const set = Storage.prototype.setItem;
+    window.__restoreSet = () => { Storage.prototype.setItem = set; };
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "webllm-session:c3") throw new DOMException("Storage is full", "QuotaExceededError");
+      return set.call(this, key, value);
+    };
+  });
+  await importChats(page, threeChats, "Import failed");
+  expect(await chatKeys()).toEqual(before);
+  await page.evaluate(() => window.__restoreSet());
+  await importChats(page, threeChats, "Imported 3 sessions");
+  expect((await chatKeys()).filter(k => /:c\d$/.test(k))).toHaveLength(3);
+});
+
+test("imported settings are checked, and bad saved ones repaired", async ({ page }) => {
+  await start(page);
+  await page.click("button[title=Settings]");
+  await page.locator('input[type=file][accept=".json"]').first().setInputFiles({
+    name: "settings.json", mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({ type: "webllm-settings", settings: {
+      settingsVersion: 2, defaultPersona: "coder", temperature: "hot", max_tokens: -5, contextWindowSize: "big",
+      maxFileSizeMB: 1e9, top_p: 0.5, system_prompt: 42,
+    } })),
+  });
+  await page.click("text=Back");
+  await expect(page.locator(".status-bar")).toContainText("Settings imported");
+  await send(page, "hi");
+  const { config } = (await sent(page, "generate")).at(-1);
+  expect(config).toMatchObject({ temperature: 0.7, max_tokens: 16, contextWindowSize: 4096, maxFileSizeMB: 200, top_p: 0.5, defaultPersona: "coder" });
+
+  // Saved by an earlier version, which let them in
+  await seedStorage(page, {
+    "webllm-settings": { model: M, defaultPersona: "friendly", settingsVersion: 2, temperature: "hot", max_tokens: -5, contextWindowSize: "big", system_prompt: 42 },
+    "webllm-cached-models": [M],
+    "webllm-model-health": { [M]: { ok: true } },
+  });
+  await page.goto("/");
+  await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
+  const loaded = (await sent(page, "set-config")).at(-1).config;
+  expect(loaded).toMatchObject({ model: M, temperature: 0.7, max_tokens: 16, contextWindowSize: 4096 });
+});

@@ -279,7 +279,7 @@ Accessible via the ⚙ Settings page (tap the gear icon in the header):
 
 ### Documents
 
-* **Max Upload Size** — maximum file size for document uploads (1–200 MB, default 50 MB); the extracted text is also limited to 500,000 characters (~200 pages)
+* **Max Upload Size** — maximum file size for document uploads (1–200 MB, default 50 MB; at most 50 MB on phones, tablets and computers with little memory); the extracted text is also limited to 500,000 characters (~200 pages)
 
 ### Personas
 
@@ -475,7 +475,7 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **Unit tests** (`tests/unit/`) cover `quality.js`, `context.js`, `markdown.js`, `picker.js` (including model names and load progress), `attachments.js`, `chatimport.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (including a check that every translation has all the keys, placeholders and plural forms it needs), and the documentation's links (`docs.spec.js`: every link and anchor in the READMEs and the manual, translations included, points to a file and heading that exist)
+* **Unit tests** (`tests/unit/`) cover `quality.js`, `context.js`, `markdown.js`, `picker.js` (including model names and load progress), `attachments.js`, `chatimport.js`, `settings.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (including a check that every translation has all the keys, placeholders and plural forms it needs), and the documentation's links (`docs.spec.js`: every link and anchor in the READMEs and the manual, translations included, points to a file and heading that exist)
 * **Browser tests** (`tests/e2e/`) run the real app in Chromium: light and dark themes and their contrast, the docked chat list and text sizes, settings, download progress and cancel, readable model names, scrolling while a reply streams, the message box on desktop and phones, download and delete confirmations, keyboard focus and accessible names, chat storage (IndexedDB, migration, export/import, fallback), documents attached to chats, personas, reply rendering and safety, model health on broken 16-bit GPUs, Continue and the repeat guard (with the real `worker.js`), progress-based time limits and the writing-speed note, the model picker, offline mode, the "new version available" banner, and the language choice (Indonesian and Japanese included)
 * The tests need no network, GPU or model downloads: the libraries are the app's own copies (`lib/`), and WebLLM is replaced by a scripted mock (`tests/support/mock-webllm.js`). A test fails if the page contacts any other address; some UI tests use a fake worker (`tests/support/fake-worker.js`) that reads its model lists from `worker.js`
 * **Documentation screenshots** (`docs/screenshot.png`, `docs/screenshot-phone.png`, the Indonesian `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, and the Japanese `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) are drawn by `npm run screenshots` (`tests/screenshots/docs.spec.js`) with the same mocks, so they can be redrawn after any UI change without a GPU. The chat in the English screenshot is a real Qwen3.5 2B conversation stored as a saved chat, so its replies are the model's own words; the Indonesian and Japanese ones show the welcome screen and the model picker, which have no model replies. `npm test` leaves the images alone
@@ -494,7 +494,7 @@ The tests check that the three version numbers match.
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository
-2. Upload all project files (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `lib/`, `locales/`, `id/` and `ja/` folders
+2. Upload all project files (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `lib/`, `locales/`, `id/` and `ja/` folders
 3. Push to the `main` branch
 4. Go to **Settings → Pages**
 5. Set **Source** to `Deploy from branch`, branch `main`, folder `/root`
@@ -517,7 +517,7 @@ Tap **Attach** in the toolbar to add a PDF, TXT or Markdown file to the chat on 
 * **Large documents are searched.** Documents over 2,000 characters are split into overlapping, sentence-aware chunks (~800 characters) and embedded in the background when attached (Transformers.js `all-MiniLM-L6-v2`, ~23 MB, downloaded once). Each question then gets the chunks that match it (similarity at least 0.2 and at least half the best match), best first, up to the budget
 * **General requests** such as "summarize this", which match no part in particular, get the beginning of each document instead
 * Document text goes into the current request only; it's never stored in the conversation history or replayed on later turns
-* Limits: the file size set in Settings (default 50 MB, up to 200 MB) and 500,000 characters of text (~200 pages). Scanned PDFs without a text layer can't be read
+* Limits: the file size set in Settings (default 50 MB, up to 200 MB; at most 50 MB on phones, tablets and computers with little memory) and 500,000 characters of text (~200 pages). Scanned PDFs without a text layer can't be read
 
 No attached file ever leaves the browser.
 
@@ -546,6 +546,7 @@ Cached data may include AI model weights (potentially several GB), attached docu
 | `attachments.js` | Splitting attached documents into chunks and choosing what goes in front of the model |
 | `documents.js` | Reading the text of attached files (PDF.js), stopping at the length limit |
 | `chatimport.js` | Checks an exported chats file before anything in it is saved |
+| `settings.js` | Checks the type and range of settings from a file or from storage |
 | `index.html` | HTML entry point, and the policy on what the page may load and contact |
 | `chatstore.js` | Chat storage in IndexedDB, migration from localStorage, and the localStorage fallback |
 | `picker.js` | Model picker catalog, device-based recommendation, readable model names and load-progress parsing |
@@ -644,7 +645,7 @@ Streaming Response → UI
 | Pinned dependencies | WebLLM (0.2.84; 0.2.86 produced garbage output), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168) and Transformers.js (2.17.2) are kept at fixed versions in `lib/`, unchanged from their npm packages, and served with the app. No code comes from a CDN, so nobody else's server can change what runs next to your chats |
 | Verified model programs | The program (WebAssembly) each model runs on is downloaded from GitHub and checked against a hash in `model-libraries.js`; a file that doesn't match is refused |
 | No outside requests from the page | A Content Security Policy in `index.html` lets the page load and contact only its own address. It doesn't cover `worker.js`, which downloads the models: a worker follows its own HTTP headers, which GitHub Pages can't set |
-| Checked imports | Only known fields of the right type are taken from an imported chats file (`chatimport.js`); damaged chats are skipped, and an unanswered question is never asked by itself |
+| Checked imports | Only known fields of the right type are taken from an imported chats file (`chatimport.js`); damaged chats are skipped, and an unanswered question is never asked by itself. Chats and their documents are saved together or not at all, so a failed import can be tried again. Imported settings get valid types and ranges (`settings.js`) |
 | Safe reply rendering | Model output is rendered as Markdown with raw HTML escaped, images turned into links, and the result sanitized by DOMPurify |
 | Legacy migration | Existing single-session data is migrated to the multi-session format on first run |
 | Settings export / import | Transfer all settings to another browser via a JSON file |

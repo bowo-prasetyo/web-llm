@@ -280,7 +280,7 @@ Hermes-3、DeepSeek-R1、gemma-2-9bなど）のq4f32版もモデル一覧に表�
 
 ### ドキュメント
 
-* **アップロードの最大サイズ** — ドキュメントのアップロードの最大ファイルサイズ（1〜200 MB、既定50 MB）。抽出されるテキストも500,000文字（約200ページ）までです
+* **アップロードの最大サイズ** — ドキュメントのアップロードの最大ファイルサイズ（1〜200 MB、既定50 MB。スマートフォン、タブレット、メモリの少ないパソコンでは最大50 MB）。抽出されるテキストも500,000文字（約200ページ）までです
 
 ### ペルソナ
 
@@ -476,7 +476,7 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **ユニットテスト**（`tests/unit/`）は、`quality.js`、`context.js`、`markdown.js`、`picker.js`（モデル名と読み込みの進行状況を含む）、`attachments.js`、`chatimport.js`、`pace.js`、`crash.js`、`storage.js`、`personas.js`、`status.js`、`i18n.js`（各翻訳に必要なキー、プレースホルダー、複数形がすべてそろっているかの確認を含む）、そしてドキュメントのリンク（`docs.spec.js`: 翻訳を含むREADMEとマニュアルのすべてのリンクと見出しのアンカーが、実在するファイルと見出しを指しているか）を対象にしています
+* **ユニットテスト**（`tests/unit/`）は、`quality.js`、`context.js`、`markdown.js`、`picker.js`（モデル名と読み込みの進行状況を含む）、`attachments.js`、`chatimport.js`、`settings.js`、`pace.js`、`crash.js`、`storage.js`、`personas.js`、`status.js`、`i18n.js`（各翻訳に必要なキー、プレースホルダー、複数形がすべてそろっているかの確認を含む）、そしてドキュメントのリンク（`docs.spec.js`: 翻訳を含むREADMEとマニュアルのすべてのリンクと見出しのアンカーが、実在するファイルと見出しを指しているか）を対象にしています
 * **ブラウザのテスト**（`tests/e2e/`）は、Chromiumで実際のアプリを動かします: ライトとダークのテーマとそのコントラスト、横に並ぶチャット一覧と文字の大きさ、設定、ダウンロードの進行状況とキャンセル、読みやすいモデル名、返信のストリーミング中のスクロール、パソコンとスマートフォンでのメッセージ欄、ダウンロードと削除の確認、キーボードのフォーカスとアクセシブルな名前、チャットの保存（IndexedDB、移行、エクスポート/インポート、代替手段）、チャットに添付したドキュメント、ペルソナ、返信の表示と安全性、16ビットが壊れたGPUでのモデルの健全性、続けると繰り返し防止（実際の `worker.js` で）、進み具合に基づく時間制限と書く速さの表示、モデル選択、オフラインモード、「新しいバージョンがあります」のバナー、言語の選択（インドネシア語と日本語を含む）
 * テストにはネットワーク、GPU、モデルのダウンロードは不要です。ライブラリはアプリ自身のコピー（`lib/`）を使い、WebLLMはスクリプト化したモック（`tests/support/mock-webllm.js`）に置き換えます。ページが他のアドレスに接続するとテストは失敗します。一部のUIテストは、`worker.js` からモデル一覧を読み込む偽のworker（`tests/support/fake-worker.js`）を使います
 * **ドキュメントのスクリーンショット**（`docs/screenshot.png`、`docs/screenshot-phone.png`、そのインドネシア語版 `docs/screenshot-id.png`、`docs/screenshot-phone-id.png`、日本語版 `docs/screenshot-ja.png`、`docs/screenshot-phone-ja.png`）は、同じモックを使って `npm run screenshots`（`tests/screenshots/docs.spec.js`）で描画するので、UIを変更した後もGPUなしで描き直せます。英語のスクリーンショットのチャットは、保存されたチャットとして記録したQwen3.5 2Bとの実際の会話なので、返信はモデル自身の言葉です。インドネシア語版と日本語版はウェルカム画面とモデル選択を表示しており、モデルの返信は含みません。`npm test` は画像を変更しません
@@ -495,7 +495,7 @@ npm run test:e2e      # the app in Chromium
 ## GitHub Pagesへのデプロイ
 
 1. GitHubリポジトリを作成します
-2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`theme.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`documents.js`、`chatimport.js`、`model-libraries.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`lib/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
+2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`theme.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`documents.js`、`chatimport.js`、`settings.js`、`model-libraries.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`lib/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
 3. `main` ブランチにpushします
 4. **Settings → Pages** を開きます
 5. **Source** を `Deploy from branch`、ブランチ `main`、フォルダー `/root` にします
@@ -518,7 +518,7 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 * **大きいドキュメントは検索します。** 2,000文字を超えるドキュメントは、文の区切りを考慮した重なりのある部分（約800文字）に分けられ、添付時にバックグラウンドで埋め込みを作ります（Transformers.js `all-MiniLM-L6-v2`、約23 MB、1回だけダウンロード）。その後、各質問には一致する部分（類似度0.2以上かつ最も良い一致の半分以上）が、良いものから順に予算の範囲で渡されます。この検索モデルは英語のテキストで最もよく機能します
 * 「要約して」のような**全体的な依頼**は特定の部分に一致しないため、各ドキュメントの冒頭部分が渡されます
 * ドキュメントのテキストは現在のリクエストにだけ入り、会話の履歴に保存されたり、後のやり取りで再送されたりすることはありません
-* 上限: 設定のファイルサイズ（既定50 MB、最大200 MB）と、500,000文字のテキスト（約200ページ）。テキストレイヤーのないスキャンPDFは読めません
+* 上限: 設定のファイルサイズ（既定50 MB、最大200 MB。スマートフォン、タブレット、メモリの少ないパソコンでは最大50 MB）と、500,000文字のテキスト（約200ページ）。テキストレイヤーのないスキャンPDFは読めません
 
 添付したファイルがブラウザの外に出ることはありません。
 
@@ -547,6 +547,7 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 | `attachments.js` | 添付したドキュメントを部分に分け、モデルに渡すものを選ぶ |
 | `documents.js` | 添付ファイルのテキストの読み取り（PDF.js）。長さの上限で止める |
 | `chatimport.js` | エクスポートしたチャットのファイルを、保存する前に確認 |
+| `settings.js` | ファイルやストレージから読み込む設定の型と範囲を確認 |
 | `index.html` | HTMLのエントリーポイントと、ページが読み込み・接続できる範囲を決めるポリシー |
 | `chatstore.js` | IndexedDBへのチャットの保存、localStorageからの移行、localStorageへの代替 |
 | `picker.js` | モデル選択のカタログ、デバイスに基づくおすすめ、読みやすいモデル名、読み込みの進行状況の解析 |
@@ -645,7 +646,7 @@ WebLLMのストリーミング生成（温度 · top-p · 頻度/存在/繰り�
 | 固定された依存関係 | WebLLM（0.2.84。0.2.86は意味不明な出力を生成）、Vue、Vue Router、marked、DOMPurify、highlight.js、PDF.js（4.4.168）、Transformers.js（2.17.2）は固定バージョンで、npmパッケージから変更せずに `lib/` に置き、アプリと一緒に配信します。CDNから読み込むコードはないので、チャットのそばで動くコードを他者のサーバーが変えることはできません |
 | 検証されたモデルのプログラム | 各モデルを動かすプログラム（WebAssembly）はGitHubからダウンロードし、`model-libraries.js` のハッシュと照合します。一致しないファイルは拒否します |
 | ページから外部への接続なし | `index.html` のContent Security Policyにより、ページは自分のアドレスだけを読み込み、接続できます。モデルをダウンロードする `worker.js` は対象外です。workerは自身のHTTPヘッダーに従いますが、GitHub Pagesでは設定できません |
-| インポートの確認 | インポートするチャットのファイルからは、既知の項目を正しい型の場合だけ取り込みます（`chatimport.js`）。破損したチャットはスキップし、回答のない質問をひとりでに送ることはありません |
+| インポートの確認 | インポートするチャットのファイルからは、既知の項目を正しい型の場合だけ取り込みます（`chatimport.js`）。破損したチャットはスキップし、回答のない質問をひとりでに送ることはありません。チャットとドキュメントは一緒に保存されるか、まったく保存されないかのどちらかなので、失敗したインポートはやり直せます。インポートした設定は正しい型と範囲に直します（`settings.js`） |
 | 安全な返信の表示 | モデルの出力はMarkdownとして表示し、生のHTMLはエスケープし、画像はリンクに変え、結果をDOMPurifyで無害化 |
 | 古いデータの移行 | 既存の単一セッションのデータは、初回実行時に複数セッションの形式へ移行 |
 | 設定のエクスポート / インポート | JSONファイルで、すべての設定を別のブラウザに移す |

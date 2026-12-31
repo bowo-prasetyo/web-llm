@@ -98,7 +98,7 @@ Setiap model hanya bisa "melihat" sejumlah percakapan sekaligus (*jendela kontek
 ## Dokumen tidak bisa dilampirkan, atau jawabannya mengabaikan dokumen
 
 1. **Periksa jenis file:** hanya PDF, TXT, dan Markdown (`.md`) yang didukung.
-2. **Periksa ukurannya:** batas bawaan adalah 50 MB. Naikkan di **Setelan → Dokumen → Ukuran Unggahan Maksimum** (sampai 200 MB).
+2. **Periksa ukurannya:** batas bawaan adalah 50 MB. Naikkan di **Setelan → Dokumen → Ukuran Unggahan Maksimum** (sampai 200 MB). Di ponsel, tablet, dan komputer dengan memori kecil, batasnya selalu paling besar 50 MB.
 3. **PDF hasil pindaian tidak bisa dibaca.** Jika Anda tidak bisa memilih teksnya dengan mouse, PDF itu berupa gambar. Gunakan alat PDF dengan pengenalan teks (OCR) lebih dulu, atau salin teksnya ke file `.txt`.
 4. **Dokumen yang sangat panjang** (lebih dari sekitar 200 halaman) dipotong di batasnya.
 5. **Dokumen besar pertama saat offline?** Aplikasi perlu mengunduh alat bantu pencarian kecil sekali saja. Sambungkan ke internet dan coba lagi.

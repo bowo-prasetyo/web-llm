@@ -33,6 +33,7 @@ const SHELL_FILES = [
   "./attachments.js",
   "./documents.js",
   "./chatimport.js",
+  "./settings.js",
   "./model-libraries.js",
   "./pace.js",
   "./version.js",

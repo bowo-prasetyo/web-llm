@@ -90,6 +90,7 @@ Di bawah **⚙ Setelan**, ketuk **Ekspor Setelan**. File bernama seperti `hearth
 * Chat yang diimpor **ditambahkan** ke chat yang sudah ada di perangkat. Tidak ada yang tertimpa.
 * Chat yang sudah ada dikenali dan dilewati, jadi mengimpor file yang sama dua kali tidak membuat duplikat.
 * Chat yang rusak di dalam file dilewati, dan pesannya memberi tahu jumlahnya. Chat lainnya tetap diimpor.
+* Jika impor gagal, misalnya karena penyimpanan penuh, tidak ada chat yang ditambahkan. Kosongkan ruang lalu impor file yang sama lagi.
 * Pertanyaan yang belum terjawab tidak ditanyakan dengan sendirinya. Buka chat-nya dan ketuk **Coba lagi** untuk menanyakannya.
 * Mengimpor setelan tetap memakai model yang sudah dipilih di perangkat baru, jadi tidak pernah memicu unduhan yang tak terduga. Pilih model setelahnya seperti biasa.
 * Pilihan **Tampilan** dan **Bahasa** tidak ikut diekspor; atur lagi di perangkat baru jika perlu.

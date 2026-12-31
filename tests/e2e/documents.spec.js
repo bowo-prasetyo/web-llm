@@ -55,3 +55,29 @@ test("a large text file isn't read at all", async ({ page }) => {
   });
   expect(result).toEqual({ read: false, error: "DocumentTooLongError", length: 100 });
 });
+
+test("a file that isn't a PDF is refused after a look at its start", async ({ page }) => {
+  await start(page);
+  await attach(page, "fake.pdf", Buffer.from("PK not a pdf"));
+  await expect(page.locator(".status-bar")).toContainText("fake.pdf isn't a PDF");
+  await expect(page.locator(".attachment-chip")).toHaveCount(0);
+});
+
+test("on a phone, a large PDF is refused whatever the setting", async ({ page, context }) => {
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, "userAgentData", { get: () => ({ mobile: true }) });
+    localStorage.setItem("webllm-settings", JSON.stringify({ model: "SmolLM2-135M-Instruct-q0f32-MLC", maxFileSizeMB: 200, defaultPersona: "friendly", settingsVersion: 2 }));
+  });
+  await start(page);
+  await page.evaluate(() => {
+    const file = new File([new Uint8Array(51 * 1024 * 1024)], "big.pdf", { type: "application/pdf" });
+    File.prototype.arrayBuffer = () => { throw new Error("must not be read"); };
+    const files = new DataTransfer();
+    files.items.add(file);
+    const input = document.querySelector("input.attach-input");
+    input.files = files.files;
+    input.dispatchEvent(new Event("change"));
+  });
+  await expect(page.locator(".status-bar")).toContainText("big.pdf is too large for this device (51.0 MB)");
+  await expect(page.locator(".status-bar")).toContainText("the maximum is 50 MB");
+});

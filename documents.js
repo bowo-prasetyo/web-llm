@@ -4,6 +4,10 @@
 // The length limit applies while reading, so a file with far more text than
 // the app accepts is given up early instead of filling the memory first
 // (on phones the browser would close the page).
+//
+// PDF.js needs the whole file in memory, whatever is in it (reading it in
+// parts was tried: it asks for every part, and reserves the full size
+// first). So a PDF's size has to be limited before it is read.
 import { MAX_ATTACHMENT_CHARS } from "./attachments.js";
 
 const PDFJS = "./lib/pdfjs-dist@4.4.168/";
@@ -13,6 +17,22 @@ export class DocumentTooLongError extends Error {
     super("The document has more text than the app accepts");
     this.name = "DocumentTooLongError";
   }
+}
+
+export class NotPdfError extends Error {
+  constructor() {
+    super("The file is not a PDF");
+    this.name = "NotPdfError";
+  }
+}
+
+// The largest file (MB) to read: the one chosen in Settings, but no more
+// than this on phones, tablets and computers with little memory.
+export const SMALL_DEVICE_MAX_MB = 50;
+
+export function maxDocumentMB(chosenMB, { mobile = false, tablet = false, memoryGB } = {}) {
+  const small = mobile || tablet || (typeof memoryGB === "number" && memoryGB <= 4);
+  return small ? Math.min(chosenMB, SMALL_DEVICE_MAX_MB) : chosenMB;
 }
 
 let pdfjs = null;
@@ -32,6 +52,9 @@ const isPdf = file => file.type === "application/pdf" || /\.pdf$/i.test(file.nam
 // The document's text, trimmed. Throws DocumentTooLongError past maxChars.
 export async function readDocumentText(file, maxChars = MAX_ATTACHMENT_CHARS) {
   if (isPdf(file)) {
+    // "%PDF-" is near the start of every PDF: look before loading the rest
+    const start = new TextDecoder("latin1").decode(await file.slice(0, 1024).arrayBuffer());
+    if (!start.includes("%PDF-")) throw new NotPdfError();
     const lib = await loadPdfjs();
     return (await pdfText(lib, await file.arrayBuffer(), maxChars)).trim();
   }

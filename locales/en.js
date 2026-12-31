@@ -377,6 +377,7 @@ export default {
     "failed-degenerate-f16":  "⚠ The reply collapsed into repeated words or unreadable output, so it was stopped. This 16-bit (q4f16) model may not run correctly on your GPU; a q4f32 model usually fixes it.",
     "failed-timeout":         "⚠ No reply: the model didn't start answering within the time limit. A smaller model may be faster on this device.",
     "failed-empty":           "⚠ The model returned an empty reply.",
+    "imported-unanswered":    "This question was imported without an answer. Press Retry to ask it.",
     "cut-off-stall":          "Stopped: the model stopped writing for a minute.",
     "cut-off-time":           "Cut off at the 20-minute limit for one reply.",
     "cut-off-max-tokens":     "Cut off at the Max Tokens limit ({max}).",
@@ -426,7 +427,7 @@ export default {
     "chars-thousands":     "{count}k chars",
     "attached":            "📎 {name} attached to this chat",
     "too-large":           "⚠ {name} is too large ({size} MB). Maximum is {max} MB.",
-    "too-long":            "⚠ {name} is too long ({size}k characters). The maximum is {max}k (~200 pages).",
+    "too-long":            "⚠ {name} is too long. The maximum is {max}k characters (~200 pages).",
     "no-text":             "⚠ No text found in {name} (scanned PDFs without a text layer can't be read)",
     "couldnt-read":        "⚠ Couldn't read {name}: {error}",
     "couldnt-save":        "⚠ Couldn't save {name}: {error}",
@@ -455,6 +456,10 @@ export default {
     "imported-skipped":  "✓ Imported {added}, skipped {skipped}",
     "new-sessions":      { one: "{count} new session", other: "{count} new sessions" },
     "duplicates":        { one: "{count} duplicate", other: "{count} duplicates" },
+    "bad-chats":         { one: "{count} damaged chat", other: "{count} damaged chats" },
+    "bad-documents":     { one: "{count} damaged or too long document", other: "{count} damaged or too long documents" },
+    // {error} in backup.import-failed
+    "file-too-large":    "the file is too large (the maximum is {max} MB)",
   },
 
   // Settings page

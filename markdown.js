@@ -4,7 +4,7 @@
 //
 // Uses the pinned globals loaded in index.html: marked (parser),
 // DOMPurify (sanitizer) and hljs (syntax highlighting). If they fail to
-// load (offline, blocked CDN), replies fall back to escaped plain text.
+// load, replies fall back to escaped plain text.
 //
 // Nothing here touches the DOM or window at import time, so worker.js can
 // import stripThinking too.
@@ -108,6 +108,12 @@ function makeParser(highlight) {
       html(token) {
         return escapeHtml(token.text);
       },
+      // An image becomes a link. Loading it would contact its server as
+      // soon as the reply appears, and a document could tell the model to
+      // write part of the chat into the address.
+      image(token) {
+        return `<a href="${escapeHtml(token.href)}">🖼 ${escapeHtml(token.text || token.href)}</a>`;
+      },
     },
   });
   return parser;
@@ -124,6 +130,10 @@ function setupPurify() {
     }
   });
 }
+
+// Elements that load something by themselves. The parser writes none of
+// them; this makes sure none gets through.
+const LOADING_TAGS = ["img", "picture", "source", "video", "audio", "track", "svg", "math", "style", "form"];
 
 const cache = new Map();
 const CACHE_LIMIT = 300;
@@ -144,7 +154,7 @@ export function renderMarkdown(text, { highlight = true } = {}) {
     setupPurify();
     try {
       const raw = (highlight ? parsers.highlighted : parsers.plain).parse(source);
-      html = window.DOMPurify.sanitize(raw, { ADD_ATTR: ["target"] });
+      html = window.DOMPurify.sanitize(raw, { ADD_ATTR: ["target"], FORBID_TAGS: LOADING_TAGS, FORBID_ATTR: ["style", "background"] });
     } catch {
       html = plainHtml(source);
     }

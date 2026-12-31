@@ -17,7 +17,14 @@ What changed in each version of Hearth. The version is shown in
 - Links to Hearth show a preview card (the mark, the name and what Hearth is) in chat apps and on social sites.
 - The bottom of Settings links to [Instruments](https://bowo-prasetyo.github.io/projects/), the page of all Bowo Prasetyo's apps, in every language.
 
+### Security
+- **Images in replies are shown as links.** Before, an image was loaded as soon as the reply appeared, so a malicious document or imported chat could make the browser send part of a chat to another address. The page now also has a policy that blocks loading from, and contacting, any other address.
+- **No code from CDNs.** Vue, WebLLM, PDF.js and the other libraries are now served with the app (`lib/`), unchanged from their npm packages. The program each model runs on, downloaded from GitHub, is checked against a known hash.
+- **Imported chats are checked.** Damaged chats are skipped and counted, and the rest are imported; before, one could make the whole import fail, or be imported and not open. A question without an answer is no longer sent to the model when the imported chat is opened, and an imported document can't replace one of another chat.
+- Text in attached documents is marked for the model as something to read, not to follow. This makes hidden instructions in a document less likely to work, but can't rule them out.
+
 ### Changed
+- A document with too much text is refused as soon as the limit is reached, instead of after reading all of it, which could use up the memory on phones.
 - On computers, Hearth fills the window: the header, status line and message bar span the whole width instead of a narrow strip in the middle, while messages stay in a comfortable reading column (Settings too). The chat list now sits beside the chat from 1024px wide, so it also does on laptops with display scaling (such as 1366px at 125%).
 - Dates in the chat list follow the app's language (in your browser's regional style, such as 7 Nov in a British English browser).
 - Counts read naturally: "Exported 1 session" instead of "1 session(s)".

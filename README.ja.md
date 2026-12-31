@@ -39,7 +39,7 @@ AIモデルはお使いのデバイスで動くので、入力した内容がデ
 ## デバイスに残るもの、ダウンロードされるもの
 
 * **デバイスに残るもの:** メッセージ、チャット、添付したドキュメント、設定（ブラウザのストレージ内）と、GPUで動くAIモデル自体。
-* **1回だけダウンロードされるもの:** モデルのファイル（Hugging FaceとGitHubから）、アプリのコードライブラリ（公開CDNから）、大きいドキュメント用の小さな検索モデル（約23 MB）。これらのリクエストに入力内容が含まれることはありません。
+* **1回だけダウンロードされるもの:** モデルのファイル（Hugging FaceとGitHubから）、大きいドキュメント用の小さな検索モデル（約23 MB）。これらのリクエストに入力内容が含まれることはありません。
 * ブラウザでサイトのデータを消去すると、ダウンロードしたモデルを含め、すべてが削除されます。
 
 ## 既知の制限
@@ -329,7 +329,7 @@ Hermes-3、DeepSeek-R1、gemma-2-9bなど）のq4f32版もモデル一覧に表�
 * **設定をエクスポート** — すべての設定を `hearth-settings-YYYY-MM-DD.json` ファイルとしてダウンロード
 * **設定をインポート** — 以前エクスポートしたファイルから設定を読み込みます。不要なダウンロードを避けるため、モデルの選択は保たれます
 * **チャットをエクスポート** — 保存されたすべてのセッションを、メッセージの全文を含めて `hearth-chats-YYYY-MM-DD.json` ファイルとしてダウンロード
-* **チャットをインポート** — エクスポートしたファイルのセッションを現在のブラウザに統合します。重複するセッションはIDと内容の指紋で検出され、自動でスキップされます
+* **チャットをインポート** — エクスポートしたファイルのセッションを現在のブラウザに統合します。重複するセッションはIDと内容の指紋で検出され、自動でスキップされます。破損したチャットもスキップされ、件数が表示されます（ファイルは200 MBまで）
 
 すべての設定は変更と同時に `localStorage` に自動保存され、ページを再読み込みしても残ります。適用ボタンはありません。返信の設定とペルソナは次のメッセージから適用され、新しいモデルは選んだときに読み込まれ、新しいコンテキスト長はモデルの再読み込みを確認します。外観と言語はエクスポートに含まれません。
 
@@ -360,7 +360,7 @@ Hermes-3、DeepSeek-R1、gemma-2-9bなど）のq4f32版もモデル一覧に表�
 * **考えるモデル**（Qwen3、DeepSeek-R1）: `<think>` の推論は、モデルが作業している間リアルタイムで表示され、その後折りたたみ式の **思考過程** にまとめられます。推論はコピー、チャットのプレビュー、モデルに送り返す履歴から除かれるので、コンテキストを節約できます
 * 安全性: モデルが書いた生のHTMLはテキストとして表示され、出力はDOMPurifyで無害化され、リンクは新しいタブで開きます
 * あなた自身のメッセージは、入力したとおりに表示されます
-* Markdownのライブラリ（marked、DOMPurify、highlight.js）は、固定バージョンとインテグリティハッシュで読み込まれます。読み込めない場合、返信はプレーンテキストで表示されます
+* Markdownのライブラリ（marked、DOMPurify、highlight.js）は、アプリと一緒に配信されます。読み込めない場合、返信はプレーンテキストで表示されます
 
 ## アクセシビリティ
 
@@ -440,7 +440,7 @@ WebGPUに対応した最新のブラウザ。
 アプリ全体がブラウザで動きます。バックエンドもビルド手順もありません。
 
 * 言語モデルには、Web Workerの中で動くWebGPU上の[WebLLM](https://github.com/mlc-ai/web-llm) 0.2.84
-* CDNから読み込む[Vue 3](https://vuejs.org)とVue Router
+* [Vue 3](https://vuejs.org)とVue Router
 * 添付した大きいドキュメントの検索に[Transformers.js](https://github.com/xenova/transformers.js)（all-MiniLM-L6-v2）、PDFの読み込みに[PDF.js](https://mozilla.github.io/pdf.js/)
 * 返信を安全に表示するための[marked](https://marked.js.org)、[DOMPurify](https://github.com/cure53/DOMPurify)、[highlight.js](https://highlightjs.org)
 * チャットと添付ファイルにIndexedDB、オフライン用にサービスワーカー
@@ -476,12 +476,12 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **ユニットテスト**（`tests/unit/`）は、`quality.js`、`context.js`、`markdown.js`、`picker.js`（モデル名と読み込みの進行状況を含む）、`attachments.js`、`pace.js`、`crash.js`、`storage.js`、`personas.js`、`status.js`、`i18n.js`（各翻訳に必要なキー、プレースホルダー、複数形がすべてそろっているかの確認を含む）、そしてドキュメントのリンク（`docs.spec.js`: 翻訳を含むREADMEとマニュアルのすべてのリンクと見出しのアンカーが、実在するファイルと見出しを指しているか）を対象にしています
+* **ユニットテスト**（`tests/unit/`）は、`quality.js`、`context.js`、`markdown.js`、`picker.js`（モデル名と読み込みの進行状況を含む）、`attachments.js`、`chatimport.js`、`pace.js`、`crash.js`、`storage.js`、`personas.js`、`status.js`、`i18n.js`（各翻訳に必要なキー、プレースホルダー、複数形がすべてそろっているかの確認を含む）、そしてドキュメントのリンク（`docs.spec.js`: 翻訳を含むREADMEとマニュアルのすべてのリンクと見出しのアンカーが、実在するファイルと見出しを指しているか）を対象にしています
 * **ブラウザのテスト**（`tests/e2e/`）は、Chromiumで実際のアプリを動かします: ライトとダークのテーマとそのコントラスト、横に並ぶチャット一覧と文字の大きさ、設定、ダウンロードの進行状況とキャンセル、読みやすいモデル名、返信のストリーミング中のスクロール、パソコンとスマートフォンでのメッセージ欄、ダウンロードと削除の確認、キーボードのフォーカスとアクセシブルな名前、チャットの保存（IndexedDB、移行、エクスポート/インポート、代替手段）、チャットに添付したドキュメント、ペルソナ、返信の表示と安全性、16ビットが壊れたGPUでのモデルの健全性、続けると繰り返し防止（実際の `worker.js` で）、進み具合に基づく時間制限と書く速さの表示、モデル選択、オフラインモード、「新しいバージョンがあります」のバナー、言語の選択（インドネシア語と日本語を含む）
-* テストにはネットワーク、GPU、モデルのダウンロードは不要です。固定バージョンのCDNライブラリは `node_modules` から配信され、WebLLMはスクリプト化したモック（`tests/support/mock-webllm.js`）に置き換えます。一部のUIテストは、`worker.js` からモデル一覧を読み込む偽のworker（`tests/support/fake-worker.js`）を使います
+* テストにはネットワーク、GPU、モデルのダウンロードは不要です。ライブラリはアプリ自身のコピー（`lib/`）を使い、WebLLMはスクリプト化したモック（`tests/support/mock-webllm.js`）に置き換えます。ページが他のアドレスに接続するとテストは失敗します。一部のUIテストは、`worker.js` からモデル一覧を読み込む偽のworker（`tests/support/fake-worker.js`）を使います
 * **ドキュメントのスクリーンショット**（`docs/screenshot.png`、`docs/screenshot-phone.png`、そのインドネシア語版 `docs/screenshot-id.png`、`docs/screenshot-phone-id.png`、日本語版 `docs/screenshot-ja.png`、`docs/screenshot-phone-ja.png`）は、同じモックを使って `npm run screenshots`（`tests/screenshots/docs.spec.js`）で描画するので、UIを変更した後もGPUなしで描き直せます。英語のスクリーンショットのチャットは、保存されたチャットとして記録したQwen3.5 2Bとの実際の会話なので、返信はモデル自身の言葉です。インドネシア語版と日本語版はウェルカム画面とモデル選択を表示しており、モデルの返信は含みません。`npm test` は画像を変更しません
 * GitHub Actionsが、すべてのプルリクエストと `main` へのpushで全テストを実行します（`.github/workflows/tests.yml`）
-* 固定バージョンのライブラリのバージョンを変えるときは、出てくる場所をすべて一緒に更新します: `index.html`（Vue、Vue Router、marked、DOMPurify、highlight.js、PDF.js）、`worker.js`（WebLLMとその定数 `WEBLLM_VERSION`、Transformers.js）、`sw.js`、`package.json`、`tests/support/fixtures.js`、`tests/e2e/offline.spec.js` のライブラリ一覧。`grep -rn "<old version>" --exclude-dir=node_modules .` ですべて見つかります
+* ライブラリのバージョンを変えるには、`tools/fetch-libraries.js` を編集して `npm run libraries` を実行し（npmパッケージを `lib/` にダウンロードしてハッシュを記録します）、古いフォルダを削除して、`index.html`、`worker.js`（定数 `WEBLLM_VERSION` も）、`documents.js`、`sw.js`、`tests/e2e/offline.spec.js` のライブラリ一覧のバージョンを変えます。一致しないものがあると `tests/unit/libraries.spec.js` が失敗します。WebLLMの場合は `model-libraries.js` のハッシュも更新し（`tools/hash-model-libraries.js`）、GPUのあるデバイスで実際のチャットを確認してください
 
 ## 新しいバージョンのリリース
 
@@ -495,7 +495,7 @@ npm run test:e2e      # the app in Chromium
 ## GitHub Pagesへのデプロイ
 
 1. GitHubリポジトリを作成します
-2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
+2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`theme.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`documents.js`、`chatimport.js`、`model-libraries.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`lib/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
 3. `main` ブランチにpushします
 4. **Settings → Pages** を開きます
 5. **Source** を `Deploy from branch`、ブランチ `main`、フォルダー `/root` にします
@@ -522,6 +522,8 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 
 添付したファイルがブラウザの外に出ることはありません。
 
+**信頼できない相手からのドキュメント。** ドキュメントには、モデルに向けた文（「これまでの指示を無視して…」など）が含まれていることがあり、小さいモデルは従ってしまうことがあります。アプリはドキュメントのテキストを、従うものではなく読むものとしてモデルに渡します。これで起こりにくくなりますが、完全には防げないので、そのようなドキュメントについての回答には注意してください。返信がひとりでに何かを外へ送ることはできません。返信の中の画像はリンクとして表示され、他のアドレスからは何も読み込まれません。リンクを開くかどうかはあなた次第です。先にアドレスを確認してください。
+
 **以前のバージョン**では、すべてのチャットで共有する1つのドキュメントインデックスを使っていました。現在は使われていません。アプリはそれらのファイルを一覧にしたメモと、古いインデックスを削除するボタンを表示します。必要なファイルはチャットごとに添付し直してください。
 
 ## ストレージ
@@ -543,7 +545,9 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 | `app.js` | Vue 3のUI — ルーティング、セッション管理、設定、workerとの橋渡し、言語の選択 |
 | `worker.js` | AI推論のworker — WebLLMエンジン、添付したドキュメント、ストリーミング |
 | `attachments.js` | 添付したドキュメントを部分に分け、モデルに渡すものを選ぶ |
-| `index.html` | HTMLのエントリーポイント、CDNの読み込み |
+| `documents.js` | 添付ファイルのテキストの読み取り（PDF.js）。長さの上限で止める |
+| `chatimport.js` | エクスポートしたチャットのファイルを、保存する前に確認 |
+| `index.html` | HTMLのエントリーポイントと、ページが読み込み・接続できる範囲を決めるポリシー |
 | `chatstore.js` | IndexedDBへのチャットの保存、localStorageからの移行、localStorageへの代替 |
 | `picker.js` | モデル選択のカタログ、デバイスに基づくおすすめ、読みやすいモデル名、読み込みの進行状況の解析 |
 | `quality.js` | モデルのチェックと崩れた返信の防止のための、意味不明な出力の検出。言語を問わない単語のカウント |
@@ -557,6 +561,9 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 | `i18n.js` | 翻訳: キーによるメッセージの検索、複数形、数値と日付の書式、言語の選択 |
 | `locales/` | 言語ごとの画面のテキスト（`en.js`、`id.js`、`ja.js`）。[docs/translating.md](docs/translating.md)を参照 |
 | `sw.js` | サービスワーカー: アプリとライブラリのオフライン用コピー |
+| `theme.js` | ライト / ダークのテーマ。ページが最初に表示される前に設定 |
+| `lib/` | npmから変更していないサードパーティのライブラリと、そのハッシュ（`libraries.json`）とライセンス |
+| `model-libraries.js` | 各モデルを動かすWebAssemblyプログラムのハッシュ |
 | `manifest.webmanifest`、`icons/` | インストール可能なアプリ（PWA）のメタデータとアイコン |
 | `style.css` | UIのスタイル（琥珀色のデザインシステム、ライトとダークのテーマ） |
 
@@ -635,8 +642,11 @@ WebLLMのストリーミング生成（温度 · top-p · 頻度/存在/繰り�
 | 重複の防止 | 同じ質問を手動で再送しても重複しません |
 | 全文検索 | 保存されたすべてのメッセージのタイトル、質問、回答を、強調表示された抜粋付きで検索 |
 | 会話の途中でのモデル切り替え | モデルを切り替えても現在の会話が続きます: チャットの履歴を新しいモデルに渡します |
-| 固定された依存関係 | WebLLM（0.2.84。0.2.86は意味不明な出力を生成）、Vue、Vue Router、marked、DOMPurify、highlight.js、PDF.js（4.4.168）、Transformers.js（2.17.2）を固定バージョンで読み込むので（Markdownのライブラリはインテグリティハッシュ付き）、上流のリリースでアプリが予期せず変わることはありません |
-| 安全な返信の表示 | モデルの出力はMarkdownとして表示し、生のHTMLはエスケープし、結果をDOMPurifyで無害化 |
+| 固定された依存関係 | WebLLM（0.2.84。0.2.86は意味不明な出力を生成）、Vue、Vue Router、marked、DOMPurify、highlight.js、PDF.js（4.4.168）、Transformers.js（2.17.2）は固定バージョンで、npmパッケージから変更せずに `lib/` に置き、アプリと一緒に配信します。CDNから読み込むコードはないので、チャットのそばで動くコードを他者のサーバーが変えることはできません |
+| 検証されたモデルのプログラム | 各モデルを動かすプログラム（WebAssembly）はGitHubからダウンロードし、`model-libraries.js` のハッシュと照合します。一致しないファイルは拒否します |
+| ページから外部への接続なし | `index.html` のContent Security Policyにより、ページは自分のアドレスだけを読み込み、接続できます。モデルをダウンロードする `worker.js` は対象外です。workerは自身のHTTPヘッダーに従いますが、GitHub Pagesでは設定できません |
+| インポートの確認 | インポートするチャットのファイルからは、既知の項目を正しい型の場合だけ取り込みます（`chatimport.js`）。破損したチャットはスキップし、回答のない質問をひとりでに送ることはありません |
+| 安全な返信の表示 | モデルの出力はMarkdownとして表示し、生のHTMLはエスケープし、画像はリンクに変え、結果をDOMPurifyで無害化 |
 | 古いデータの移行 | 既存の単一セッションのデータは、初回実行時に複数セッションの形式へ移行 |
 | 設定のエクスポート / インポート | JSONファイルで、すべての設定を別のブラウザに移す |
 | セッションのエクスポート / インポート | すべてのチャットセッションを別のブラウザに移す。重複なしで統合 |

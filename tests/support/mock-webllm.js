@@ -1,4 +1,4 @@
-// Scripted stand-in for WebLLM, routed in place of the jsDelivr import so
+// Scripted stand-in for WebLLM, routed in place of the copy in lib/ so
 // the real worker.js runs without a GPU or model downloads.
 // CreateMLCEngine returns an engine whose reply depends on the last user
 // message. Every engine creation and request is reported to the page over
@@ -58,6 +58,8 @@ function script(lastUser) {
   if (lastUser === "boom") return { text: "Partial text before the crash.", finish: "stop", throwAfter: true };
   return { text: "Echo: " + lastUser, finish: "stop" };
 }
+
+export const prebuiltAppConfig = { model_list: [] };
 
 export async function CreateMLCEngine(model, engineConfig, chatOpts) {
   if (storageFull) throw new Error("Quota exceeded.");

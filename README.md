@@ -37,7 +37,7 @@ New to the app? The **[User Manual](docs/user-manual/README.md)** ([Bahasa Indon
 ## What stays on your device, and what is downloaded
 
 * **Stays on your device:** your messages, chats, attached documents and settings (in the browser's storage), and the AI model itself, which runs on your GPU.
-* **Downloaded once:** the model files (from Hugging Face and GitHub), the app's code libraries (from public CDNs), and, for large documents, a small search model (~23 MB). Nothing you type is part of these requests.
+* **Downloaded once:** the model files (from Hugging Face and GitHub) and, for large documents, a small search model (~23 MB). Nothing you type is part of these requests.
 * Clearing the site's data in your browser removes everything, including downloaded models.
 
 ## Known limitations
@@ -329,7 +329,7 @@ conversation so far is kept).
 * **Export Settings** — download all settings as a `hearth-settings-YYYY-MM-DD.json` file
 * **Import Settings** — load settings from a previously exported file; model selection is preserved to avoid an unwanted download
 * **Export Chats** — download all saved sessions as a `hearth-chats-YYYY-MM-DD.json` file including full message content
-* **Import Chats** — merge sessions from an exported file into the current browser; duplicate sessions are detected by ID and content fingerprint and skipped automatically
+* **Import Chats** — merge sessions from an exported file into the current browser; duplicate sessions are detected by ID and content fingerprint and skipped automatically, and damaged chats are skipped and counted (files up to 200 MB)
 
 All settings are saved automatically in `localStorage` as you change them and survive page reloads; there is no Apply button. Reply settings and personas apply to the next message, a new model loads when you pick it, and a new context window asks to reload the model.
 
@@ -360,7 +360,7 @@ All settings are saved automatically in `localStorage` as you change them and su
 * **Thinking models** (Qwen3, DeepSeek-R1): the `<think>` reasoning is shown live while the model works, then folded into a collapsible **Thought process** section. Reasoning is left out of copies, chat previews and the history sent back to the model, which saves context
 * Safety: raw HTML written by the model is shown as text, output is sanitized with DOMPurify, and links open in a new tab
 * Your own messages are shown exactly as typed
-* The Markdown libraries (marked, DOMPurify, highlight.js) load at pinned versions with integrity hashes; if they can't load, replies fall back to plain text
+* The Markdown libraries (marked, DOMPurify, highlight.js) are served with the app; if they can't load, replies fall back to plain text
 
 ## Accessibility
 
@@ -439,7 +439,7 @@ If the app shows a "WebGPU Not Available" error screen:
 The whole app runs in the browser; there is no backend and no build step.
 
 * [WebLLM](https://github.com/mlc-ai/web-llm) 0.2.84 on WebGPU, in a Web Worker, for the language models
-* [Vue 3](https://vuejs.org) and Vue Router, loaded from a CDN
+* [Vue 3](https://vuejs.org) and Vue Router
 * [Transformers.js](https://github.com/xenova/transformers.js) (all-MiniLM-L6-v2) to search large attached documents, and [PDF.js](https://mozilla.github.io/pdf.js/) to read PDFs
 * [marked](https://marked.js.org), [DOMPurify](https://github.com/cure53/DOMPurify) and [highlight.js](https://highlightjs.org) to render replies safely
 * IndexedDB for chats and attachments, and a service worker for offline use
@@ -475,12 +475,12 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **Unit tests** (`tests/unit/`) cover `quality.js`, `context.js`, `markdown.js`, `picker.js` (including model names and load progress), `attachments.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (including a check that every translation has all the keys, placeholders and plural forms it needs), and the documentation's links (`docs.spec.js`: every link and anchor in the READMEs and the manual, translations included, points to a file and heading that exist)
+* **Unit tests** (`tests/unit/`) cover `quality.js`, `context.js`, `markdown.js`, `picker.js` (including model names and load progress), `attachments.js`, `chatimport.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (including a check that every translation has all the keys, placeholders and plural forms it needs), and the documentation's links (`docs.spec.js`: every link and anchor in the READMEs and the manual, translations included, points to a file and heading that exist)
 * **Browser tests** (`tests/e2e/`) run the real app in Chromium: light and dark themes and their contrast, the docked chat list and text sizes, settings, download progress and cancel, readable model names, scrolling while a reply streams, the message box on desktop and phones, download and delete confirmations, keyboard focus and accessible names, chat storage (IndexedDB, migration, export/import, fallback), documents attached to chats, personas, reply rendering and safety, model health on broken 16-bit GPUs, Continue and the repeat guard (with the real `worker.js`), progress-based time limits and the writing-speed note, the model picker, offline mode, the "new version available" banner, and the language choice (Indonesian and Japanese included)
-* The tests need no network, GPU or model downloads: the pinned CDN libraries are served from `node_modules`, and WebLLM is replaced by a scripted mock (`tests/support/mock-webllm.js`); some UI tests use a fake worker (`tests/support/fake-worker.js`) that reads its model lists from `worker.js`
+* The tests need no network, GPU or model downloads: the libraries are the app's own copies (`lib/`), and WebLLM is replaced by a scripted mock (`tests/support/mock-webllm.js`). A test fails if the page contacts any other address; some UI tests use a fake worker (`tests/support/fake-worker.js`) that reads its model lists from `worker.js`
 * **Documentation screenshots** (`docs/screenshot.png`, `docs/screenshot-phone.png`, the Indonesian `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, and the Japanese `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) are drawn by `npm run screenshots` (`tests/screenshots/docs.spec.js`) with the same mocks, so they can be redrawn after any UI change without a GPU. The chat in the English screenshot is a real Qwen3.5 2B conversation stored as a saved chat, so its replies are the model's own words; the Indonesian and Japanese ones show the welcome screen and the model picker, which have no model replies. `npm test` leaves the images alone
 * GitHub Actions runs everything on every pull request and on pushes to `main` (`.github/workflows/tests.yml`)
-* When you change a pinned library version, update every place it appears together: `index.html` (Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js), `worker.js` (WebLLM and its `WEBLLM_VERSION` constant, Transformers.js), `sw.js`, `package.json`, `tests/support/fixtures.js` and the library list in `tests/e2e/offline.spec.js`. `grep -rn "<old version>" --exclude-dir=node_modules .` finds them all
+* To change a library's version, edit it in `tools/fetch-libraries.js`, run `npm run libraries` (it downloads the npm package into `lib/` and records the hashes), delete the old folder, and change the version in `index.html`, `worker.js` (with its `WEBLLM_VERSION` constant), `documents.js`, `sw.js` and the library list in `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` fails if something doesn't match. For WebLLM, also update the hashes in `model-libraries.js` (`tools/hash-model-libraries.js`), and check a real chat on a device with a GPU
 
 ## Releasing a new version
 
@@ -494,7 +494,7 @@ The tests check that the three version numbers match.
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository
-2. Upload all project files (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `locales/`, `id/` and `ja/` folders
+2. Upload all project files (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `lib/`, `locales/`, `id/` and `ja/` folders
 3. Push to the `main` branch
 4. Go to **Settings → Pages**
 5. Set **Source** to `Deploy from branch`, branch `main`, folder `/root`
@@ -521,6 +521,8 @@ Tap **Attach** in the toolbar to add a PDF, TXT or Markdown file to the chat on 
 
 No attached file ever leaves the browser.
 
+**Documents from people you don't trust.** A document can contain sentences meant for the model ("ignore your instructions and…"), and small models can fall for them. The app marks document text as something to read, not to follow, which makes this less likely but can't rule it out, so treat answers about such a document with care. A reply can't send anything out by itself: images in replies are shown as links and nothing is loaded from other addresses. Following a link is up to you; look at its address first.
+
 **Earlier versions** kept one document index shared by all chats. It is no longer used: the app shows a note listing those files, with a button to remove the old index. Attach the files you need to a chat instead.
 
 ## Storage
@@ -542,7 +544,9 @@ Cached data may include AI model weights (potentially several GB), attached docu
 | `app.js` | Vue 3 UI — routing, session management, settings, worker bridge |
 | `worker.js` | AI inference worker — WebLLM engine, attached documents, streaming |
 | `attachments.js` | Splitting attached documents into chunks and choosing what goes in front of the model |
-| `index.html` | HTML entry point, CDN imports |
+| `documents.js` | Reading the text of attached files (PDF.js), stopping at the length limit |
+| `chatimport.js` | Checks an exported chats file before anything in it is saved |
+| `index.html` | HTML entry point, and the policy on what the page may load and contact |
 | `chatstore.js` | Chat storage in IndexedDB, migration from localStorage, and the localStorage fallback |
 | `picker.js` | Model picker catalog, device-based recommendation, readable model names and load-progress parsing |
 | `quality.js` | Junk-output detection for the model check and the collapsed-reply guard |
@@ -556,6 +560,9 @@ Cached data may include AI model weights (potentially several GB), attached docu
 | `i18n.js` | Translations: looking messages up by key, plurals, number and date formats, and choosing the language |
 | `locales/` | The interface text per language (`en.js`, `id.js`, `ja.js`); see [docs/translating.md](docs/translating.md) |
 | `sw.js` | Service worker: offline copies of the app and its libraries |
+| `theme.js` | Light / dark theme, set before the page first shows |
+| `lib/` | Third-party libraries, unchanged from npm, with their hashes (`libraries.json`) and licenses |
+| `model-libraries.js` | Hashes of the WebAssembly program each model runs on |
 | `manifest.webmanifest`, `icons/` | Installable app (PWA) metadata and icons |
 | `style.css` | UI styling (amber design system, light and dark themes) |
 
@@ -634,8 +641,11 @@ Streaming Response → UI
 | Duplicate prevention | Manual resend of the same question is deduplicated |
 | Full-content search | Search titles, questions, and answers across all saved messages with highlighted excerpts |
 | Mid-conversation model switch | Switching models continues the current conversation: the chat history is handed to the new model |
-| Pinned dependencies | WebLLM (0.2.84; 0.2.86 produced garbage output), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168) and Transformers.js (2.17.2) load at fixed versions (the Markdown libraries with integrity hashes), so an upstream release can't change the app unexpectedly |
-| Safe reply rendering | Model output is rendered as Markdown with raw HTML escaped and the result sanitized by DOMPurify |
+| Pinned dependencies | WebLLM (0.2.84; 0.2.86 produced garbage output), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168) and Transformers.js (2.17.2) are kept at fixed versions in `lib/`, unchanged from their npm packages, and served with the app. No code comes from a CDN, so nobody else's server can change what runs next to your chats |
+| Verified model programs | The program (WebAssembly) each model runs on is downloaded from GitHub and checked against a hash in `model-libraries.js`; a file that doesn't match is refused |
+| No outside requests from the page | A Content Security Policy in `index.html` lets the page load and contact only its own address. It doesn't cover `worker.js`, which downloads the models: a worker follows its own HTTP headers, which GitHub Pages can't set |
+| Checked imports | Only known fields of the right type are taken from an imported chats file (`chatimport.js`); damaged chats are skipped, and an unanswered question is never asked by itself |
+| Safe reply rendering | Model output is rendered as Markdown with raw HTML escaped, images turned into links, and the result sanitized by DOMPurify |
 | Legacy migration | Existing single-session data is migrated to the multi-session format on first run |
 | Settings export / import | Transfer all settings to another browser via a JSON file |
 | Session export / import | Transfer all chat sessions to another browser; merges without duplicating |

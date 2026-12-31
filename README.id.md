@@ -39,7 +39,7 @@ Baru memakai aplikasi ini? **[Panduan Pengguna](docs/user-manual/id/README.md)**
 ## Apa yang tetap di perangkat Anda, dan apa yang diunduh
 
 * **Tetap di perangkat Anda:** pesan, chat, dokumen terlampir, dan setelan Anda (di penyimpanan browser), serta model AI itu sendiri, yang berjalan di GPU Anda.
-* **Diunduh sekali:** file model (dari Hugging Face dan GitHub), pustaka kode aplikasi (dari CDN publik), dan, untuk dokumen besar, model pencarian kecil (~23 MB). Tidak ada yang Anda ketik yang menjadi bagian dari permintaan ini.
+* **Diunduh sekali:** file model (dari Hugging Face dan GitHub) dan, untuk dokumen besar, model pencarian kecil (~23 MB). Tidak ada yang Anda ketik yang menjadi bagian dari permintaan ini.
 * Menghapus data situs di browser Anda menghapus semuanya, termasuk model yang sudah diunduh.
 
 ## Keterbatasan yang diketahui
@@ -333,7 +333,7 @@ sejauh ini tetap disimpan).
 * **Ekspor Setelan** — unduh semua setelan sebagai file `hearth-settings-YYYY-MM-DD.json`
 * **Impor Setelan** — muat setelan dari file hasil ekspor; pilihan model dipertahankan agar tidak memicu unduhan yang tidak diinginkan
 * **Ekspor Chat** — unduh semua sesi tersimpan sebagai file `hearth-chats-YYYY-MM-DD.json`, termasuk isi pesan lengkap
-* **Impor Chat** — gabungkan sesi dari file hasil ekspor ke browser saat ini; sesi duplikat dikenali dari ID dan sidik isi, lalu dilewati otomatis
+* **Impor Chat** — gabungkan sesi dari file hasil ekspor ke browser saat ini; sesi duplikat dikenali dari ID dan sidik isi, lalu dilewati otomatis, dan chat yang rusak dilewati serta dihitung (file sampai 200 MB)
 
 Semua setelan disimpan otomatis di `localStorage` saat Anda mengubahnya dan tetap ada setelah halaman dimuat ulang; tidak ada tombol Terapkan. Setelan balasan dan persona berlaku pada pesan berikutnya, model baru dimuat saat Anda memilihnya, dan jendela konteks yang baru meminta model dimuat ulang. Tampilan dan bahasa tidak ikut diekspor.
 
@@ -364,7 +364,7 @@ Semua setelan disimpan otomatis di `localStorage` saat Anda mengubahnya dan teta
 * **Model yang berpikir** (Qwen3, DeepSeek-R1): penalaran `<think>` ditampilkan langsung saat model bekerja, lalu dilipat ke bagian **Proses berpikir** yang bisa dibuka. Penalaran tidak ikut disalin, tidak masuk cuplikan chat, dan tidak masuk riwayat yang dikirim kembali ke model, sehingga menghemat konteks
 * Keamanan: HTML mentah yang ditulis model ditampilkan sebagai teks, keluaran dibersihkan dengan DOMPurify, dan tautan terbuka di tab baru
 * Pesan Anda sendiri ditampilkan persis seperti yang diketik
-* Pustaka Markdown (marked, DOMPurify, highlight.js) dimuat dengan versi tetap dan hash integritas; jika gagal dimuat, balasan ditampilkan sebagai teks biasa
+* Pustaka Markdown (marked, DOMPurify, highlight.js) disajikan bersama aplikasi; jika gagal dimuat, balasan ditampilkan sebagai teks biasa
 
 ## Aksesibilitas
 
@@ -444,7 +444,7 @@ Jika aplikasi menampilkan layar kesalahan "WebGPU Tidak Tersedia":
 Seluruh aplikasi berjalan di browser; tidak ada backend dan tidak ada langkah build.
 
 * [WebLLM](https://github.com/mlc-ai/web-llm) 0.2.84 di atas WebGPU, dalam Web Worker, untuk model bahasa
-* [Vue 3](https://vuejs.org) dan Vue Router, dimuat dari CDN
+* [Vue 3](https://vuejs.org) dan Vue Router
 * [Transformers.js](https://github.com/xenova/transformers.js) (all-MiniLM-L6-v2) untuk mencari dokumen besar yang dilampirkan, dan [PDF.js](https://mozilla.github.io/pdf.js/) untuk membaca PDF
 * [marked](https://marked.js.org), [DOMPurify](https://github.com/cure53/DOMPurify), dan [highlight.js](https://highlightjs.org) untuk menampilkan balasan dengan aman
 * IndexedDB untuk chat dan lampiran, dan service worker untuk pemakaian offline
@@ -480,12 +480,12 @@ npm run test:unit     # pure modules only, no browser
 npm run test:e2e      # the app in Chromium
 ```
 
-* **Uji unit** (`tests/unit/`) mencakup `quality.js`, `context.js`, `markdown.js`, `picker.js` (termasuk nama model dan kemajuan pemuatan), `attachments.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (termasuk pemeriksaan bahwa setiap terjemahan punya semua kunci, placeholder, dan bentuk jamak yang diperlukan), dan tautan di dokumentasi (`docs.spec.js`: setiap tautan dan jangkar di README dan panduan, termasuk terjemahannya, mengarah ke file dan judul yang ada)
+* **Uji unit** (`tests/unit/`) mencakup `quality.js`, `context.js`, `markdown.js`, `picker.js` (termasuk nama model dan kemajuan pemuatan), `attachments.js`, `chatimport.js`, `pace.js`, `crash.js`, `storage.js`, `personas.js`, `status.js`, `i18n.js` (termasuk pemeriksaan bahwa setiap terjemahan punya semua kunci, placeholder, dan bentuk jamak yang diperlukan), dan tautan di dokumentasi (`docs.spec.js`: setiap tautan dan jangkar di README dan panduan, termasuk terjemahannya, mengarah ke file dan judul yang ada)
 * **Uji browser** (`tests/e2e/`) menjalankan aplikasi sungguhan di Chromium: tema terang dan gelap beserta kontrasnya, daftar chat yang menempel dan ukuran teks, setelan, kemajuan dan pembatalan unduhan, nama model yang mudah dibaca, menggulir selama balasan mengalir, kotak pesan di desktop dan ponsel, konfirmasi unduhan dan penghapusan, fokus keyboard dan nama yang bisa dibaca aplikasi bantu, penyimpanan chat (IndexedDB, migrasi, ekspor/impor, cadangan), dokumen yang dilampirkan ke chat, persona, tampilan dan keamanan balasan, kesehatan model pada GPU 16-bit yang rusak, Lanjutkan dan penjaga pengulangan (dengan `worker.js` sungguhan), batas waktu berbasis kemajuan dan catatan kecepatan menulis, pemilih model, mode offline, spanduk "versi baru tersedia", dan pilihan bahasa (termasuk bahasa Indonesia dan bahasa Jepang)
-* Pengujian tidak memerlukan jaringan, GPU, atau unduhan model: pustaka CDN dengan versi tetap disajikan dari `node_modules`, dan WebLLM diganti dengan tiruan berskrip (`tests/support/mock-webllm.js`); sebagian uji antarmuka memakai worker palsu (`tests/support/fake-worker.js`) yang membaca daftar modelnya dari `worker.js`
+* Pengujian tidak memerlukan jaringan, GPU, atau unduhan model: pustakanya adalah salinan milik aplikasi (`lib/`), dan WebLLM diganti dengan tiruan berskrip (`tests/support/mock-webllm.js`). Pengujian gagal jika halaman menghubungi alamat lain; sebagian uji antarmuka memakai worker palsu (`tests/support/fake-worker.js`) yang membaca daftar modelnya dari `worker.js`
 * **Tangkapan layar dokumentasi** (`docs/screenshot.png`, `docs/screenshot-phone.png`, versi bahasa Indonesianya `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, dan versi bahasa Jepangnya `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) digambar oleh `npm run screenshots` (`tests/screenshots/docs.spec.js`) dengan tiruan yang sama, jadi bisa digambar ulang setelah perubahan antarmuka apa pun tanpa GPU. Chat yang ditampilkan di tangkapan layar bahasa Inggris adalah percakapan sungguhan dengan Qwen3.5 2B yang disimpan sebagai chat, jadi balasannya adalah kata-kata model itu sendiri; tangkapan layar bahasa Indonesia dan bahasa Jepang menampilkan layar pembuka dan pemilih model, yang tidak berisi balasan model. `npm test` tidak menyentuh gambar-gambar ini
 * GitHub Actions menjalankan semuanya pada setiap pull request dan setiap push ke `main` (`.github/workflows/tests.yml`)
-* Saat Anda mengubah versi pustaka yang tetap, perbarui setiap tempat versi itu muncul sekaligus: `index.html` (Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js), `worker.js` (WebLLM dan konstanta `WEBLLM_VERSION`-nya, Transformers.js), `sw.js`, `package.json`, `tests/support/fixtures.js`, dan daftar pustaka di `tests/e2e/offline.spec.js`. `grep -rn "<old version>" --exclude-dir=node_modules .` menemukan semuanya
+* Untuk mengubah versi sebuah pustaka, ubah di `tools/fetch-libraries.js`, jalankan `npm run libraries` (mengunduh paket npm ke `lib/` dan mencatat hash-nya), hapus folder lama, lalu ubah versinya di `index.html`, `worker.js` (beserta konstanta `WEBLLM_VERSION`-nya), `documents.js`, `sw.js`, dan daftar pustaka di `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` gagal jika ada yang tidak cocok. Untuk WebLLM, perbarui juga hash di `model-libraries.js` (`tools/hash-model-libraries.js`), dan coba chat sungguhan di perangkat dengan GPU
 
 ## Merilis versi baru
 
@@ -499,7 +499,7 @@ Pengujian memeriksa bahwa ketiga nomor versi itu sama.
 ## Deploy ke GitHub Pages
 
 1. Buat repositori GitHub
-2. Unggah semua file proyek (`index.html`, `app.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `locales/`, `id/`, dan `ja/`
+2. Unggah semua file proyek (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `lib/`, `locales/`, `id/`, dan `ja/`
 3. Push ke branch `main`
 4. Buka **Settings → Pages**
 5. Atur **Source** ke `Deploy from branch`, branch `main`, folder `/root`
@@ -526,6 +526,8 @@ Ketuk **Lampirkan** di bilah alat untuk menambahkan file PDF, TXT, atau Markdown
 
 Tidak ada file lampiran yang pernah meninggalkan browser.
 
+**Dokumen dari orang yang tidak Anda percayai.** Sebuah dokumen bisa berisi kalimat yang ditujukan kepada model ("abaikan instruksi Anda dan…"), dan model kecil bisa terkecoh. Aplikasi menandai teks dokumen sebagai bacaan, bukan perintah. Ini mengurangi kemungkinannya tetapi tidak bisa meniadakannya, jadi berhati-hatilah dengan jawaban tentang dokumen seperti itu. Balasan tidak bisa mengirim apa pun ke luar dengan sendirinya: gambar dalam balasan ditampilkan sebagai tautan dan tidak ada yang dimuat dari alamat lain. Membuka tautan adalah pilihan Anda; periksa dulu alamatnya.
+
 **Versi sebelumnya** menyimpan satu indeks dokumen yang dipakai bersama oleh semua chat. Indeks itu tidak lagi digunakan: aplikasi menampilkan catatan yang mencantumkan file-file itu, dengan tombol untuk menghapus indeks lama. Sebagai gantinya, lampirkan file yang Anda perlukan ke sebuah chat.
 
 ## Penyimpanan
@@ -547,7 +549,9 @@ Data yang di-cache bisa mencakup bobot model AI (bisa beberapa GB), dokumen terl
 | `app.js` | Antarmuka Vue 3 — routing, pengelolaan sesi, setelan, jembatan ke worker, pilihan bahasa |
 | `worker.js` | Worker inferensi AI — mesin WebLLM, dokumen terlampir, streaming |
 | `attachments.js` | Memecah dokumen terlampir menjadi potongan dan memilih apa yang diberikan kepada model |
-| `index.html` | Titik masuk HTML, impor CDN |
+| `documents.js` | Membaca teks file lampiran (PDF.js), berhenti di batas panjang |
+| `chatimport.js` | Memeriksa file chat hasil ekspor sebelum isinya disimpan |
+| `index.html` | Titik masuk HTML, dan kebijakan tentang apa yang boleh dimuat dan dihubungi halaman |
 | `chatstore.js` | Penyimpanan chat di IndexedDB, migrasi dari localStorage, dan cadangan localStorage |
 | `picker.js` | Katalog pemilih model, rekomendasi berdasarkan perangkat, nama model yang mudah dibaca, dan penguraian kemajuan pemuatan |
 | `quality.js` | Deteksi keluaran sampah untuk pemeriksaan model dan penjaga balasan yang rusak |
@@ -561,6 +565,9 @@ Data yang di-cache bisa mencakup bobot model AI (bisa beberapa GB), dokumen terl
 | `i18n.js` | Terjemahan: mencari pesan per kunci, bentuk jamak, format angka dan tanggal, dan memilih bahasa |
 | `locales/` | Teks antarmuka per bahasa (`en.js`, `id.js`, `ja.js`); lihat [docs/translating.md](docs/translating.md) |
 | `sw.js` | Service worker: salinan offline aplikasi dan pustakanya |
+| `theme.js` | Tema terang / gelap, diatur sebelum halaman pertama kali tampil |
+| `lib/` | Pustaka pihak ketiga, tanpa perubahan dari npm, beserta hash (`libraries.json`) dan lisensinya |
+| `model-libraries.js` | Hash program WebAssembly yang menjalankan setiap model |
 | `manifest.webmanifest`, `icons/` | Metadata dan ikon aplikasi yang bisa dipasang (PWA) |
 | `style.css` | Gaya antarmuka (sistem desain amber, tema terang dan gelap) |
 
@@ -639,8 +646,11 @@ Balasan yang mengalir → antarmuka
 | Pencegahan duplikat | Pengiriman ulang manual untuk pertanyaan yang sama tidak diduplikasi |
 | Pencarian isi lengkap | Mencari judul, pertanyaan, dan jawaban di semua pesan tersimpan dengan kutipan yang disorot |
 | Berganti model di tengah percakapan | Berganti model melanjutkan percakapan saat ini: riwayat chat diberikan kepada model baru |
-| Dependensi dengan versi tetap | WebLLM (0.2.84; 0.2.86 menghasilkan keluaran sampah), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168), dan Transformers.js (2.17.2) dimuat dengan versi tetap (pustaka Markdown dengan hash integritas), sehingga rilis dari hulu tidak bisa mengubah aplikasi secara tak terduga |
-| Tampilan balasan yang aman | Keluaran model ditampilkan sebagai Markdown dengan HTML mentah di-escape dan hasilnya dibersihkan oleh DOMPurify |
+| Dependensi dengan versi tetap | WebLLM (0.2.84; 0.2.86 menghasilkan keluaran sampah), Vue, Vue Router, marked, DOMPurify, highlight.js, PDF.js (4.4.168), dan Transformers.js (2.17.2) disimpan dengan versi tetap di `lib/`, tanpa perubahan dari paket npm-nya, dan disajikan bersama aplikasi. Tidak ada kode yang berasal dari CDN, sehingga server pihak lain tidak bisa mengubah apa yang berjalan di samping chat Anda |
+| Program model yang diverifikasi | Program (WebAssembly) yang menjalankan setiap model diunduh dari GitHub dan dicocokkan dengan hash di `model-libraries.js`; file yang tidak cocok ditolak |
+| Tidak ada permintaan ke luar dari halaman | Content Security Policy di `index.html` hanya mengizinkan halaman memuat dan menghubungi alamatnya sendiri. Kebijakan ini tidak mencakup `worker.js`, yang mengunduh model: worker mengikuti header HTTP-nya sendiri, yang tidak bisa diatur di GitHub Pages |
+| Impor yang diperiksa | Hanya kolom yang dikenal dengan tipe yang benar yang diambil dari file chat yang diimpor (`chatimport.js`); chat yang rusak dilewati, dan pertanyaan yang belum terjawab tidak pernah ditanyakan dengan sendirinya |
+| Tampilan balasan yang aman | Keluaran model ditampilkan sebagai Markdown dengan HTML mentah di-escape, gambar diubah menjadi tautan, dan hasilnya dibersihkan oleh DOMPurify |
 | Migrasi data lama | Data sesi tunggal yang sudah ada dimigrasikan ke format banyak sesi saat pertama kali dijalankan |
 | Ekspor / impor setelan | Memindahkan semua setelan ke browser lain lewat file JSON |
 | Ekspor / impor sesi | Memindahkan semua sesi chat ke browser lain; digabungkan tanpa duplikasi |

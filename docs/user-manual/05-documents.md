@@ -67,4 +67,6 @@ If you used an earlier version of the app, you may see a note saying documents y
 
 Attached files are read and searched entirely on your device. They're stored in your browser together with the chat and are never uploaded anywhere.
 
+> **Important:** Be careful with documents from people you don't trust. A document can contain hidden instructions meant for the assistant, which can lead to wrong or misleading answers. Check where a link in such an answer goes before you open it.
+
 [← Personas](04-personas.md) · [Manual home](README.md) · [Next: Choosing a model →](06-models.md)

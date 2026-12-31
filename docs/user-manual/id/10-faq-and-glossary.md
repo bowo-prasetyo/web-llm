@@ -10,7 +10,7 @@
 Ya. Model AI berjalan di perangkat Anda sendiri. Pesan, chat, dokumen, dan setelan Anda hanya disimpan di browser Anda dan tidak pernah dikirim ke server. Tidak ada akun dan tidak ada pelacakan atas apa yang Anda ketik.
 
 **Lalu apa yang diunduh aplikasi?**
-Hanya yang diperlukan untuk berjalan: aplikasi itu sendiri, file model AI (dari Hugging Face dan GitHub), beberapa pustaka kode, font, dan, untuk dokumen besar, alat bantu pencarian kecil. Tidak satu pun permintaan itu berisi apa yang Anda ketik.
+Hanya yang diperlukan untuk berjalan: aplikasi itu sendiri, file model AI (dari Hugging Face dan GitHub), dan, untuk dokumen besar, alat bantu pencarian kecil. Tidak satu pun permintaan itu berisi apa yang Anda ketik.
 
 **Bisakah orang lain melihat chat saya?**
 Tidak melalui aplikasi. Tetapi siapa pun yang bisa memakai perangkat dan browser Anda bisa membuka aplikasi dan melihat chat Anda, sama seperti riwayat penjelajahan Anda. Di komputer yang dipakai bersama, gunakan profil browser Anda sendiri, atau hapus chat setelah selesai.

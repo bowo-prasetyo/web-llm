@@ -10,7 +10,7 @@
 Yes. The AI model runs on your own device. Your messages, chats, documents and settings are stored only in your browser and are never sent to a server. There's no account and no tracking of what you type.
 
 **Then what does the app download?**
-Only things it needs to run: the app itself, the AI model files (from Hugging Face and GitHub), a few code libraries, fonts, and, for large documents, a small search helper. None of these requests contain anything you've typed.
+Only things it needs to run: the app itself, the AI model files (from Hugging Face and GitHub), and, for large documents, a small search helper. None of these requests contain anything you've typed.
 
 **Can other people see my chats?**
 Not through the app. But anyone who can use your device and browser can open the app and see your chats, just like your browsing history. On a shared computer, use your own browser profile, or delete chats when you're done.

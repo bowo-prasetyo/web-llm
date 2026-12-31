@@ -46,7 +46,7 @@ Untuk melihat persis apa yang diminta dari sebuah persona, buka **Tampilkan inst
 Persona **Kustom** mengikuti instruksi yang Anda tulis sendiri.
 
 1. Buka **Setelan → Persona**.
-2. Di bawah **🛠 Persona kustom**, ketik instruksi Anda di kotak teks.
+2. Di bawah **🛠 Persona kustom**, ketik instruksi Anda di kotak teks. Panjangnya paling banyak 8.000 karakter; yang lebih singkat menyisakan lebih banyak ruang untuk chat.
 3. Kembali ke chat dan pilih **🛠 Kustom** di menu persona.
 
 Perubahan berlaku mulai pesan berikutnya. Tidak ada yang perlu dimuat ulang.

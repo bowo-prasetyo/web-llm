@@ -223,6 +223,7 @@ test("keys built at run time exist too", () => {
     ...["light", "dark"].map(m => `settings.theme-mode-${m}`),
     ...["friendly", "precise", "writer", "coder", "brainstorm", "custom"].flatMap(p => [`personas.${p}.name`, `personas.${p}.tagline`]),
     "errors.context-too-long",
+    "errors.persona-too-long",
   ];
   for (const key of built) expect(known.has(key), key).toBe(true);
 });

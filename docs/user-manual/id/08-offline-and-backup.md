@@ -91,6 +91,7 @@ Di bawah **⚙ Setelan**, ketuk **Ekspor Setelan**. File bernama seperti `hearth
 * Chat yang sudah ada dikenali dan dilewati, jadi mengimpor file yang sama dua kali tidak membuat duplikat.
 * Chat yang rusak di dalam file dilewati, dan pesannya memberi tahu jumlahnya. Chat lainnya tetap diimpor.
 * Jika impor gagal, misalnya karena penyimpanan penuh, tidak ada chat yang ditambahkan. Kosongkan ruang lalu impor file yang sama lagi.
+* Di jendela pribadi, atau browser lain yang tidak bisa memakai penyimpanan penuhnya, hanya 50 chat berisi 40 pesan yang muat, dan dokumen hilang saat Anda menutup atau memuat ulang halaman. Pesan setelah impor memberi tahu apa yang tidak disimpan. Gunakan jendela biasa untuk memulihkan cadangan.
 * Pertanyaan yang belum terjawab tidak ditanyakan dengan sendirinya. Buka chat-nya dan ketuk **Coba lagi** untuk menanyakannya.
 * Mengimpor setelan tetap memakai model yang sudah dipilih di perangkat baru, jadi tidak pernah memicu unduhan yang tak terduga. Pilih model setelahnya seperti biasa.
 * Pilihan **Tampilan** dan **Bahasa** tidak ikut diekspor; atur lagi di perangkat baru jika perlu.

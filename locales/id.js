@@ -99,6 +99,7 @@ export default {
   errors: {
     "storage-full":     "Ruang penyimpanan tidak cukup untuk mengunduh model ini. Jendela pribadi (penyamaran) hanya punya sedikit ruang, jadi gunakan jendela biasa. Jika tidak, kosongkan sebagian ruang disk, atau pilih model yang lebih kecil.",
     "context-too-long": "Pesan Anda terlalu panjang untuk jendela konteks model ini ({tokens} token). Persingkat pesan, atau naikkan Jendela Konteks di Setelan.",
+    "persona-too-long": "Instruksi persona tidak menyisakan ruang untuk pesan di jendela konteks model ini ({tokens} token). Di Setelan, naikkan Jendela Konteks atau turunkan Token Maksimum, atau persingkat instruksi persona Kustom jika Anda memakainya.",
   },
 
   update: {
@@ -390,6 +391,7 @@ export default {
     "chars":               { other: "{count} karakter" },
     "chars-thousands":     "{count} rb karakter",
     "attached":            "📎 {name} dilampirkan ke chat ini",
+    "attached-temporary":  "⚠ {name} dilampirkan sampai Anda menutup atau memuat ulang halaman ini: browser ini tidak bisa menyimpan dokumen",
     "too-large":           "⚠ {name} terlalu besar ({size} MB). Maksimum {max} MB.",
     "too-large-device":    "⚠ {name} terlalu besar untuk perangkat ini ({size} MB). Di ponsel dan perangkat dengan memori kecil, maksimumnya {max} MB.",
     "too-long":            "⚠ {name} terlalu panjang. Maksimum {max} rb karakter (~200 halaman).",
@@ -413,6 +415,7 @@ export default {
     "export-chats":      "Ekspor Chat",
     "import-chats":      "Impor Chat",
     "settings-imported": "✓ Setelan berhasil diimpor",
+    "settings-imported-no-prompt": "✓ Setelan diimpor, kecuali instruksi persona Kustom: panjangnya lebih dari {max} karakter",
     "import-failed":     "⚠ Impor gagal: {error}",
     "exported":          { other: "✓ {count} sesi diekspor" },
     "imported":          { other: "✓ {count} sesi diimpor — buka daftar chat untuk melihatnya" },
@@ -422,6 +425,10 @@ export default {
     "duplicates":        { other: "{count} duplikat" },
     "bad-chats":         { other: "{count} chat rusak" },
     "bad-documents":     { other: "{count} dokumen rusak atau terlalu panjang" },
+    "no-room":           { other: "{count} chat yang tidak muat (paling banyak {max} di sini)" },
+    // Added after the result, without IndexedDB (private windows)
+    "shortened":         { other: "Hanya {max} pesan terakhir dari {count} chat yang disimpan" },
+    "documents-temporary": "Dokumen hanya disimpan sampai Anda menutup atau memuat ulang halaman ini",
     // {error} in backup.import-failed
     "file-too-large":    "file terlalu besar (maksimum {max} MB)",
   },
@@ -477,12 +484,13 @@ export default {
     "default-persona-label":   "Persona bawaan untuk chat baru",
     "show-instructions":       "Tampilkan instruksi {name}",
     "custom-persona":          "🛠 Persona kustom",
-    "custom-persona-hint":     "Tulis instruksi Anda sendiri, lalu pilih persona Kustom di sebuah chat. Perubahan berlaku pada pesan berikutnya.",
+    "custom-persona-hint":     "Tulis instruksi Anda sendiri, lalu pilih persona Kustom di sebuah chat. Perubahan berlaku pada pesan berikutnya. Paling banyak {max} karakter.",
     "custom-placeholder":      "Masukkan instruksi untuk persona Kustom...",
     "reset-custom":            "Kembalikan ke instruksi Ramah",
     "documents":               "Dokumen",
     "max-upload":              "Ukuran Unggahan Maksimum",
     "max-upload-desc":         "File terbesar yang bisa Anda lampirkan ke chat (PDF, TXT, Markdown). Teksnya bagaimanapun dibatasi sekitar 200 halaman. Di ponsel dan perangkat dengan memori kecil, maksimumnya 50 MB.",
+    "max-upload-warning":      "⚠ Browser ini tidak memberi tahu berapa memori perangkat ini. Jika memorinya kecil, PDF di atas 50 MB bisa membuat halaman tertutup.",
     "current-chat-hint":       "Menghapus chat yang sedang terbuka, beserta pesan dan dokumen terlampirnya. Anda akan ditanya dulu.",
     "clear-conversation":      "Hapus percakapan",
   },

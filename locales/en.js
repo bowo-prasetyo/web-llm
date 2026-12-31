@@ -112,6 +112,7 @@ export default {
   errors: {
     "storage-full":     "Not enough storage space to download this model. Private (incognito) windows have very little storage, so use a normal window. Otherwise free some disk space, or choose a smaller model.",
     "context-too-long": "Your message is too long for this model's context window ({tokens} tokens). Shorten it, or raise Context Window in Settings.",
+    "persona-too-long": "The persona's instructions don't leave room for a message in this model's context window ({tokens} tokens). In Settings, raise Context Window or lower Max Tokens, or shorten the Custom persona's instructions if you use it.",
   },
 
   // "A new version is available" banner
@@ -426,6 +427,7 @@ export default {
     "chars":               { one: "{count} char", other: "{count} chars" },
     "chars-thousands":     "{count}k chars",
     "attached":            "📎 {name} attached to this chat",
+    "attached-temporary":  "⚠ {name} attached until you close or reload this page: this browser can't save documents",
     "too-large":           "⚠ {name} is too large ({size} MB). Maximum is {max} MB.",
     "too-large-device":    "⚠ {name} is too large for this device ({size} MB). On phones and devices with little memory, the maximum is {max} MB.",
     "too-long":            "⚠ {name} is too long. The maximum is {max}k characters (~200 pages).",
@@ -450,6 +452,7 @@ export default {
     "export-chats":      "Export Chats",
     "import-chats":      "Import Chats",
     "settings-imported": "✓ Settings imported successfully",
+    "settings-imported-no-prompt": "✓ Settings imported, except the Custom persona's instructions: they are longer than {max} characters",
     "import-failed":     "⚠ Import failed: {error}",
     "exported":          { one: "✓ Exported {count} session", other: "✓ Exported {count} sessions" },
     "imported":          { one: "✓ Imported {count} session — open the sidebar to view it", other: "✓ Imported {count} sessions — open the sidebar to view them" },
@@ -460,6 +463,10 @@ export default {
     "duplicates":        { one: "{count} duplicate", other: "{count} duplicates" },
     "bad-chats":         { one: "{count} damaged chat", other: "{count} damaged chats" },
     "bad-documents":     { one: "{count} damaged or too long document", other: "{count} damaged or too long documents" },
+    "no-room":           { one: "{count} chat that didn't fit (at most {max} here)", other: "{count} chats that didn't fit (at most {max} here)" },
+    // Added after the result, without IndexedDB (private windows)
+    "shortened":         { one: "Only the last {max} messages of {count} chat were kept", other: "Only the last {max} messages of {count} chats were kept" },
+    "documents-temporary": "Documents are kept only until you close or reload this page",
     // {error} in backup.import-failed
     "file-too-large":    "the file is too large (the maximum is {max} MB)",
   },
@@ -519,12 +526,13 @@ export default {
     "default-persona-label":   "Default persona for new chats",
     "show-instructions":       "Show the {name} instructions",
     "custom-persona":          "🛠 Custom persona",
-    "custom-persona-hint":     "Write your own instructions, then pick the Custom persona in a chat. Changes take effect on the next message.",
+    "custom-persona-hint":     "Write your own instructions, then pick the Custom persona in a chat. Changes take effect on the next message. Up to {max} characters.",
     "custom-placeholder":      "Enter instructions for the Custom persona...",
     "reset-custom":            "Reset to Friendly instructions",
     "documents":               "Documents",
     "max-upload":              "Max Upload Size",
     "max-upload-desc":         "Largest file you can attach to a chat (PDF, TXT, Markdown). Text is limited to about 200 pages either way. On phones and devices with little memory, the maximum is 50 MB.",
+    "max-upload-warning":      "⚠ This browser doesn't say how much memory this device has. If it has little, a PDF over 50 MB can close the page.",
     "current-chat-hint":       "Deletes the chat that is open, with its messages and attached documents. You'll be asked first.",
     "clear-conversation":      "Clear Conversation",
   },

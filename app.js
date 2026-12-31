@@ -7,8 +7,8 @@ import {
 import { renderMarkdown, splitThinking, stripThinking } from "./markdown.js";
 import { openChatStore, FALLBACK_MAX_MESSAGES, FALLBACK_MAX_CHATS } from "./chatstore.js";
 import { INDEX_MIN_CHARS, MAX_ATTACHMENT_CHARS } from "./attachments.js";
-import { readDocumentText, maxDocumentMB, DocumentTooLongError, NotPdfError } from "./documents.js";
-import { cleanSettings } from "./settings.js";
+import { readDocumentText, maxDocumentMB, mayExhaustMemory, DocumentTooLongError, NotPdfError } from "./documents.js";
+import { cleanSettings, SYSTEM_PROMPT_MAX } from "./settings.js";
 import { cleanChats, MAX_CHATS_FILE_MB, MAX_SETTINGS_FILE_MB } from "./chatimport.js";
 import {
   USES,
@@ -383,6 +383,20 @@ function migrateSettings(saved) {
 }
 
 // ── Shared reactive state (accessible to both Home and Settings) ──────────
+// What the browser says about the device; memoryGB only in Chromium browsers
+function deviceInfo() {
+  const uaMobile = navigator.userAgentData?.mobile;
+  const mobile = typeof uaMobile === "boolean"
+    ? uaMobile
+    : /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+  const memoryGB = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : undefined;
+  // Tablets can say they are computers: Android ones aren't "mobile",
+  // and iPads say Macintosh (no Mac has a touch screen)
+  const ua = navigator.userAgent || "";
+  const tablet = !mobile && (/Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+  return { mobile, tablet, memoryGB };
+}
+
 const { ref: vRef, reactive } = Vue;
 const sharedSettings  = vRef({
   model: "",
@@ -1984,7 +1998,8 @@ const Home = {
       attachments.value = attachments.value.map(a => a.id === id ? attachmentView(record) : a);
       saveConversation(); // keeps a chat that so far only has a document
       sendAttachments();
-      setStatus(() => t("attachments.attached", { name: file.name }));
+      const temporary = (await chatStoreReady).kind === "localstorage";
+      setStatus(() => t(temporary ? "attachments.attached-temporary" : "attachments.attached", { name: file.name }));
     }
 
     function removeAttachment(id) {
@@ -2536,19 +2551,6 @@ const Home = {
     // ── Model picker ─────────────────────────────────────────────────────
     const picker = ref({ show: false, step: 1, use: "chat", tier: "balanced", firstRun: false });
 
-    function deviceInfo() {
-      const uaMobile = navigator.userAgentData?.mobile;
-      const mobile = typeof uaMobile === "boolean"
-        ? uaMobile
-        : /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
-      const memoryGB = typeof navigator.deviceMemory === "number" ? navigator.deviceMemory : undefined;
-      // Tablets can say they are computers: Android ones aren't "mobile",
-      // and iPads say Macintosh (no Mac has a touch screen)
-      const ua = navigator.userAgent || "";
-      const tablet = !mobile && (/Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
-      return { mobile, tablet, memoryGB };
-    }
-
     // q4f16 models only where 16-bit GPU math is known not to be a problem
     function f16Usable() {
       return !f16Problem();
@@ -2849,13 +2851,18 @@ const Home = {
         }
         // Merge imported settings into current, skip model to avoid auto-load
         const { model: _skip, ...rest } = migrateSettings(cleanSettings(data.settings));
+        // Left out rather than cut off, which could change what it says
+        const promptTooLong = (rest.system_prompt || "").length > SYSTEM_PROMPT_MAX;
+        if (promptTooLong) delete rest.system_prompt;
         Object.keys(rest).forEach(key => {
           if (key in settings.value || key === "system_prompt") {
             settings.value[key] = rest[key];
           }
         });
         saveSettings();
-        setStatus(() => t("backup.settings-imported"));
+        setStatus(() => promptTooLong
+          ? t("backup.settings-imported-no-prompt", { max: formatNumber(SYSTEM_PROMPT_MAX) })
+          : t("backup.settings-imported"));
       } catch (err) {
         setStatus(() => t("backup.import-failed", { error: err.message }));
       }
@@ -2934,7 +2941,7 @@ const Home = {
         const currentFp = msgFingerprint(messages.value);
         if (currentFp) existingFingerprints.add(currentFp);
 
-        const toAdd = [];
+        let toAdd = [];
         let skipped = 0;
         for (const session of chats) {
           const fp = msgFingerprint(session.messages);
@@ -2956,6 +2963,19 @@ const Home = {
           if (fp) existingFingerprints.add(fp);
         }
 
+        // Without IndexedDB there is room for few chats, and saving more
+        // drops the oldest. Never those already here: only the newest
+        // imported chats that fit are added.
+        const limited = store.kind === "localstorage";
+        let noRoom = 0;
+        let shortened = 0;
+        if (limited) {
+          const room = Math.max(0, FALLBACK_MAX_CHATS - sessions.value.length);
+          noRoom = Math.max(0, toAdd.length - room);
+          toAdd = toAdd.sort((a, b) => b.ts - a.ts).slice(0, room);
+          shortened = toAdd.filter(c => c.messages.length > FALLBACK_MAX_MESSAGES).length;
+        }
+
         // Always a new ID: one from the file could belong to a document of
         // another chat, which would be replaced
         const documents = toAdd.flatMap(chat => chat.attachments.map(d => ({
@@ -2970,20 +2990,31 @@ const Home = {
         await refreshSessions();
         const added = toAdd.length;
 
-        if (added === 0 && skipped > 0 && !badChats && !badDocuments) {
-          setStatus(() => t("backup.all-exist", { count: skipped }));
-        } else if (skipped || badChats || badDocuments) {
-          setStatus(() => t("backup.imported-skipped", {
+        const result = () => {
+          if (added === 0 && skipped > 0 && !badChats && !badDocuments && !noRoom) {
+            return t("backup.all-exist", { count: skipped });
+          }
+          if (!skipped && !badChats && !badDocuments && !noRoom) {
+            return t("backup.imported", { count: added });
+          }
+          return t("backup.imported-skipped", {
             added: t("backup.new-sessions", { count: added }),
             skipped: [
               skipped && t("backup.duplicates", { count: skipped }),
               badChats && t("backup.bad-chats", { count: badChats }),
               badDocuments && t("backup.bad-documents", { count: badDocuments }),
+              noRoom && t("backup.no-room", { count: noRoom, max: FALLBACK_MAX_CHATS }),
             ].filter(Boolean).join(", "),
-          }));
-        } else {
-          setStatus(() => t("backup.imported", { count: added }));
-        }
+          });
+        };
+        // What was imported but not kept in full: then it's no plain success
+        const notes = () => [
+          shortened && t("backup.shortened", { count: shortened, max: FALLBACK_MAX_MESSAGES }),
+          limited && documents.length && t("backup.documents-temporary"),
+        ].filter(Boolean);
+        setStatus(() => notes().length || noRoom
+          ? [result().replace(/^✓/, "⚠"), ...notes()].join(" · ")
+          : result());
       } catch (err) {
         setStatus(() => t("backup.import-failed", { error: err.message }));
       }
@@ -3773,10 +3804,11 @@ const Settings = {
           </details>
 
           <h3 class="subsection-label">{{ $t("settings.custom-persona") }}</h3>
-          <p class="section-hint" style="margin-bottom:10px">{{ $t("settings.custom-persona-hint") }}</p>
+          <p class="section-hint" style="margin-bottom:10px">{{ $t("settings.custom-persona-hint", { max: formatNumber(promptMax) }) }}</p>
           <textarea
             class="system-prompt-editor"
             v-model="settings.system_prompt"
+            :maxlength="promptMax"
             :placeholder="$t('settings.custom-placeholder')"
             rows="7"
             spellcheck="false"
@@ -3792,6 +3824,7 @@ const Settings = {
             <div class="setting-info">
               <span class="setting-name">{{ $t("settings.max-upload") }}</span>
               <span class="setting-desc">{{ $t("settings.max-upload-desc") }}</span>
+              <span v-if="uploadWarning" class="setting-desc upload-warning" role="status">{{ $t("settings.max-upload-warning") }}</span>
             </div>
             <div class="setting-control">
               <input type="range" min="1" max="200" step="1" v-model.number="settings.maxFileSizeMB" class="slider" :aria-label="$t('settings.max-upload')" />
@@ -4004,6 +4037,9 @@ const Settings = {
       clearConversation: sharedClearConversation,
       newChat: sharedNewChat,
       resetSystemPrompt,
+      promptMax: SYSTEM_PROMPT_MAX,
+      formatNumber,
+      uploadWarning: Vue.computed(() => mayExhaustMemory(sharedSettings.value.maxFileSizeMB, deviceInfo())),
       approxWords,
       themeOptions,
       themePref,

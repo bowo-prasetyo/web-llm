@@ -17,6 +17,11 @@ export const SETTING_RANGES = {
   maxFileSizeMB: [1, 200, true],
 };
 
+// Longest prompt for the Custom persona that can be typed or imported
+// (~2,700 tokens; the built-in ones are under 1,000 characters). Longer
+// ones saved earlier are kept.
+export const SYSTEM_PROMPT_MAX = 8000;
+
 export function cleanSettings(saved) {
   const from = saved !== null && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
   const out = {};

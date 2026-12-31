@@ -26,7 +26,7 @@ What changed in each version of Hearth. The version is shown in
 - **Imported settings are checked**: a value of the wrong type is ignored, and a number out of range becomes the nearest allowed one. Bad values saved earlier are repaired when the app opens.
 
 ### Changed
-- On phones, tablets and computers with little memory, attached files can be at most 50 MB, whatever **Max Upload Size** says, because a PDF has to fit in memory. A file that only claims to be a PDF is refused without reading all of it.
+- On phones, tablets and computers with little memory, attached files can be at most 50 MB, whatever **Max Upload Size** says, because a PDF has to fit in memory. Where the browser doesn't say how much memory there is, Settings warns about sizes above that. A file that only claims to be a PDF is refused without reading all of it.
 - A document with too much text is refused as soon as the limit is reached, instead of after reading all of it, which could use up the memory on phones.
 - On computers, Hearth fills the window: the header, status line and message bar span the whole width instead of a narrow strip in the middle, while messages stay in a comfortable reading column (Settings too). The chat list now sits beside the chat from 1024px wide, so it also does on laptops with display scaling (such as 1366px at 125%).
 - Dates in the chat list follow the app's language (in your browser's regional style, such as 7 Nov in a British English browser).
@@ -35,6 +35,8 @@ What changed in each version of Hearth. The version is shown in
 - On phones, a header tagline too long for the screen ends with "…" instead of pushing the Settings button off screen.
 
 ### Fixed
+- In browsers that can't use IndexedDB (some private windows), importing chats no longer pushes out chats already there, and the message says what wasn't kept: chats that didn't fit, older messages, and documents, which last only until the page is closed or reloaded. Attaching a document there says so too.
+- When a persona's instructions are what doesn't fit the model's context window, the error says so, instead of asking for a shorter message. Instructions for the Custom persona can be up to 8,000 characters.
 - An import of chats that fails partway (for example because storage is full) now adds nothing, so importing the same file again works. Before, some chats could be added without their documents, and trying again skipped them.
 - The status line under the header switches language along with the rest of the app. Before, after choosing another language in **Settings → Language**, it kept the last message (such as "Choose a model to start") in the old language until a new one was shown.
 - On the website, a code sample in [docs/translating.md](docs/translating.md) (a sentence with markup inside) was missing the model name it shows; it now appears in full.

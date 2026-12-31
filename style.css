@@ -728,6 +728,7 @@ html, body, #app {
   color: var(--text-3);
   line-height: 1.4;
 }
+.upload-warning { color: var(--amber-text); }
 
 .setting-control {
   display: flex;

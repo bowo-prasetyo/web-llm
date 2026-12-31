@@ -59,9 +59,13 @@ export const test = base.extend({
       window.__sent = [];
       window.__calls = [];
       const post = Worker.prototype.postMessage;
-      Worker.prototype.postMessage = function (message) {
-        try { window.__sent.push(JSON.parse(JSON.stringify(message))); } catch {}
-        return post.call(this, message);
+      Worker.prototype.postMessage = function (message, ...transfer) {
+        // Only the app's messages, which all have a type: PDF.js's hold the
+        // whole file, which takes seconds to copy as JSON
+        if (message?.type) {
+          try { window.__sent.push(JSON.parse(JSON.stringify(message))); } catch {}
+        }
+        return post.call(this, message, ...transfer);
       };
       new BroadcastChannel("mock-engine").onmessage = e => window.__calls.push(e.data);
     });

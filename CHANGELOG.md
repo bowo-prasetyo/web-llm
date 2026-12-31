@@ -26,7 +26,7 @@ What changed in each version of Hearth. The version is shown in
 - **Imported settings are checked**: a value of the wrong type is ignored, and a number out of range becomes the nearest allowed one. Bad values saved earlier are repaired when the app opens.
 
 ### Changed
-- On phones, tablets and computers with little memory, attached files can be at most 50 MB, whatever **Max Upload Size** says, because a PDF has to fit in memory. Where the browser doesn't say how much memory there is, Settings warns about sizes above that. A file that only claims to be a PDF is refused without reading all of it.
+- On phones, tablets and computers with little memory, attached files can be at most 50 MB, whatever **Max Upload Size** says, because a PDF has to fit in memory. Where the browser doesn't say how much memory there is, Settings warns about sizes above that, and Hearth asks before it reads a PDF that large. A file that only claims to be a PDF is refused without reading all of it.
 - A document with too much text is refused as soon as the limit is reached, instead of after reading all of it, which could use up the memory on phones.
 - On computers, Hearth fills the window: the header, status line and message bar span the whole width instead of a narrow strip in the middle, while messages stay in a comfortable reading column (Settings too). The chat list now sits beside the chat from 1024px wide, so it also does on laptops with display scaling (such as 1366px at 125%).
 - Dates in the chat list follow the app's language (in your browser's regional style, such as 7 Nov in a British English browser).

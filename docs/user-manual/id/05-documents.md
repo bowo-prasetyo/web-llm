@@ -14,7 +14,7 @@ Anda bisa melampirkan dokumen ke sebuah chat dan bertanya tentang isinya, sepert
 
 **Batas:**
 
-* Ukuran file: sampai **50 MB** secara bawaan. Anda bisa menaikkannya sampai 200 MB di **Setelan → Dokumen → Ukuran Unggahan Maksimum**. Di ponsel, tablet, dan komputer dengan memori kecil, batasnya selalu paling besar 50 MB.
+* Ukuran file: sampai **50 MB** secara bawaan. Anda bisa menaikkannya sampai 200 MB di **Setelan → Dokumen → Ukuran Unggahan Maksimum**. Di ponsel, tablet, dan komputer dengan memori kecil, batasnya selalu paling besar 50 MB. Jika browser tidak memberi tahu berapa memori komputernya, Hearth bertanya dulu sebelum membaca PDF di atas 50 MB, karena halaman bisa tertutup jika memorinya kurang.
 * Panjang teks: sampai sekitar **500.000 karakter (kira-kira 200 halaman)** per dokumen.
 
 > **Catatan:** PDF hasil pindaian (foto halaman) tidak punya lapisan teks, jadi aplikasi tidak bisa membacanya. Jika Anda tidak bisa memilih teks di PDF itu dengan mouse, kemungkinan besar itu hasil pindaian.

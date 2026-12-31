@@ -7,7 +7,7 @@ import {
 import { renderMarkdown, splitThinking, stripThinking } from "./markdown.js";
 import { openChatStore, FALLBACK_MAX_MESSAGES, FALLBACK_MAX_CHATS } from "./chatstore.js";
 import { INDEX_MIN_CHARS, MAX_ATTACHMENT_CHARS } from "./attachments.js";
-import { readDocumentText, maxDocumentMB, mayExhaustMemory, DocumentTooLongError, NotPdfError } from "./documents.js";
+import { readDocumentText, isPdf, maxDocumentMB, mayExhaustMemory, DocumentTooLongError, NotPdfError } from "./documents.js";
 import { cleanSettings, SYSTEM_PROMPT_MAX } from "./settings.js";
 import { cleanChats, MAX_CHATS_FILE_MB, MAX_SETTINGS_FILE_MB } from "./chatimport.js";
 import {
@@ -1962,6 +1962,18 @@ const Home = {
           max: maxMB,
         }));
         return;
+      }
+
+      // Asked before reading: once the page has closed it's too late to tell
+      if (isPdf(file) && mayExhaustMemory(file.size / 1048576, deviceInfo())) {
+        const ok = await askConfirm({
+          icon: "⚠",
+          title: t("attachments.confirm-large-title"),
+          subject: file.name,
+          message: t("attachments.confirm-large-body", { size: formatNumber(Math.round(file.size / 1048576)) }),
+          confirmText: t("attachments.confirm-large-ok"),
+        });
+        if (!ok) return;
       }
 
       const id = genId();

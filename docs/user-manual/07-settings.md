@@ -104,7 +104,7 @@ See [Personas](04-personas.md) for details and tips.
 
 ## Documents
 
-* **Max Upload Size**: the largest file you can attach, from 1 to 200 MB (default 50 MB). The text inside is always limited to about 200 pages. On phones, tablets and computers with little memory, the limit is always at most 50 MB. If your browser doesn't say how much memory the computer has (Safari, Firefox), a warning appears above 50 MB.
+* **Max Upload Size**: the largest file you can attach, from 1 to 200 MB (default 50 MB). The text inside is always limited to about 200 pages. On phones, tablets and computers with little memory, the limit is always at most 50 MB. If your browser doesn't say how much memory the computer has (Safari, Firefox), a warning appears above 50 MB, and Hearth asks before it reads a PDF that large.
 
 See [Asking about your documents](05-documents.md).
 

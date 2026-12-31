@@ -53,7 +53,7 @@ async function loadPdfjs() {
   return pdfjs;
 }
 
-const isPdf = file => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+export const isPdf = file => file.type === "application/pdf" || /\.pdf$/i.test(file.name);
 
 // The document's text, trimmed. Throws DocumentTooLongError past maxChars.
 export async function readDocumentText(file, maxChars = MAX_ATTACHMENT_CHARS) {

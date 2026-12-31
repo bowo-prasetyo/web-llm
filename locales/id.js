@@ -344,6 +344,7 @@ export default {
     "failed-degenerate-f16":  "⚠ Balasan rusak menjadi kata berulang atau teks yang tak terbaca, jadi dihentikan. Model 16-bit (q4f16) ini mungkin tidak berjalan dengan benar di GPU Anda; model q4f32 biasanya mengatasinya.",
     "failed-timeout":         "⚠ Tidak ada balasan: model tidak mulai menjawab dalam batas waktu. Model yang lebih kecil mungkin lebih cepat di perangkat ini.",
     "failed-empty":           "⚠ Model memberikan balasan kosong.",
+    "imported-unanswered":    "Pertanyaan ini diimpor tanpa jawaban. Tekan Coba lagi untuk menanyakannya.",
     "cut-off-stall":          "Dihentikan: model berhenti menulis selama satu menit.",
     "cut-off-time":           "Terpotong di batas 20 menit untuk satu balasan.",
     "cut-off-max-tokens":     "Terpotong di batas Token Maksimum ({max}).",
@@ -390,7 +391,7 @@ export default {
     "chars-thousands":     "{count} rb karakter",
     "attached":            "📎 {name} dilampirkan ke chat ini",
     "too-large":           "⚠ {name} terlalu besar ({size} MB). Maksimum {max} MB.",
-    "too-long":            "⚠ {name} terlalu panjang ({size} rb karakter). Maksimum {max} rb (~200 halaman).",
+    "too-long":            "⚠ {name} terlalu panjang. Maksimum {max} rb karakter (~200 halaman).",
     "no-text":             "⚠ Tidak ada teks di {name} (PDF hasil pindaian tanpa lapisan teks tidak bisa dibaca)",
     "couldnt-read":        "⚠ Tidak bisa membaca {name}: {error}",
     "couldnt-save":        "⚠ Tidak bisa menyimpan {name}: {error}",
@@ -417,6 +418,10 @@ export default {
     "imported-skipped":  "✓ Diimpor: {added}; dilewati: {skipped}",
     "new-sessions":      { other: "{count} sesi baru" },
     "duplicates":        { other: "{count} duplikat" },
+    "bad-chats":         { other: "{count} chat rusak" },
+    "bad-documents":     { other: "{count} dokumen rusak atau terlalu panjang" },
+    // {error} in backup.import-failed
+    "file-too-large":    "file terlalu besar (maksimum {max} MB)",
   },
 
   settings: {

@@ -2,7 +2,7 @@
 // `npm run screenshots` redraws the documentation images (docs/*.png); it
 // is left out of `npm test` because it rewrites them.
 // Browser tests run against the repository served as-is (tests/support/
-// server.js), with CDN libraries served from node_modules and WebLLM mocked
+// server.js), with WebLLM mocked
 // (tests/support/fixtures.js): no network, GPU or model downloads needed.
 import { defineConfig } from "@playwright/test";
 

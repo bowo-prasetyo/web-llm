@@ -14,7 +14,7 @@ const lastReply = page => page.locator(".message.assistant").last();
 
 test("Markdown replies, safely rendered, with copy buttons", async ({ page, context }) => {
   await start(page, context);
-  check(await page.evaluate(() => !!(window.marked && window.DOMPurify && window.hljs)), "Markdown libraries load (with their integrity hashes)");
+  check(await page.evaluate(() => !!(window.marked && window.DOMPurify && window.hljs)), "Markdown libraries load");
 
   await send(page, "md slow", 1500);
   check(await page.locator(".message.streaming .hljs-keyword").count() === 0, "no syntax colours while streaming");
@@ -93,7 +93,7 @@ test("no horizontal scrolling on a phone with code and tables", async ({ page, c
 });
 
 test("without the Markdown libraries, replies fall back to plain text", async ({ page, context }) => {
-  await context.route(/cdn\.jsdelivr\.net\/npm\/(marked|dompurify|@highlightjs)/, r => r.abort());
+  await context.route(/\/lib\/(marked|dompurify|highlight\.js)@/, r => r.abort());
   const errors = [];
   page.on("pageerror", e => errors.push(e.message));
   await start(page, context);

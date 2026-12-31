@@ -19,6 +19,8 @@ function embed(text) {
   return v.map(x => x / norm);
 }
 
+export const env = { backends: { onnx: { wasm: {} } } };
+
 export async function pipeline(task, model) {
   globalThis.__embeddingModelLoads = (globalThis.__embeddingModelLoads || 0) + 1;
   return async (text) => ({ data: embed(text) });

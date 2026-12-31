@@ -7,6 +7,8 @@ import {
 import { renderMarkdown, splitThinking, stripThinking } from "./markdown.js";
 import { openChatStore, FALLBACK_MAX_MESSAGES, FALLBACK_MAX_CHATS } from "./chatstore.js";
 import { INDEX_MIN_CHARS, MAX_ATTACHMENT_CHARS } from "./attachments.js";
+import { readDocumentText, DocumentTooLongError } from "./documents.js";
+import { cleanChats, MAX_CHATS_FILE_MB, MAX_SETTINGS_FILE_MB } from "./chatimport.js";
 import {
   USES,
   TIERS,
@@ -658,9 +660,10 @@ setupOffline();
 // the offline copies, so the reload gets the new version even when slow.
 const sharedUpdateAvailable = vRef(false);
 const APP_FILES = [
-  "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./worker.js", "./sw.js", "./style.css",
+  "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./theme.js", "./worker.js", "./sw.js", "./style.css",
   "./personas.js", "./markdown.js", "./quality.js", "./context.js",
-  "./picker.js", "./chatstore.js", "./attachments.js", "./pace.js",
+  "./picker.js", "./chatstore.js", "./attachments.js", "./documents.js", "./chatimport.js",
+  "./model-libraries.js", "./pace.js",
   "./version.js", "./crash.js", "./storage.js", "./status.js", "./i18n.js",
   "./locales/en.js", "./locales/id.js",
   "./locales/ja.js",
@@ -1929,18 +1932,6 @@ const Home = {
       sendAttachments();
     }
 
-    async function readDocumentText(file) {
-      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
-      if (!isPdf) return await file.text();
-      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
-      let text = "";
-      for (let n = 1; n <= pdf.numPages; n++) {
-        const content = await (await pdf.getPage(n)).getTextContent();
-        text += content.items.map(item => item.str).join(" ") + "\n";
-      }
-      return text;
-    }
-
     // Attach a file to the chat on screen
     async function attachFile(event) {
       const file = event.target.files[0];
@@ -1967,17 +1958,15 @@ const Home = {
 
       let text;
       try {
-        text = (await readDocumentText(file)).trim();
+        text = await readDocumentText(file);
       } catch (err) {
-        drop(() => t("attachments.couldnt-read", { name: file.name, error: err.message }));
+        drop(() => err instanceof DocumentTooLongError
+          ? t("attachments.too-long", { name: file.name, max: MAX_ATTACHMENT_CHARS / 1000 })
+          : t("attachments.couldnt-read", { name: file.name, error: err.message }));
         return;
       }
       if (!text) {
         drop(() => t("attachments.no-text", { name: file.name }));
-        return;
-      }
-      if (text.length > MAX_ATTACHMENT_CHARS) {
-        drop(() => t("attachments.too-long", { name: file.name, size: Math.round(text.length / 1000), max: MAX_ATTACHMENT_CHARS / 1000 }));
         return;
       }
 
@@ -2816,7 +2805,10 @@ const Home = {
       URL.revokeObjectURL(url);
     }
 
-    function readJSONFile(file) {
+    function readJSONFile(file, maxMB) {
+      if (file.size > maxMB * 1024 * 1024) {
+        throw new Error(t("backup.file-too-large", { max: maxMB }));
+      }
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = e => {
@@ -2843,8 +2835,8 @@ const Home = {
       if (!file) return;
       event.target.value = "";
       try {
-        const data = await readJSONFile(file);
-        if (data.type !== "webllm-settings" || !data.settings) {
+        const data = await readJSONFile(file, MAX_SETTINGS_FILE_MB);
+        if (data?.type !== "webllm-settings" || !data.settings) {
           throw new Error("Not a valid WebLLM settings file");
         }
         // Merge imported settings into current, skip model to avoid auto-load
@@ -2901,10 +2893,11 @@ const Home = {
       if (!file) return;
       event.target.value = "";
       try {
-        const data = await readJSONFile(file);
-        if (data.type !== "webllm-sessions" || !Array.isArray(data.sessions)) {
+        const data = await readJSONFile(file, MAX_CHATS_FILE_MB);
+        if (data?.type !== "webllm-sessions" || !Array.isArray(data.sessions)) {
           throw new Error("Not a valid WebLLM sessions file");
         }
+        const { chats, badChats, badDocuments } = cleanChats(data.sessions);
         const store = await chatStoreReady;
         await writeQueue;
 
@@ -2935,46 +2928,54 @@ const Home = {
 
         const toAdd = [];
         let skipped = 0;
-        for (const session of data.sessions) {
-          if (!session.id || !Array.isArray(session.messages)) continue;
+        for (const session of chats) {
           const fp = msgFingerprint(session.messages);
           if (existingIds.has(session.id) || (fp && existingFingerprints.has(fp))) {
             skipped++;
             continue;
           }
+          // A question without an answer is asked as soon as its chat is
+          // opened (showChat). Not one from a file: offer Retry instead.
+          if (session.messages.at(-1)?.role === "user") {
+            session.messages.push({ role: "assistant", content: t("reply.imported-unanswered"), isError: true });
+          }
           toAdd.push({
-            id:       session.id,
-            title:    session.title   || t("chats.imported"),
-            preview:  session.preview || "",
-            model:    session.model   || "",
-            persona:  session.persona || DEFAULT_PERSONA_ID,
-            ts:       session.ts      || Date.now(),
-            messages: session.messages,
-            attachments: (Array.isArray(session.attachments) ? session.attachments : [])
-              .filter(d => d && typeof d.text === "string" && d.text && d.name),
+            ...session,
+            title:   session.title   || t("chats.imported"),
+            persona: session.persona || DEFAULT_PERSONA_ID,
           });
           existingIds.add(session.id);
           if (fp) existingFingerprints.add(fp);
         }
 
-        writeQueue = writeQueue.then(async () => {
+        const saving = writeQueue.then(async () => {
           await store.putMany(toAdd);
           for (const chat of toAdd) {
             for (const d of chat.attachments) {
-              await store.saveAttachment({ id: d.id || genId(), chatId: chat.id, name: d.name, text: d.text, chars: d.text.length, ts: d.ts || Date.now(), chunks: null });
+              // Always a new ID: one from the file could belong to a document
+              // of another chat, which would be replaced
+              await store.saveAttachment({ id: genId() + genId(), chatId: chat.id, name: d.name, text: d.text, chars: d.text.length, ts: d.ts, chunks: null });
             }
           }
         });
-        await writeQueue;
-        await refreshSessions();
+        writeQueue = saving.catch(() => {}); // a failed import must not stop later saves
+        try {
+          await saving;
+        } finally {
+          await refreshSessions(); // chats may be saved even if a document wasn't
+        }
         const added = toAdd.length;
 
-        if (added === 0 && skipped > 0) {
+        if (added === 0 && skipped > 0 && !badChats && !badDocuments) {
           setStatus(() => t("backup.all-exist", { count: skipped }));
-        } else if (skipped > 0) {
+        } else if (skipped || badChats || badDocuments) {
           setStatus(() => t("backup.imported-skipped", {
             added: t("backup.new-sessions", { count: added }),
-            skipped: t("backup.duplicates", { count: skipped }),
+            skipped: [
+              skipped && t("backup.duplicates", { count: skipped }),
+              badChats && t("backup.bad-chats", { count: badChats }),
+              badDocuments && t("backup.bad-documents", { count: badDocuments }),
+            ].filter(Boolean).join(", "),
           }));
         } else {
           setStatus(() => t("backup.imported", { count: added }));
@@ -2983,6 +2984,7 @@ const Home = {
         setStatus(() => t("backup.import-failed", { error: err.message }));
       }
     }
+
     function loadSettings() {
 
       const saved = localStorage.getItem("webllm-settings");

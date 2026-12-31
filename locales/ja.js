@@ -344,6 +344,7 @@ export default {
     "failed-degenerate-f16":  "⚠ 返信が同じ言葉の繰り返しや読めない文字列になったため、停止しました。この16ビット（q4f16）モデルはお使いのGPUで正しく動かない可能性があります。多くの場合、q4f32モデルで解決します。",
     "failed-timeout":         "⚠ 返信がありません: 制限時間内にモデルが答え始めませんでした。このデバイスでは、より小さいモデルの方が速いかもしれません。",
     "failed-empty":           "⚠ モデルが空の返信を返しました。",
+    "imported-unanswered":    "この質問は回答のない状態でインポートされました。「再試行」を押すと質問できます。",
     "cut-off-stall":          "停止: モデルが1分間書かなくなりました。",
     "cut-off-time":           "1回の返信の上限である20分で打ち切りました。",
     "cut-off-max-tokens":     "最大トークン数（{max}）で打ち切りました。",
@@ -390,7 +391,7 @@ export default {
     "chars-thousands":     "{count}千文字",
     "attached":            "📎 {name}をこのチャットに添付しました",
     "too-large":           "⚠ {name}は大きすぎます（{size} MB）。上限は{max} MBです。",
-    "too-long":            "⚠ {name}は長すぎます（{size}千文字）。上限は{max}千文字（約200ページ）です。",
+    "too-long":            "⚠ {name}は長すぎます。上限は{max}千文字（約200ページ）です。",
     "no-text":             "⚠ {name}に文字が見つかりません（テキストレイヤーのないスキャンPDFは読めません）",
     "couldnt-read":        "⚠ {name}を読み込めませんでした: {error}",
     "couldnt-save":        "⚠ {name}を保存できませんでした: {error}",
@@ -417,6 +418,10 @@ export default {
     "imported-skipped":  "✓ {added}をインポートし、{skipped}をスキップしました",
     "new-sessions":      { other: "新しいセッション{count}件" },
     "duplicates":        { other: "重複{count}件" },
+    "bad-chats":         { other: "破損したチャット{count}件" },
+    "bad-documents":     { other: "破損または長すぎるドキュメント{count}件" },
+    // {error} in backup.import-failed
+    "file-too-large":    "ファイルが大きすぎます（上限は{max} MB）",
   },
 
   settings: {

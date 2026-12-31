@@ -87,6 +87,8 @@ Under **⚙ Settings**, tap **Export Settings**. A file named like `hearth-setti
 
 * Imported chats are **added** to the chats already on the device. Nothing is overwritten.
 * Chats that are already there are recognized and skipped, so importing the same file twice won't create duplicates.
+* Damaged chats in the file are skipped, and the message tells you how many. The others are still imported.
+* A question that had no answer yet isn't asked by itself. Open the chat and tap **Retry** to ask it.
 * Importing settings keeps the model that's already selected on the new device, so it never triggers an unexpected download. Choose a model afterwards as usual.
 
 > **Note:** Models are **not** included in exports (they're several gigabytes). The new device downloads its own model the first time.

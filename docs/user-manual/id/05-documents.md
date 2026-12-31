@@ -69,4 +69,6 @@ Jika Anda pernah memakai versi aplikasi yang lebih lama, Anda mungkin melihat ca
 
 File yang dilampirkan dibaca dan dicari sepenuhnya di perangkat Anda. File disimpan di browser Anda bersama chat-nya dan tidak pernah diunggah ke mana pun.
 
+> **Penting:** Berhati-hatilah dengan dokumen dari orang yang tidak Anda percayai. Dokumen bisa berisi instruksi tersembunyi yang ditujukan kepada asisten, sehingga jawabannya bisa salah atau menyesatkan. Periksa ke mana arah tautan dalam jawaban seperti itu sebelum membukanya.
+
 [← Persona](04-personas.md) · [Beranda panduan](README.md) · [Berikutnya: Memilih model →](06-models.md)

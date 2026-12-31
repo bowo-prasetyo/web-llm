@@ -1,10 +1,10 @@
 // Shared Playwright fixtures for the browser tests.
 //
 // Every test gets a browser context where:
-// - the pinned CDN libraries (Vue, Vue Router, marked, DOMPurify,
-//   highlight.js) are served from node_modules, PDF.js is stubbed, and
-//   WebLLM / Transformers.js are replaced by mocks, so tests
-//   need no network, GPU or model downloads;
+// - the libraries are the app's own (lib/), except WebLLM and
+//   Transformers.js, which are replaced by mocks, so tests need no network,
+//   GPU or model downloads;
+// - requests to any other address fail the test;
 // - messages the page sends to its worker are recorded in window.__sent,
 //   and mock-engine reports in window.__calls;
 // - `fakeWorker: true` (test.use) swaps worker.js for fake-worker.js, whose
@@ -19,25 +19,13 @@ import { workerModels } from "./models.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
-const nm = p => path.join(ROOT, "node_modules", p);
 
 const JS = "text/javascript; charset=utf-8";
-const CORS = { "Access-Control-Allow-Origin": "*" };
 
-// Keep in sync with index.html, worker.js and sw.js.
-export const LIBRARIES = {
-  "https://unpkg.com/vue@3.5.44/dist/vue.global.prod.js": nm("vue/dist/vue.global.prod.js"),
-  "https://unpkg.com/vue-router@4.6.4/dist/vue-router.global.prod.js": nm("vue-router/dist/vue-router.global.prod.js"),
-  "https://cdn.jsdelivr.net/npm/marked@18.1.1/lib/marked.umd.js": nm("marked/lib/marked.umd.js"),
-  "https://cdn.jsdelivr.net/npm/dompurify@3.4.17/dist/purify.min.js": nm("dompurify/dist/purify.min.js"),
-  "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js": nm("@highlightjs/cdn-assets/highlight.min.js"),
-  "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.84/+esm": path.join(HERE, "mock-webllm.js"),
-  "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2": path.join(HERE, "mock-transformers.js"),
-};
-
-const PDF_STUB =
-  "export const GlobalWorkerOptions = {};\n" +
-  "export function getDocument() { throw new Error('PDF parsing is not available in tests'); }\n";
+const MOCKS = [
+  [/\/lib\/web-llm@[^/]+\/index\.js$/, path.join(HERE, "mock-webllm.js")],
+  [/\/lib\/transformers@[^/]+\/transformers\.min\.js$/, path.join(HERE, "mock-transformers.js")],
+];
 
 function fakeWorkerSource() {
   const src = fs.readFileSync(path.join(HERE, "fake-worker.js"), "utf8");
@@ -45,11 +33,9 @@ function fakeWorkerSource() {
 }
 
 async function routeLibraries(context) {
-  for (const [url, file] of Object.entries(LIBRARIES)) {
-    await context.route(url, r => r.fulfill({ path: file, contentType: JS, headers: CORS }));
+  for (const [url, file] of MOCKS) {
+    await context.route(url, r => r.fulfill({ path: file, contentType: JS }));
   }
-  await context.route("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/**", r =>
-    r.fulfill({ body: PDF_STUB, contentType: JS, headers: CORS }));
 }
 
 export const test = base.extend({
@@ -58,6 +44,11 @@ export const test = base.extend({
 
   app: [async ({ context, fakeWorker, downloaded }, use) => {
     const state = { mode: { f16: true } };
+    const outside = [];
+    context.on("request", r => {
+      const url = new URL(r.url());
+      if (/^(https?|wss?):$/.test(url.protocol) && url.hostname !== "localhost") outside.push(r.url());
+    });
     await routeLibraries(context);
     await context.route("**/__mode", r => r.fulfill({ json: state.mode }));
     if (fakeWorker) {
@@ -86,6 +77,7 @@ export const test = base.extend({
     await use({
       setMode(mode) { state.mode = mode; },
     });
+    expect(outside, "requests to other addresses").toEqual([]);
   }, { auto: true }],
 });
 

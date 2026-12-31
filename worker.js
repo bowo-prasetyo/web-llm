@@ -1,16 +1,19 @@
 // Pinned to 0.2.84. WebLLM 0.2.86 produces garbage text ("outer outer
 // outer…") with the same models and settings that work on 0.2.84, so check
 // a real chat before moving this pin to a newer version.
-// Loaded straight from jsDelivr (esm.run only redirects there), so the
-// service worker (sw.js) can keep a copy for offline use; keep the URL in
-// sync with the LIBS list in sw.js.
+// The libraries are the app's own copies (lib/, tools/fetch-libraries.js);
+// keep the paths in sync with the LIBS list in sw.js.
 import {
-  CreateMLCEngine
-} from "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.84/+esm";
+  CreateMLCEngine,
+  prebuiltAppConfig
+} from "./lib/web-llm@0.2.84/index.js";
 
 import {
-  pipeline
-} from "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2";
+  pipeline,
+  env as transformersEnv
+} from "./lib/transformers@2.17.2/transformers.min.js";
+
+import { withLibraryHashes } from "./model-libraries.js";
 
 import { DEFAULT_PERSONA_PROMPT } from "./personas.js";
 import { stripThinking } from "./markdown.js";
@@ -22,11 +25,17 @@ import {
   INDEX_MIN_CHARS,
   chunkText,
   buildAttachmentContext,
+  WRAPPER_TOKENS,
   withAttachments,
 } from "./attachments.js";
 
 // Keep in sync with the import URL above; shown in Settings → This device.
 const WEBLLM_VERSION = "0.2.84";
+
+// The engine Transformers.js runs on, from lib/ too (by default it comes
+// from a CDN). One thread, so it always uses the one build kept there.
+transformersEnv.backends.onnx.wasm.wasmPaths = new URL("./lib/transformers@2.17.2/", import.meta.url).href;
+transformersEnv.backends.onnx.wasm.numThreads = 1;
 
 // The UI sends the current chat persona's prompt as USER_CONFIG.system_prompt.
 // Fallback used when it is not set.
@@ -709,6 +718,7 @@ async function initialize() {
       engine = await CreateMLCEngine(
         MODEL,
         {
+          appConfig: withLibraryHashes(prebuiltAppConfig),
           initProgressCallback: (progress) => {
             const pct = Math.round((progress.progress || 0) * 100);
             const isDownloading =
@@ -1570,7 +1580,7 @@ async function attachmentContext(prompt, contextWindow, maxTokens) {
   if (!chatDocs.docs.length) return null;
   await indexingQueue; // a document attached a moment ago is ready first
 
-  const available = contextWindow - maxTokens - 64 -
+  const available = contextWindow - maxTokens - 64 - WRAPPER_TOKENS -
     estimateTokens([{ content: getSystemPrompt() }, { content: prompt }]);
   const budgetTokens = Math.floor(available * 0.75); // the rest for recent turns
 

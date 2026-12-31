@@ -34,8 +34,8 @@ test("after one online visit, the app works with no network", async ({ page, con
     for (const name of await caches.keys()) out[name] = (await (await caches.open(name)).keys()).map(r => r.url);
     return out;
   });
-  const libs = saved["webllm-libs-v1"] || [];
-  for (const lib of ["vue@3.5.44", "vue-router@4.6.4", "marked@18.1.1", "dompurify@3.4.17", "highlightjs", "pdf.min.mjs", "pdf.worker.min.mjs", "web-llm@0.2.84/+esm", "transformers@2.17.2"]) {
+  const libs = saved["webllm-libs-v2"] || [];
+  for (const lib of ["vue@3.5.44", "vue-router@4.6.4", "marked@18.1.1", "dompurify@3.4.17", "highlight.js@", "pdf.min.mjs", "pdf.worker.min.mjs", "web-llm@0.2.84/index.js", "transformers@2.17.2"]) {
     check(libs.some(u => u.includes(lib)), `library saved: ${lib}`);
   }
   check((saved["webllm-shell-v1"] || []).length >= 16, "app files saved");
@@ -49,7 +49,7 @@ test("after one online visit, the app works with no network", async ({ page, con
   await expect(page.locator(".footer textarea")).toBeVisible();
   await expect(page.locator(".offline-badge")).toBeVisible();
   await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
-  check(await page.evaluate(() => !!(window.Vue && window.marked && window.DOMPurify && window.hljs && window.pdfjsLib)), "all libraries load from the saved copies");
+  check(await page.evaluate(() => !!(window.Vue && window.marked && window.DOMPurify && window.hljs)), "all libraries load from the saved copies");
   await send(page, "hello offline", 800);
   await expect(page.locator(".message.assistant").last()).toContainText("reply");
 

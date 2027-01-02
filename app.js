@@ -2022,7 +2022,15 @@ const Home = {
       }
       setPendingWork(file.name, "reading"); // to explain it if the page closes
       try {
-        const record = await readAndAttach(file);
+        const record = await readAndAttach(file, pause ? message => {
+          // In a dialog: the model's loading messages replace the status line
+          askConfirm({
+            icon: "⚠",
+            title: t("attachments.not-attached-title"),
+            message: message().replace(/^⚠\s*/, ""),
+            cancelText: "",
+          });
+        } : undefined);
         if (pause && record && attachmentView(record).status === "indexing") await indexSettled(record.id);
       } finally {
         if (pendingWork.phase === "reading") setPendingWork("", "");
@@ -2031,13 +2039,13 @@ const Home = {
     }
 
     // Returns the saved document, or undefined if it couldn't be attached
-    async function readAndAttach(file) {
+    async function readAndAttach(file, showFailure = setStatus) {
       const id = genId();
       const chatId = currentSessionId.value;
       attachments.value = [...attachments.value, { id, name: file.name, chars: 0, status: "reading" }];
       const drop = message => {
         attachments.value = attachments.value.filter(a => a.id !== id);
-        setStatus(message);
+        showFailure(message);
       };
 
       let text;

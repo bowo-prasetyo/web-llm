@@ -98,3 +98,11 @@ test("models that crashed here are skipped; the smallest have no lighter one", (
   expect(lighterModel("SmolLM2-360M-Instruct-q4f32_1-MLC", SIZES, ALL)).toBe("");
   expect(lighterModel("Unknown-q4f32_1-MLC", SIZES, ALL)).toBe("");
 });
+
+test("a page that closed while reading a file isn't held against the model", () => {
+  const s = memoryStorage();
+  markPending(s, "report.pdf", "reading");
+  expect(detectCrash(s)).toEqual({ file: "report.pdf", phase: "reading" });
+  expect(s.getItem(PENDING_KEY)).toBeNull();
+  expect(loadCrashes(s)).toEqual({});
+});

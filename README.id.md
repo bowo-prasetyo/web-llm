@@ -485,7 +485,7 @@ npm run test:e2e      # the app in Chromium
 * Pengujian tidak memerlukan jaringan, GPU, atau unduhan model: pustakanya adalah salinan milik aplikasi (`lib/`), dan WebLLM diganti dengan tiruan berskrip (`tests/support/mock-webllm.js`). Pengujian gagal jika halaman menghubungi alamat lain; sebagian uji antarmuka memakai worker palsu (`tests/support/fake-worker.js`) yang membaca daftar modelnya dari `worker.js`
 * **Tangkapan layar dokumentasi** (`docs/screenshot.png`, `docs/screenshot-phone.png`, versi bahasa Indonesianya `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, dan versi bahasa Jepangnya `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) digambar oleh `npm run screenshots` (`tests/screenshots/docs.spec.js`) dengan tiruan yang sama, jadi bisa digambar ulang setelah perubahan antarmuka apa pun tanpa GPU. Chat yang ditampilkan di tangkapan layar bahasa Inggris adalah percakapan sungguhan dengan Qwen3.5 2B yang disimpan sebagai chat, jadi balasannya adalah kata-kata model itu sendiri; tangkapan layar bahasa Indonesia dan bahasa Jepang menampilkan layar pembuka dan pemilih model, yang tidak berisi balasan model. `npm test` tidak menyentuh gambar-gambar ini
 * GitHub Actions menjalankan semuanya pada setiap pull request dan setiap push ke `main` (`.github/workflows/tests.yml`)
-* Untuk mengubah versi sebuah pustaka, ubah di `tools/fetch-libraries.js`, jalankan `npm run libraries` (mengunduh paket npm ke `lib/` dan mencatat hash-nya), hapus folder lama, lalu ubah versinya di `index.html`, `worker.js` (beserta konstanta `WEBLLM_VERSION`-nya), `documents.js`, `sw.js`, dan daftar pustaka di `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` gagal jika ada yang tidak cocok. Untuk WebLLM, perbarui juga hash di `model-libraries.js` (`tools/hash-model-libraries.js`), dan coba chat sungguhan di perangkat dengan GPU
+* Untuk mengubah versi sebuah pustaka, ubah di `tools/fetch-libraries.js`, jalankan `npm run libraries` (mengunduh paket npm ke `lib/` dan mencatat hash-nya), hapus folder lama, lalu ubah versinya di `index.html`, `worker.js` (beserta konstanta `WEBLLM_VERSION`-nya), `embedder.js`, `documents.js`, `sw.js`, dan daftar pustaka di `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` gagal jika ada yang tidak cocok. Untuk WebLLM, perbarui juga hash di `model-libraries.js` (`tools/hash-model-libraries.js`), dan coba chat sungguhan di perangkat dengan GPU
 
 ## Merilis versi baru
 
@@ -499,7 +499,7 @@ Pengujian memeriksa bahwa ketiga nomor versi itu sama.
 ## Deploy ke GitHub Pages
 
 1. Buat repositori GitHub
-2. Unggah semua file proyek (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `lib/`, `locales/`, `id/`, dan `ja/`
+2. Unggah semua file proyek (`index.html`, `app.js`, `theme.js`, `worker.js`, `embedder.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) serta folder `icons/`, `fonts/`, `lib/`, `locales/`, `id/`, dan `ja/`
 3. Push ke branch `main`
 4. Buka **Settings → Pages**
 5. Atur **Source** ke `Deploy from branch`, branch `main`, folder `/root`
@@ -548,6 +548,7 @@ Data yang di-cache bisa mencakup bobot model AI (bisa beberapa GB), dokumen terl
 |---|---|
 | `app.js` | Antarmuka Vue 3 — routing, pengelolaan sesi, setelan, jembatan ke worker, pilihan bahasa |
 | `worker.js` | Worker inferensi AI — mesin WebLLM, dokumen terlampir, streaming |
+| `embedder.js` | Model pencarian untuk dokumen terlampir, di worker tersendiri agar memorinya bisa dibebaskan |
 | `attachments.js` | Memecah dokumen terlampir menjadi potongan dan memilih apa yang diberikan kepada model |
 | `documents.js` | Membaca teks file lampiran (PDF.js), berhenti di batas panjang |
 | `chatimport.js` | Memeriksa file chat hasil ekspor sebelum isinya disimpan |
@@ -581,6 +582,7 @@ app.js
 └── Shared state        — reactive refs shared between both pages
 
 worker.js
+embedder.js
 ├── initialize()        — device profile detection, model loading, model check
 ├── generate()          — attached documents, context fitting, streamed reply
 ├── continueReply()     — finishes a cut-off reply when the user presses Continue
@@ -613,7 +615,7 @@ Balasan yang mengalir → antarmuka
 |---|---|
 | WebGPU tidak tersedia | Menangkap kesalahan GPU yang tidak kompatibel, menampilkan layar pemecahan masalah yang ramah dengan tombol coba lagi |
 | Pemulihan crash Tokenizer | Mendeteksi kesalahan WASM `Tokenizer*`, mengatur ulang mesin agar permintaan berikutnya bersih |
-| Batas waktu pembuatan balasan | Balasan hanya dipotong jika berhenti membuat kemajuan: tidak ada kata pertama dalam 3 menit, atau tidak ada teks baru selama 1 menit (ditambah batas pengaman 20 menit). Balasan yang lambat tetapi terus berjalan selalu selesai. Balasan sebagian disimpan, atau dijelaskan mengapa tidak ada balasan |
+| Batas waktu pembuatan balasan | Balasan hanya dipotong jika berhenti membuat kemajuan: tidak ada kata pertama dalam 3 menit (ditambah 0,2 detik per token yang harus dibaca model), atau tidak ada teks baru selama 1 menit (ditambah batas pengaman 20 menit). Balasan yang lambat tetapi terus berjalan selalu selesai. Balasan sebagian disimpan, atau dijelaskan mengapa tidak ada balasan |
 | Pemeriksaan model | Setelah sebuah model pertama kali dimuat di sebuah perangkat, balasan singkat diperiksa apakah berisi sampah; model q4f16 yang gagal (atau yang memerlukan dukungan 16-bit yang tidak dimiliki GPU) mendapat tawaran pengganti q4f32 |
 | Penjaga balasan yang rusak | Balasan yang berubah menjadi beberapa kata berulang dihentikan, diganti dengan penjelasan beserta Coba lagi, dan tidak dimasukkan ke ingatan model |
 | Penyesuaian konteks | Sebelum setiap balasan, giliran paling lama lalu konteks dokumen dibuang agar prompt muat di jendela konteks |

@@ -250,7 +250,7 @@ const sharedConfirm = Vue.reactive({
   subject: "",   // shown in bold above the message (e.g. a model or chat name)
   message: "",
   confirmText: "",
-  cancelText: "",
+  cancelText: "",   // "" in a notice with just one button
   danger: false,
   resolve: null,
 });
@@ -294,7 +294,7 @@ const ConfirmDialog = {
           <template v-if="c.subject"><strong class="confirm-subject">{{ c.subject }}</strong><br><br></template>{{ c.message }}
         </p>
         <div class="modal-actions">
-          <button type="button" class="action-btn secondary" data-autofocus @click="answer(false)">{{ c.cancelText }}</button>
+          <button v-if="c.cancelText" type="button" class="action-btn secondary" data-autofocus @click="answer(false)">{{ c.cancelText }}</button>
           <button type="button" class="action-btn" :class="c.danger ? 'danger' : 'primary'" @click="answer(true)">{{ c.confirmText }}</button>
         </div>
       </div>
@@ -395,6 +395,13 @@ function deviceInfo() {
   const ua = navigator.userAgent || "";
   const tablet = !mobile && (/Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
   return { mobile, tablet, memoryGB };
+}
+
+// Phones and tablets: little memory, and the browser closes a page that
+// uses too much
+function isSmallDevice() {
+  const { mobile, tablet } = deviceInfo();
+  return mobile || tablet;
 }
 
 const { ref: vRef, reactive } = Vue;
@@ -509,7 +516,7 @@ function keepDownloadedModels() {
 
 // ── Page crashes (out of memory) ──────────────────────────────────────────
 // See crash.js. Checked once, as the page opens and before any model loads.
-const startupCrash = detectCrash(localStorage);    // { model, phase } or null
+const startupCrash = detectCrash(localStorage);    // { model, phase }, { file, phase } or null
 const sharedModelCrashes = vRef(loadCrashes(localStorage)); // {modelId: {phase, ts}}
 
 // What the page is doing that could run out of memory, or "" (idle). The
@@ -675,7 +682,7 @@ setupOffline();
 // the offline copies, so the reload gets the new version even when slow.
 const sharedUpdateAvailable = vRef(false);
 const APP_FILES = [
-  "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./theme.js", "./worker.js", "./sw.js", "./style.css",
+  "./index.html", "./id/index.html", "./ja/index.html", "./app.js", "./theme.js", "./worker.js", "./embedder.js", "./sw.js", "./style.css",
   "./personas.js", "./markdown.js", "./quality.js", "./context.js",
   "./picker.js", "./chatstore.js", "./attachments.js", "./documents.js", "./chatimport.js", "./settings.js",
   "./model-libraries.js", "./pace.js",
@@ -1288,7 +1295,7 @@ const Home = {
           <!-- A real button opening a hidden file input: a visible-but-tiny
                input would add the browser's "No file chosen" text to copied
                text and screen readers. -->
-          <button type="button" class="upload-btn" :title="$t('composer.attach-title')" @click="$refs.attachInput.click()">
+          <button type="button" class="upload-btn" :title="$t('composer.attach-title')" :disabled="attachBusy" @click="$refs.attachInput.click()">
             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
             </svg>
@@ -1853,7 +1860,8 @@ const Home = {
     // page runs out of memory while answering (see crash.js).
     function askModel(message) {
       setPendingWork(settings.value.model, "answering");
-      getWorker().postMessage(message);
+      const speed = sharedModelSpeed.value[settings.value.model];
+      getWorker().postMessage({ ...message, shortDocuments: isSmallDevice() || isSlow(speed?.wps) });
     }
 
     function addMessage(role, content) {
@@ -1918,6 +1926,9 @@ const Home = {
       };
     }
 
+    // In the language's own units: 51K, 51 rb, 5.1万
+    const shortNumber = n => formatNumber(n, { notation: "compact" });
+
     function attachmentMeta(a) {
       if (a.status === "reading") return t("attachments.reading");
       if (a.status === "indexing") {
@@ -1925,7 +1936,7 @@ const Home = {
       }
       if (a.status === "error") return t("attachments.cant-search");
       return a.chars >= 1000
-        ? t("attachments.chars-thousands", { count: Math.round(a.chars / 1000) })
+        ? t("attachments.chars-thousands", { count: shortNumber(a.chars) })
         : t("attachments.chars", { count: a.chars });
     }
 
@@ -1934,6 +1945,7 @@ const Home = {
       getWorker().postMessage({
         type: "set-attachments",
         chatId: currentSessionId.value,
+        saveMemory: isSmallDevice(),
         docs: attachmentRecords.map(r => ({ id: r.id, name: r.name, text: r.text, chunks: r.chunks || null })),
       });
     }
@@ -1946,6 +1958,32 @@ const Home = {
       attachments.value = list.map(r => attachmentView(r));
       sendAttachments();
     }
+
+    // On phones, a PDF is read and indexed with no model loaded: together
+    // they can need more memory than the phone has, and the page closes.
+    // Ending the worker is what frees the model's memory.
+    function pauseModel() {
+      worker = replaceWorker(onWorkerMessage);
+      getWorker().onerror = onWorkerError;
+      sharedLoadedKey.value = "";
+      modelLoading.value = true; // no questions or other chats meanwhile
+    }
+
+    function resumeModel() {
+      modelLoading.value = false;
+      return applySettings();
+    }
+
+    // Resolved when the document is indexed, can't be, or is gone
+    const indexWaits = new Map(); // attachment id -> resolve
+    const indexSettled = id => new Promise(resolve => indexWaits.set(id, resolve));
+    function settleIndex(id) {
+      indexWaits.get(id)?.();
+      indexWaits.delete(id);
+    }
+
+    // On phones, attaching waits for the model: reading may have to pause it
+    const attachBusy = Vue.computed(() => isSmallDevice() && (loading.value || modelLoading.value));
 
     // Attach a file to the chat on screen
     async function attachFile(event) {
@@ -1976,6 +2014,24 @@ const Home = {
         if (!ok) return;
       }
 
+      if (!isSmallDevice() || loading.value || modelLoading.value) return readAndAttach(file);
+      const pause = isPdf(file) && !!sharedLoadedKey.value;
+      if (pause) {
+        pauseModel();
+        setStatus(() => t("attachments.model-paused", { name: file.name }));
+      }
+      setPendingWork(file.name, "reading"); // to explain it if the page closes
+      try {
+        const record = await readAndAttach(file);
+        if (pause && record && attachmentView(record).status === "indexing") await indexSettled(record.id);
+      } finally {
+        if (pendingWork.phase === "reading") setPendingWork("", "");
+        if (pause) await resumeModel();
+      }
+    }
+
+    // Returns the saved document, or undefined if it couldn't be attached
+    async function readAndAttach(file) {
       const id = genId();
       const chatId = currentSessionId.value;
       attachments.value = [...attachments.value, { id, name: file.name, chars: 0, status: "reading" }];
@@ -1989,7 +2045,7 @@ const Home = {
         text = await readDocumentText(file);
       } catch (err) {
         drop(() => err instanceof DocumentTooLongError
-          ? t("attachments.too-long", { name: file.name, max: MAX_ATTACHMENT_CHARS / 1000 })
+          ? t("attachments.too-long", { name: file.name, max: shortNumber(MAX_ATTACHMENT_CHARS) })
           : err instanceof NotPdfError
           ? t("attachments.not-pdf", { name: file.name })
           : t("attachments.couldnt-read", { name: file.name, error: err.message }));
@@ -2012,9 +2068,11 @@ const Home = {
       sendAttachments();
       const temporary = (await chatStoreReady).kind === "localstorage";
       setStatus(() => t(temporary ? "attachments.attached-temporary" : "attachments.attached", { name: file.name }));
+      return record;
     }
 
     function removeAttachment(id) {
+      settleIndex(id);
       attachmentRecords = attachmentRecords.filter(r => r.id !== id);
       attachments.value = attachments.value.filter(a => a.id !== id);
       writeQueue = writeQueue
@@ -2334,6 +2392,7 @@ const Home = {
           break;
 
         case "attachment-indexed": {
+          settleIndex(data.id);
           const record = attachmentRecords.find(r => r.id === data.id);
           if (record) {
             record.chunks = data.chunks;
@@ -2348,6 +2407,7 @@ const Home = {
         }
 
         case "attachment-error":
+          settleIndex(data.id);
           if (data.chatId !== currentSessionId.value) break;
           attachments.value = attachments.value.map(a => a.id === data.id
             ? { ...a, status: "error", error: data.error
@@ -3328,6 +3388,7 @@ const Home = {
         : t("statusbar.worker-load-failed");
       console.error("Worker error:", msg, err);
       setStatus(() => t("statusbar.worker-error", { error: msg }));
+      for (const id of [...indexWaits.keys()]) settleIndex(id);
       loading.value = false;
       modelLoading.value = false;
     }
@@ -3342,6 +3403,15 @@ const Home = {
       getWorker().postMessage({
         type: "init",
       });
+      if (startupCrash?.phase === "reading") {
+        askConfirm({
+          icon: "⚠",
+          title: t("crash.title-page"),
+          subject: startupCrash.file,
+          message: t("crash.body-reading"),
+          cancelText: "",
+        });
+      }
       // Restore conversation after a short tick so the worker has
       // processed "init" and sent back "models" before we send history.
       // The actual restore-history is sent once the model finishes loading,
@@ -3564,6 +3634,7 @@ const Home = {
       messagesContainer,
       send,
       attachFile,
+      attachBusy,
       attachments,
       attachmentMeta,
       removeAttachment,

@@ -8,17 +8,22 @@ import { segmentWordCount } from "./quality.js";
 // A reply is only cut off when it stops making progress, not because it is
 // long: on a slow GPU a healthy reply can take many minutes.
 export const TIME_LIMITS = {
-  firstTextMs: 180000,  // waiting for the first words (reading a long prompt)
+  firstTextMs: 180000,  // waiting for the first words…
+  readMsPerToken: 200,  // …plus this for each token the model has to read
   stallMs:      60000,  // no new text for this long once the reply started
   maxMs:      1200000,  // safety cap for a whole reply: 20 minutes
 };
 
 // Why a reply should be cut off now, or null to keep going.
-// "first": no text yet after firstTextMs; "stall": no new text for stallMs;
+// "first": no text yet after firstTextMs, plus the time to read the
+// question, history and documents (promptTokens); "stall": no new text for stallMs;
 // "max": the whole reply took longer than maxMs.
-export function timeLimitReason({ now, start, lastTextAt }, limits = TIME_LIMITS) {
+export function timeLimitReason({ now, start, lastTextAt, promptTokens = 0 }, limits = TIME_LIMITS) {
   if (now - start > limits.maxMs) return "max";
-  if (!lastTextAt) return now - start > limits.firstTextMs ? "first" : null;
+  if (!lastTextAt) {
+    const wait = limits.firstTextMs + promptTokens * (limits.readMsPerToken || 0);
+    return now - start > wait ? "first" : null;
+  }
   return now - lastTextAt > limits.stallMs ? "stall" : null;
 }
 

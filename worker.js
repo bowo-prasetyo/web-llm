@@ -8,11 +8,6 @@ import {
   prebuiltAppConfig
 } from "./lib/web-llm@0.2.84/index.js";
 
-import {
-  pipeline,
-  env as transformersEnv
-} from "./lib/transformers@2.17.2/transformers.min.js";
-
 import { withLibraryHashes } from "./model-libraries.js";
 
 import { DEFAULT_PERSONA_PROMPT } from "./personas.js";
@@ -23,6 +18,7 @@ import { STATUS } from "./status.js";
 import { timeLimitReason, withTimeLimits, wordCount, measureSpeed } from "./pace.js";
 import {
   INDEX_MIN_CHARS,
+  SHORT_EXCERPT_TOKENS,
   chunkText,
   buildAttachmentContext,
   WRAPPER_TOKENS,
@@ -31,11 +27,6 @@ import {
 
 // Keep in sync with the import URL above; shown in Settings → This device.
 const WEBLLM_VERSION = "0.2.84";
-
-// The engine Transformers.js runs on, from lib/ too (by default it comes
-// from a CDN). One thread, so it always uses the one build kept there.
-transformersEnv.backends.onnx.wasm.wasmPaths = new URL("./lib/transformers@2.17.2/", import.meta.url).href;
-transformersEnv.backends.onnx.wasm.numThreads = 1;
 
 // The UI sends the current chat persona's prompt as USER_CONFIG.system_prompt.
 // Fallback used when it is not set.
@@ -351,8 +342,6 @@ let SESSION_HISTORY = [];
 
 let engine = null;
 let initializingPromise = null;
-let embedder = null;
-let embedderPromise = null;
 // Documents attached to the chat on screen (sent by the app with
 // "set-attachments"): { chatId, docs: [{ id, name, text, chunks }] }
 let chatDocs = { chatId: null, docs: [] };
@@ -891,7 +880,7 @@ function joinSeparator(prefix, next) {
 // that keeps repeating the same sentence (cut back to before the repeats).
 // Returns { full, finishReason, stopped, timedOut, degenerate, loopCut,
 // superseded }; `full` is prefix + new text.
-async function streamReply(messages, maxTokens, { prefix = "", generationStart }) {
+async function streamReply(messages, maxTokens, { prefix = "" } = {}) {
   const result = {
     full: prefix, finishReason: null, stopped: false, timedOut: false,
     timeReason: null, degenerate: false, loopCut: false, superseded: false,
@@ -899,6 +888,11 @@ async function streamReply(messages, maxTokens, { prefix = "", generationStart }
 
   IS_GENERATING = true;
   LAST_STREAM_TIME = 0;
+
+  // The time limits count from here, when the model starts reading: not
+  // from the question, which may first load the model or search a document
+  const start = Date.now();
+  const promptTokens = estimateTokens(messages);
 
   const completion = await engine.chat.completions.create({
     messages,
@@ -928,7 +922,7 @@ async function streamReply(messages, maxTokens, { prefix = "", generationStart }
   // interruptGenerate() then ends the stream.
   const timeUp = () => {
     if (result.timedOut) return true;
-    const reason = timeLimitReason({ now: Date.now(), start: generationStart, lastTextAt }, limits);
+    const reason = timeLimitReason({ now: Date.now(), start, lastTextAt, promptTokens }, limits);
     if (!reason) return false;
     result.timedOut = true;
     result.timeReason = reason;
@@ -1110,9 +1104,8 @@ function cutOffReason(result) {
   return null;
 }
 
-async function generate(prompt) {
+async function generate(prompt, { shortDocuments = false } = {}) {
   try {
-    const generationStart = Date.now();
     ACTIVE_GENERATION = true;
     STOP_REQUESTED = false;
 
@@ -1131,7 +1124,7 @@ async function generate(prompt) {
     try {
       // Documents attached to this chat go into this request only, never
       // into SESSION_HISTORY (they would be replayed on every later turn).
-      const docContext = await attachmentContext(prompt, contextWindow, maxTokens);
+      const docContext = await attachmentContext(prompt, contextWindow, maxTokens, shortDocuments);
       let augmentedPrompt = withAttachments(prompt, docContext);
 
       history.push({ role: "user", content: prompt });
@@ -1168,7 +1161,7 @@ async function generate(prompt) {
       }
       ensureEngine();
 
-      result = await streamWithRecovery(apiHistory, maxTokens, { generationStart });
+      result = await streamWithRecovery(apiHistory, maxTokens);
     } catch (err) {
       if (await handleGenerationError(err)) return;
     }
@@ -1215,7 +1208,6 @@ const CONTINUE_PROMPT =
 
 async function continueReply(previous) {
   try {
-    const generationStart = Date.now();
     ACTIVE_GENERATION = true;
     STOP_REQUESTED = false;
 
@@ -1244,7 +1236,7 @@ async function continueReply(previous) {
 
     let result;
     try {
-      result = await streamWithRecovery(fitted.history, maxTokens, { prefix: previous, generationStart });
+      result = await streamWithRecovery(fitted.history, maxTokens, { prefix: previous });
     } catch (err) {
       if (await handleGenerationError(err)) return;
     }
@@ -1368,7 +1360,7 @@ self.onmessage = async (event) => {
         // The UI sends its current settings with every message so edits
         // (system prompt, temperature, …) apply without pressing Apply.
         applySamplingConfig(data.config);
-        await generate(data.prompt);
+        await generate(data.prompt, { shortDocuments: !!data.shortDocuments });
         break;
 
       case "continue":
@@ -1378,6 +1370,7 @@ self.onmessage = async (event) => {
 
       case "set-attachments":
         // The documents attached to the chat on screen
+        saveMemory = !!data.saveMemory;
         setAttachments(data.chatId, data.docs || []);
         break;
 
@@ -1464,65 +1457,56 @@ function resetUnloadTimer() {
   
 };
 
-async function initializeEmbedder() {
+// The search model runs in its own worker (embedder.js). Where memory is
+// short it is ended after each use; otherwise it stays for the next one.
+let embedder = null;
+let embedderUsers = 0;
+let embedderCalls = new Map(); // id -> { resolve, reject }
+let embedderCallId = 0;
+let saveMemory = false;        // set by the app, with "set-attachments"
 
-  // Already loaded
-  if (embedder) {
-    return embedder;
-  }
-
-  // Already loading
-  if (embedderPromise) {
-    return embedderPromise;
-  }
-
-  postMessage({
-    type: "status",
-    code: STATUS.LOADING_EMBEDDER,
-  });
-
-  embedderPromise = (async () => {
-
-    try {
-
-      const model = await pipeline(
-        "feature-extraction",
-        "Xenova/all-MiniLM-L6-v2"
-      );
-
-      embedder = model;
-
-      postMessage({
-        type: "status",
-        code: STATUS.EMBEDDER_LOADED,
-      });
-
-      return embedder;
-
-    } catch (err) {
-
-      // IMPORTANT:
-      // allow retry after failure
-      embedderPromise = null;
-
-      throw err;
-    }
-
-  })();
-
-  return embedderPromise;
+function stopEmbedder(reason = "stopped") {
+  const calls = embedderCalls;
+  embedderCalls = new Map();
+  if (embedder) embedder.terminate();
+  embedder = null;
+  for (const { reject } of calls.values()) reject(new Error(reason));
 }
 
-async function createEmbedding(text) {
+function startEmbedder() {
+  postMessage({ type: "status", code: STATUS.LOADING_EMBEDDER });
+  embedder = new Worker(new URL("./embedder.js", import.meta.url), { type: "module" });
+  embedder.onmessage = ({ data }) => {
+    if (data.ready) {
+      postMessage({ type: "status", code: STATUS.EMBEDDER_LOADED });
+      return;
+    }
+    const call = embedderCalls.get(data.id);
+    embedderCalls.delete(data.id);
+    if (!call) return;
+    if (data.embedding) call.resolve(data.embedding);
+    else call.reject(new Error(data.error));
+  };
+  embedder.onerror = event => stopEmbedder(event.message || "");
+}
 
-  await initializeEmbedder();
-
-  const output = await embedder(text, {
-    pooling: "mean",
-    normalize: true,
+function createEmbedding(text) {
+  if (!embedder) startEmbedder();
+  const id = ++embedderCallId;
+  return new Promise((resolve, reject) => {
+    embedderCalls.set(id, { resolve, reject });
+    embedder.postMessage({ id, text });
   });
+}
 
-  return Array.from(output.data);
+// Run `work`, which needs the search model, and then free it if wanted
+async function withEmbedder(work) {
+  embedderUsers++;
+  try {
+    return await work();
+  } finally {
+    if (--embedderUsers === 0 && saveMemory) stopEmbedder();
+  }
 }
 
 // ── Attached documents ────────────────────────────────────────────────────
@@ -1556,15 +1540,18 @@ function setAttachments(chatId, docs) {
 
 async function indexDocument(chatId, doc) {
   try {
-    await initializeEmbedder();
     const pieces = chunkText(doc.text);
     const chunks = [];
-    for (let i = 0; i < pieces.length; i++) {
-      // Stop if the document was removed or another chat is on screen
-      if (chatDocs.chatId !== chatId || !chatDocs.docs.includes(doc)) return;
-      postMessage({ type: "attachment-progress", chatId, id: doc.id, current: i + 1, total: pieces.length });
-      chunks.push({ text: pieces[i], embedding: await createEmbedding(pieces[i]) });
-    }
+    const finished = await withEmbedder(async () => {
+      for (let i = 0; i < pieces.length; i++) {
+        // Stop if the document was removed or another chat is on screen
+        if (chatDocs.chatId !== chatId || !chatDocs.docs.includes(doc)) return false;
+        postMessage({ type: "attachment-progress", chatId, id: doc.id, current: i + 1, total: pieces.length });
+        chunks.push({ text: pieces[i], embedding: await createEmbedding(pieces[i]) });
+      }
+      return true;
+    });
+    if (!finished) return;
     doc.chunks = chunks;
     postMessage({ type: "attachment-indexed", chatId, id: doc.id, chunks });
   } catch (err) {
@@ -1575,8 +1562,10 @@ async function indexDocument(chatId, doc) {
 }
 
 // What to put in front of the model from the attached documents: all of
-// them if they fit, otherwise the parts that best match the question.
-async function attachmentContext(prompt, contextWindow, maxTokens) {
+// them if they fit, otherwise the parts that best match the question. With
+// shortDocuments (phones and slow models, where reading takes minutes), only
+// the best few parts of a long document even if all of it fits.
+async function attachmentContext(prompt, contextWindow, maxTokens, shortDocuments) {
   if (!chatDocs.docs.length) return null;
   await indexingQueue; // a document attached a moment ago is ready first
 
@@ -1586,10 +1575,13 @@ async function attachmentContext(prompt, contextWindow, maxTokens) {
 
   let queryEmbedding = null;
   const tooBig = estimateTokens(chatDocs.docs.map(d => ({ content: d.text }))) > budgetTokens;
-  if (tooBig && chatDocs.docs.some(d => d.chunks)) {
-    try { queryEmbedding = await createEmbedding(prompt); } catch {}
+  if ((tooBig || shortDocuments) && chatDocs.docs.some(d => d.chunks)) {
+    try { queryEmbedding = await withEmbedder(() => createEmbedding(prompt)); } catch {}
   }
-  return buildAttachmentContext({ docs: chatDocs.docs, queryEmbedding, budgetTokens });
+  return buildAttachmentContext({
+    docs: chatDocs.docs, queryEmbedding, budgetTokens,
+    excerptTokens: shortDocuments ? SHORT_EXCERPT_TOKENS : Infinity,
+  });
 }
 
 // Earlier versions kept one document index shared by all chats in OPFS

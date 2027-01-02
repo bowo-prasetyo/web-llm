@@ -547,6 +547,7 @@ html, body, #app {
 }
 .clear-btn: { opacity: .35; cursor: not-allowed; }
 .upload-btn { cursor: pointer; }
+.upload-btn:disabled { opacity: .5; cursor: default; }
 
 /* ── Input row ────────────────────────────────────────────────── */
 .footer {

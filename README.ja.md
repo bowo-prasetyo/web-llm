@@ -481,7 +481,7 @@ npm run test:e2e      # the app in Chromium
 * テストにはネットワーク、GPU、モデルのダウンロードは不要です。ライブラリはアプリ自身のコピー（`lib/`）を使い、WebLLMはスクリプト化したモック（`tests/support/mock-webllm.js`）に置き換えます。ページが他のアドレスに接続するとテストは失敗します。一部のUIテストは、`worker.js` からモデル一覧を読み込む偽のworker（`tests/support/fake-worker.js`）を使います
 * **ドキュメントのスクリーンショット**（`docs/screenshot.png`、`docs/screenshot-phone.png`、そのインドネシア語版 `docs/screenshot-id.png`、`docs/screenshot-phone-id.png`、日本語版 `docs/screenshot-ja.png`、`docs/screenshot-phone-ja.png`）は、同じモックを使って `npm run screenshots`（`tests/screenshots/docs.spec.js`）で描画するので、UIを変更した後もGPUなしで描き直せます。英語のスクリーンショットのチャットは、保存されたチャットとして記録したQwen3.5 2Bとの実際の会話なので、返信はモデル自身の言葉です。インドネシア語版と日本語版はウェルカム画面とモデル選択を表示しており、モデルの返信は含みません。`npm test` は画像を変更しません
 * GitHub Actionsが、すべてのプルリクエストと `main` へのpushで全テストを実行します（`.github/workflows/tests.yml`）
-* ライブラリのバージョンを変えるには、`tools/fetch-libraries.js` を編集して `npm run libraries` を実行し（npmパッケージを `lib/` にダウンロードしてハッシュを記録します）、古いフォルダを削除して、`index.html`、`worker.js`（定数 `WEBLLM_VERSION` も）、`documents.js`、`sw.js`、`tests/e2e/offline.spec.js` のライブラリ一覧のバージョンを変えます。一致しないものがあると `tests/unit/libraries.spec.js` が失敗します。WebLLMの場合は `model-libraries.js` のハッシュも更新し（`tools/hash-model-libraries.js`）、GPUのあるデバイスで実際のチャットを確認してください
+* ライブラリのバージョンを変えるには、`tools/fetch-libraries.js` を編集して `npm run libraries` を実行し（npmパッケージを `lib/` にダウンロードしてハッシュを記録します）、古いフォルダを削除して、`index.html`、`worker.js`（定数 `WEBLLM_VERSION` も）、`embedder.js`、`documents.js`、`sw.js`、`tests/e2e/offline.spec.js` のライブラリ一覧のバージョンを変えます。一致しないものがあると `tests/unit/libraries.spec.js` が失敗します。WebLLMの場合は `model-libraries.js` のハッシュも更新し（`tools/hash-model-libraries.js`）、GPUのあるデバイスで実際のチャットを確認してください
 
 ## 新しいバージョンのリリース
 
@@ -495,7 +495,7 @@ npm run test:e2e      # the app in Chromium
 ## GitHub Pagesへのデプロイ
 
 1. GitHubリポジトリを作成します
-2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`theme.js`、`worker.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`documents.js`、`chatimport.js`、`settings.js`、`model-libraries.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`lib/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
+2. プロジェクトのすべてのファイル（`index.html`、`app.js`、`theme.js`、`worker.js`、`embedder.js`、`sw.js`、`manifest.webmanifest`、`personas.js`、`markdown.js`、`quality.js`、`context.js`、`picker.js`、`chatstore.js`、`attachments.js`、`documents.js`、`chatimport.js`、`settings.js`、`model-libraries.js`、`pace.js`、`version.js`、`crash.js`、`storage.js`、`status.js`、`i18n.js`、`style.css`、`sitemap.xml`）と、`icons/`、`fonts/`、`lib/`、`locales/`、`id/`、`ja/` フォルダーをアップロードします
 3. `main` ブランチにpushします
 4. **Settings → Pages** を開きます
 5. **Source** を `Deploy from branch`、ブランチ `main`、フォルダー `/root` にします
@@ -544,6 +544,7 @@ https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/
 |---|---|
 | `app.js` | Vue 3のUI — ルーティング、セッション管理、設定、workerとの橋渡し、言語の選択 |
 | `worker.js` | AI推論のworker — WebLLMエンジン、添付したドキュメント、ストリーミング |
+| `embedder.js` | 添付ドキュメントの検索モデル。メモリを解放できるよう専用のworkerで動きます |
 | `attachments.js` | 添付したドキュメントを部分に分け、モデルに渡すものを選ぶ |
 | `documents.js` | 添付ファイルのテキストの読み取り（PDF.js）。長さの上限で止める |
 | `chatimport.js` | エクスポートしたチャットのファイルを、保存する前に確認 |
@@ -577,6 +578,7 @@ app.js
 └── Shared state        — reactive refs shared between both pages
 
 worker.js
+embedder.js
 ├── initialize()        — device profile detection, model loading, model check
 ├── generate()          — attached documents, context fitting, streamed reply
 ├── continueReply()     — finishes a cut-off reply when the user presses Continue
@@ -609,7 +611,7 @@ WebLLMのストリーミング生成（温度 · top-p · 頻度/存在/繰り�
 |---|---|
 | WebGPUが使えない | 非対応のGPUのエラーを捕捉し、再試行付きのわかりやすいトラブルシューティング画面を表示 |
 | Tokenizerの停止からの回復 | WASMの `Tokenizer*` のエラーを検出し、次のリクエストのためにエンジンをリセット |
-| 生成のタイムアウト | 返信を打ち切るのは進まなくなったときだけ: 3分以内に最初の言葉が出ない、または1分間新しいテキストが出ない（加えて20分の安全上限）。遅くても着実に進む返信は必ず最後まで書きます。途中までの返信は残し、返信がない場合はその理由を説明します |
+| 生成のタイムアウト | 返信を打ち切るのは進まなくなったときだけ: 3分（モデルが読むトークンごとに0.2秒を加算）以内に最初の言葉が出ない、または1分間新しいテキストが出ない（加えて20分の安全上限）。遅くても着実に進む返信は必ず最後まで書きます。途中までの返信は残し、返信がない場合はその理由を説明します |
 | モデルのチェック | デバイスでモデルを初めて読み込んだ後、短い返信が意味不明でないかを確認。失敗した（またはGPUにない16ビット対応が必要な）q4f16モデルには、q4f32の代わりを提案 |
 | 崩れた返信の防止 | いくつかの語の繰り返しになった返信は止め、再試行付きの説明に置き換え、モデルの記憶から除外 |
 | コンテキストの調整 | 各返信の前に、プロンプトがコンテキスト長に収まるよう、最も古いやり取り、次にドキュメントの文脈を除く |

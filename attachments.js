@@ -16,6 +16,10 @@ import { estimateTokens } from "./context.js";
 // questions can pull out the relevant parts.
 export const INDEX_MIN_CHARS = 2000;
 
+// The most that goes in from long documents on phones and with slow models
+// (about two excerpts): reading a longer question can take them minutes.
+export const SHORT_EXCERPT_TOKENS = 550;
+
 // A chunk must be at least this similar to the question, and at least
 // half as similar as the best chunk, to be used as an excerpt.
 export const MIN_RELEVANCE = 0.2;
@@ -122,8 +126,10 @@ export function cosineSimilarity(a, b) {
 //   docs:   [{ name, text, chunks: [{ text, embedding }] | null }]
 //   queryEmbedding: embedding of the question, or null
 //   budgetTokens: how much room the documents may take
+//   excerptTokens: use at most this much of long documents when parts of
+//     them match the question, even if there is room for more
 // Returns { mode: "full" | "excerpts" | "beginning", text, names } or null.
-export function buildAttachmentContext({ docs, queryEmbedding = null, budgetTokens }) {
+export function buildAttachmentContext({ docs, queryEmbedding = null, budgetTokens, excerptTokens = Infinity }) {
   const usable = (docs || []).filter(d => d && d.text && d.text.trim());
   if (!usable.length || budgetTokens < 50) return null;
 
@@ -131,9 +137,12 @@ export function buildAttachmentContext({ docs, queryEmbedding = null, budgetToke
   const whole = d => section(d.name, d.text);
 
   // Everything fits: all of it
-  if (tokens(usable.map(whole).join("\n\n")) <= budgetTokens) {
-    return { mode: "full", text: usable.map(whole).join("\n\n"), names: usable.map(d => d.name) };
-  }
+  const everything = usable.map(whole).join("\n\n");
+  const full = tokens(everything) <= budgetTokens
+    ? { mode: "full", text: everything, names: usable.map(d => d.name) }
+    : null;
+  const longText = usable.filter(d => d.text.length > INDEX_MIN_CHARS).map(whole).join("\n\n");
+  if (full && (!queryEmbedding || tokens(longText) <= excerptTokens)) return full;
 
   // Short documents go in whole (they're cheap); the rest of the budget
   // goes to the long ones.
@@ -166,12 +175,13 @@ export function buildAttachmentContext({ docs, queryEmbedding = null, budgetToke
     let used = 0;
     for (const c of scored.filter(c => c.score >= Math.max(MIN_RELEVANCE, top * 0.5))) {
       const cost = tokens(c.text) + 4;
-      if (used + cost > budget) continue;
+      if (used + cost > Math.min(budget, excerptTokens)) continue;
       picked.push(c);
       used += cost;
     }
   }
 
+  if (!picked.length && full) return full;
   if (picked.length) {
     for (const { di } of long) {
       const mine = picked.filter(c => c.di === di).sort((a, b) => a.ci - b.ci).map(c => c.text.trim());

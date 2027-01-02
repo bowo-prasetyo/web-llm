@@ -23,6 +23,7 @@ const SHELL_FILES = [
   "./app.js",
   "./theme.js",
   "./worker.js",
+  "./embedder.js",
   "./style.css",
   "./personas.js",
   "./markdown.js",

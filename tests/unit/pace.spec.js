@@ -106,3 +106,12 @@ test("writing speed counts Japanese words, not space-separated runs", () => {
   expect(wordCount(reply)).toBe(12);
   expect(measureSpeed(wordCount(reply), 2000, 10)).toBe(6);
 });
+
+test("a longer question gets more time before the first words", () => {
+  const limits = { ...L, readMsPerToken: 2 };
+  expect(timeLimitReason({ now: 150, start: 0, lastTextAt: 0 }, limits)).toBe("first");
+  expect(timeLimitReason({ now: 150, start: 0, lastTextAt: 0, promptTokens: 50 }, limits)).toBeNull();
+  expect(timeLimitReason({ now: 201, start: 0, lastTextAt: 0, promptTokens: 50 }, limits)).toBe("first");
+  // A 3 KB document on a slow phone (~1300 tokens): over 7 minutes, not 3
+  expect(timeLimitReason({ now: 7 * 60000, start: 0, lastTextAt: 0, promptTokens: 1300 })).toBeNull();
+});

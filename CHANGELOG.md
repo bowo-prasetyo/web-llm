@@ -35,6 +35,8 @@ What changed in each version of Hearth. The version is shown in
 - On phones, a header tagline too long for the screen ends with "…" instead of pushing the Settings button off screen.
 
 ### Fixed
+- On phones, attaching a PDF is less likely to close the page: the model is paused while the PDF is read and indexed, then loaded again, and the search model is closed after each use. If the page still closes, Hearth explains why when it opens again.
+- Slow devices no longer get "No reply" so easily after a question about a document: the time limit starts when the model begins reading and is longer for longer questions. Phones and slow models also get only the parts of a long document that match the question.
 - In browsers that can't use IndexedDB (some private windows), importing chats no longer pushes out chats already there, and the message says what wasn't kept: chats that didn't fit, older messages, and documents, which last only until the page is closed or reloaded. Attaching a document there says so too.
 - When a persona's instructions are what doesn't fit the model's context window, the error says so, instead of asking for a shorter message. Instructions for the Custom persona can be up to 8,000 characters.
 - An import of chats that fails partway (for example because storage is full) now adds nothing, so importing the same file again works. Before, some chats could be added without their documents, and trying again skipped them.

@@ -480,7 +480,7 @@ npm run test:e2e      # the app in Chromium
 * The tests need no network, GPU or model downloads: the libraries are the app's own copies (`lib/`), and WebLLM is replaced by a scripted mock (`tests/support/mock-webllm.js`). A test fails if the page contacts any other address; some UI tests use a fake worker (`tests/support/fake-worker.js`) that reads its model lists from `worker.js`
 * **Documentation screenshots** (`docs/screenshot.png`, `docs/screenshot-phone.png`, the Indonesian `docs/screenshot-id.png`, `docs/screenshot-phone-id.png`, and the Japanese `docs/screenshot-ja.png`, `docs/screenshot-phone-ja.png`) are drawn by `npm run screenshots` (`tests/screenshots/docs.spec.js`) with the same mocks, so they can be redrawn after any UI change without a GPU. The chat in the English screenshot is a real Qwen3.5 2B conversation stored as a saved chat, so its replies are the model's own words; the Indonesian and Japanese ones show the welcome screen and the model picker, which have no model replies. `npm test` leaves the images alone
 * GitHub Actions runs everything on every pull request and on pushes to `main` (`.github/workflows/tests.yml`)
-* To change a library's version, edit it in `tools/fetch-libraries.js`, run `npm run libraries` (it downloads the npm package into `lib/` and records the hashes), delete the old folder, and change the version in `index.html`, `worker.js` (with its `WEBLLM_VERSION` constant), `documents.js`, `sw.js` and the library list in `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` fails if something doesn't match. For WebLLM, also update the hashes in `model-libraries.js` (`tools/hash-model-libraries.js`), and check a real chat on a device with a GPU
+* To change a library's version, edit it in `tools/fetch-libraries.js`, run `npm run libraries` (it downloads the npm package into `lib/` and records the hashes), delete the old folder, and change the version in `index.html`, `worker.js` (with its `WEBLLM_VERSION` constant), `embedder.js`, `documents.js`, `sw.js` and the library list in `tests/e2e/offline.spec.js`. `tests/unit/libraries.spec.js` fails if something doesn't match. For WebLLM, also update the hashes in `model-libraries.js` (`tools/hash-model-libraries.js`), and check a real chat on a device with a GPU
 
 ## Releasing a new version
 
@@ -494,7 +494,7 @@ The tests check that the three version numbers match.
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository
-2. Upload all project files (`index.html`, `app.js`, `theme.js`, `worker.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `lib/`, `locales/`, `id/` and `ja/` folders
+2. Upload all project files (`index.html`, `app.js`, `theme.js`, `worker.js`, `embedder.js`, `sw.js`, `manifest.webmanifest`, `personas.js`, `markdown.js`, `quality.js`, `context.js`, `picker.js`, `chatstore.js`, `attachments.js`, `documents.js`, `chatimport.js`, `settings.js`, `model-libraries.js`, `pace.js`, `version.js`, `crash.js`, `storage.js`, `status.js`, `i18n.js`, `style.css`, `sitemap.xml`) and the `icons/`, `fonts/`, `lib/`, `locales/`, `id/` and `ja/` folders
 3. Push to the `main` branch
 4. Go to **Settings → Pages**
 5. Set **Source** to `Deploy from branch`, branch `main`, folder `/root`
@@ -543,6 +543,7 @@ Cached data may include AI model weights (potentially several GB), attached docu
 |---|---|
 | `app.js` | Vue 3 UI — routing, session management, settings, worker bridge |
 | `worker.js` | AI inference worker — WebLLM engine, attached documents, streaming |
+| `embedder.js` | Search model for attached documents, in its own worker so its memory can be freed |
 | `attachments.js` | Splitting attached documents into chunks and choosing what goes in front of the model |
 | `documents.js` | Reading the text of attached files (PDF.js), stopping at the length limit |
 | `chatimport.js` | Checks an exported chats file before anything in it is saved |
@@ -576,6 +577,7 @@ app.js
 └── Shared state        — reactive refs shared between both pages
 
 worker.js
+embedder.js
 ├── initialize()        — device profile detection, model loading, model check
 ├── generate()          — attached documents, context fitting, streamed reply
 ├── continueReply()     — finishes a cut-off reply when the user presses Continue
@@ -608,7 +610,7 @@ Streaming Response → UI
 |---|---|
 | WebGPU unavailable | Catches incompatible GPU errors, shows friendly troubleshooting screen with retry |
 | Tokenizer crash recovery | Detects WASM `Tokenizer*` errors, resets engine for clean next request |
-| Generation timeout | A reply is cut off only when it stops making progress: no first words within 3 minutes, or no new text for 1 minute (plus a 20-minute safety cap). A slow but steady reply always finishes. Keeps the partial reply, or explains why there is no reply |
+| Generation timeout | A reply is cut off only when it stops making progress: no first words within 3 minutes (plus 0.2 seconds per token the model has to read), or no new text for 1 minute (plus a 20-minute safety cap). A slow but steady reply always finishes. Keeps the partial reply, or explains why there is no reply |
 | Model check | After a model's first load on a device, a short reply is checked for junk; q4f16 models that fail (or need 16-bit support the GPU lacks) get a q4f32 replacement offer |
 | Collapsed-reply guard | A reply that turns into a few repeated words is stopped, replaced by an explanation with Retry, and left out of the model's memory |
 | Context fitting | Before each reply, the oldest turns and then document context are dropped so the prompt fits the context window |

@@ -88,9 +88,30 @@ test.describe("on a phone", () => {
     await expect.poll(() => creates(page)).toBe(1);
     await loaded(page);
     await expect(chip(page)).toHaveCount(0);
+    await page.locator(".confirm-dialog").getByRole("button").click();
     await ask(page, "hello");
     await expect(page.locator(".message.assistant").last()).toContainText("Echo: hello");
   });
+
+  for (const [why, pdf, message] of [
+    ["has no text", () => makePdf([""]), "No text found in manual.pdf"],
+    ["has too much text", () => makePdf(Array(6300).fill("x".repeat(80))), "manual.pdf is too long"],
+    ["is damaged", () => Buffer.from("%PDF-1.4 broken"), "manual.pdf"],
+  ]) {
+    test(`a PDF that ${why} says so, also once the model is back`, async ({ page }) => {
+      await start(page);
+      await clearSent(page);
+      await attachPdf(page, pdf());
+      await expect.poll(() => creates(page), { timeout: 30_000 }).toBe(1);
+      await loaded(page);
+      const dialog = page.locator(".confirm-dialog");
+      await expect(dialog).toContainText("The document wasn't attached");
+      await expect(dialog).toContainText(message);
+      await dialog.getByRole("button").click();
+      await expect(dialog).toHaveCount(0);
+      await expect(chip(page)).toHaveCount(0);
+    });
+  }
 
   test("removing the PDF while it is indexed brings the model back", async ({ page }) => {
     await start(page);

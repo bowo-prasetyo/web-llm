@@ -435,6 +435,7 @@ export default {
     "confirm-large-body":  "This PDF is {size} MB. This browser doesn't say how much memory this device has. If it has little, the page can close while reading the file.",
     "confirm-large-ok":    "Attach Anyway",
     "model-paused":        "📎 Reading {name}. The model is paused meanwhile, to save memory",
+    "not-attached-title":  "The document wasn't attached",
     "too-long":            "⚠ {name} is too long. The maximum is {max} characters (~200 pages).",
     "not-pdf":             "⚠ {name} isn't a PDF, or is damaged.",
     "no-text":             "⚠ No text found in {name} (scanned PDFs without a text layer can't be read)",

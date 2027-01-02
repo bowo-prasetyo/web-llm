@@ -399,6 +399,7 @@ export default {
     "confirm-large-body":  "PDF ini berukuran {size} MB. Browser ini tidak memberi tahu berapa memori perangkat ini. Jika memorinya kecil, halaman bisa tertutup saat membaca file.",
     "confirm-large-ok":    "Tetap lampirkan",
     "model-paused":        "📎 Membaca {name}. Model dijeda sementara untuk menghemat memori",
+    "not-attached-title":  "Dokumen tidak dilampirkan",
     "too-long":            "⚠ {name} terlalu panjang. Maksimum {max} karakter (~200 halaman).",
     "not-pdf":             "⚠ {name} bukan PDF, atau rusak.",
     "no-text":             "⚠ Tidak ada teks di {name} (PDF hasil pindaian tanpa lapisan teks tidak bisa dibaca)",

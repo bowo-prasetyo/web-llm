@@ -38,7 +38,7 @@ test("too much text is refused without reading all of it", async ({ page }) => {
   expect(pages).toEqual({ read: 3, error: "DocumentTooLongError" });
 
   await attach(page, "long.txt", Buffer.alloc(2_000_000, "word "));
-  await expect(page.locator(".status-bar")).toContainText("long.txt is too long. The maximum is 500k characters");
+  await expect(page.locator(".status-bar")).toContainText("long.txt is too long. The maximum is 500K characters");
   await expect(page.locator(".attachment-chip")).toHaveCount(0);
 });
 

@@ -40,6 +40,7 @@ What changed in each version of Hearth. The version is shown in
 - An import of chats that fails partway (for example because storage is full) now adds nothing, so importing the same file again works. Before, some chats could be added without their documents, and trying again skipped them.
 - The status line under the header switches language along with the rest of the app. Before, after choosing another language in **Settings → Language**, it kept the last message (such as "Choose a model to start") in the old language until a new one was shown.
 - On the website, a code sample in [docs/translating.md](docs/translating.md) (a sentence with markup inside) was missing the model name it shows; it now appears in full.
+- In Japanese, the length of an attached document is counted in 万 (5.1万文字) instead of thousands (51千文字). English and Indonesian show one decimal for short ones (2.3K).
 - In Japanese, the confirmation for resetting reply settings now calls the context setting コンテキスト長, as Settings does.
 - Writing speed and the "~N words" counter count words correctly in Japanese, Chinese and Thai (written without spaces). Before, a whole sentence counted as one word, so speed was rarely measured and, when it was, a smaller model could be suggested for no reason.
 

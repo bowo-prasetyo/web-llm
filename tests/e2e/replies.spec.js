@@ -81,7 +81,8 @@ test("junk, Stop and engine errors", async ({ page }) => {
 
   await page.fill(".footer textarea", "slow");
   await page.keyboard.press("Enter");
-  await sleep(1200);
+  // At once: a little later the repeats would end the reply by themselves
+  await expect(lastReply(page)).toContainText("word word");
   await page.click(".stop-gen-btn");
   await expect(page.locator(".stop-gen-btn")).toBeHidden();
   await expect(lastReply(page)).toContainText("word word");

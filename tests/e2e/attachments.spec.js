@@ -65,7 +65,7 @@ test("a small document goes in whole, and only into its own chat", async ({ page
 test("a large document is indexed, then only the relevant part is used", async ({ page }) => {
   await start(page);
   await attachText(page, "manual.txt", LONG_DOC);
-  await expect(chips(page).locator(".attachment-meta")).toHaveText(/k chars/, { timeout: 15_000 });
+  await expect(chips(page).locator(".attachment-meta")).toHaveText(/K chars/, { timeout: 15_000 });
   // The chip shows "ready" first; the index is saved just after, in the
   // background (app.js "attachment-indexed"), so wait for the saved copy.
   await expect.poll(async () => (await readAttachments(page))[0]?.chunks?.length || 0).toBeGreaterThan(1);
@@ -84,7 +84,7 @@ test("a large document is indexed, then only the relevant part is used", async (
   // Indexed once: after a reload it's ready straight away
   await page.reload();
   await expect(page.locator(".status-bar")).toContainText("Model loaded successfully");
-  await expect(chips(page).locator(".attachment-meta")).toHaveText(/k chars/);
+  await expect(chips(page).locator(".attachment-meta")).toHaveText(/K chars/);
   check(!(await page.evaluate(() => window.__sent.filter(m => m.type === "set-attachments").some(m => m.docs.some(d => !d.chunks)))), "stored chunks are reused");
 });
 
@@ -174,3 +174,30 @@ test("an empty file is refused with a message", async ({ page }) => {
   await expect(page.locator(".status-bar")).toContainText("No text found in empty.txt");
   await expect(chips(page)).toHaveCount(0);
 });
+
+for (const [language, short, long, limit] of [
+  ["en", "1.5K chars", "51K chars", "500K characters"],
+  ["id", "1,5 rb karakter", "51 rb karakter", "500 rb karakter"],
+  ["ja", "1500文字", "5.1万文字", "50万文字"],
+]) {
+  test(`character counts use the language's own units (${language})`, async ({ page }) => {
+    await seedStorage(page, {
+      "webllm-settings": { model: M, defaultPersona: "friendly", settingsVersion: 2 },
+      "webllm-cached-models": [M],
+      "webllm-model-health": { [M]: { ok: true } },
+    });
+    await page.addInitScript(l => localStorage.setItem("webllm-language", l), language);
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    // Started up: a file attached earlier isn't shown
+    await expect(page.locator(".status-dot.active")).toBeVisible();
+    await expect.poll(() => page.evaluate(() => window.__sent.some(m => m.type === "set-attachments"))).toBe(true);
+    await sleep(300);
+    await attachText(page, "short.txt", "word ".repeat(300).trim() + ".");
+    await expect(chips(page).nth(0).locator(".attachment-meta")).toHaveText(short);
+    await attachText(page, "long.txt", "word ".repeat(10240));
+    await expect(chips(page).nth(1).locator(".attachment-meta")).toHaveText(long, { timeout: 30_000 });
+    await attachText(page, "huge.txt", "word ".repeat(400_000));
+    await expect(page.locator(".status-bar")).toContainText(limit);
+  });
+}

@@ -1918,6 +1918,9 @@ const Home = {
       };
     }
 
+    // In the language's own units: 51K, 51 rb, 5.1万
+    const shortNumber = n => formatNumber(n, { notation: "compact" });
+
     function attachmentMeta(a) {
       if (a.status === "reading") return t("attachments.reading");
       if (a.status === "indexing") {
@@ -1925,7 +1928,7 @@ const Home = {
       }
       if (a.status === "error") return t("attachments.cant-search");
       return a.chars >= 1000
-        ? t("attachments.chars-thousands", { count: Math.round(a.chars / 1000) })
+        ? t("attachments.chars-thousands", { count: shortNumber(a.chars) })
         : t("attachments.chars", { count: a.chars });
     }
 
@@ -1989,7 +1992,7 @@ const Home = {
         text = await readDocumentText(file);
       } catch (err) {
         drop(() => err instanceof DocumentTooLongError
-          ? t("attachments.too-long", { name: file.name, max: MAX_ATTACHMENT_CHARS / 1000 })
+          ? t("attachments.too-long", { name: file.name, max: shortNumber(MAX_ATTACHMENT_CHARS) })
           : err instanceof NotPdfError
           ? t("attachments.not-pdf", { name: file.name })
           : t("attachments.couldnt-read", { name: file.name, error: err.message }));
